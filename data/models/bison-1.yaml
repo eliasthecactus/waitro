@@ -1,0 +1,33 @@
+id: bison-1
+name: bison-1 / groundhog-1
+org: Baseten (Base Labs)
+released: 2026-11-20
+dateSource: vendor
+summary: Baseten's open decision models built on Gemma 4. Return calibrated probabilities for many questions in one pass, with no generated text. bison-1 tops the Artificial Analysis Decision Index.
+description: |
+  Give the model a state (text, optionally images) and a set of questions (yes/no, choice, score); it answers all of
+  them from one shared prefill with a probability for every option. Uses: routing, guardrails, classification and agent
+  decisions. bison-1 is a full fine-tune of Gemma 4 31B and scores 76 on the Artificial Analysis Decision Index v2.1,
+  first of 19 decision models (Liquid d1.2-ultra 75), with a Brier score of 0.14. groundhog-1 is the faster Gemma 4
+  26B-A4B MoE sibling. 128K context. Hosted on Baseten Model APIs; weights on Hugging Face.
+tasks: [agents, image-understanding]
+architecture: transformer
+access: both
+license: { id: MIT-and-Apache-2.0, commercial: yes, note: "Licence file covers MIT and Apache-2.0; the Gemma 4 base is Apache-2.0." }
+io: { in: [text, image], out: [structured] }
+params: { total: 31 }
+contextTokens: 131072
+pricing: { inputPerM: 0.10, note: "bison-1 0.10 USD per M tokens, groundhog-1 0.035 USD per M tokens on Baseten Model APIs.", source: https://www.baseten.co/blog/meet-bison-1-and-groundhog-1/ }
+hardware: { platforms: [cuda, api] }
+variants:
+  - { name: bison-1, params: 31, weights: https://huggingface.co/baselabs/bison-1, note: "Most accurate, 0.10 USD per M tokens" }
+  - { name: groundhog-1, params: 26, weights: https://huggingface.co/baselabs/groundhog-1, note: "MoE with about 4B active, 0.035 USD per M tokens" }
+links:
+  weights: https://huggingface.co/baselabs/bison-1
+  homepage: https://www.baseten.co/blog/meet-bison-1-and-groundhog-1/
+benchmarks:
+  - { name: Artificial Analysis Decision Index v2.1, score: 76, setting: bison-1, selfReported: true, source: https://www.baseten.co/blog/meet-bison-1-and-groundhog-1/ }
+strengths: [Top Decision Index score at launch, Well calibrated, Open weights unlike other decision models, Many questions per call]
+limitations: [No free-text output, groundhog-1 not yet on the Decision Index]
+tags: [baseten, decision-model, classification, routing, gemma]
+lastChecked: 2026-11-29

@@ -1,0 +1,37 @@
+id: glm-5-4
+name: GLM-5.4
+org: Z.ai (Zhipu)
+released: 2026-11-23
+dateSource: vendor
+summary: Z.ai's first Loop Transformer flagship for "generalized coding". Coding Plan and chat only for now; API and open weights are promised later.
+description: |
+  Built by continued training of the 750B-scale GLM-5 base: 28 of its layers run twice per token, with per-token
+  gates, a shared KV cache plus a sliding window for the second pass, and reused sparse-attention indices. Z.ai says
+  this reaches the level of 2T-3T parameter models and shortens chains of thought by 10-14% on most benchmarks (shown
+  on a 30B ablation). It takes video, image, text and file input. The blog gives demos (FreeCAD, games, GLSL, video
+  made with code) but no benchmark table in text.
+tasks: [coding, agents, chat]
+access: api
+license: { id: Proprietary, commercial: yes, note: "Z.ai plans to open-source the weights after safety hardening; no date given." }
+io: { in: [text, image, video], out: [text, code] }
+contextTokens: 1000000
+maxOutputTokens: 128000
+pricing:
+  note: "No pay-per-token API yet: Z.ai says the Model API follows after a security assessment. Available to all GLM Coding Plan subscribers (weekly quota 1.5x that of GLM-5.3), in ZCode and in Z.ai Chat."
+  source: https://docs.z.ai/guides/llm/glm-5.4
+hardware: { platforms: [api] }
+links:
+  homepage: https://z.ai/blog/glm-5.4
+  docs: https://docs.z.ai/guides/llm/glm-5.4
+  pricing: https://z.ai/subscribe
+  demo: https://chat.z.ai
+strengths:
+  - Long-horizon coding beyond software (CAD, games, 3D, video via code), per Z.ai
+  - 1M context and 128K output
+  - Up to 200 tokens/s off-peak, 70-80 tokens/s at peak (Z.ai's numbers)
+limitations:
+  - No public API and no weights yet; only Coding Plan, ZCode and chat
+  - No benchmark numbers in the announcement text
+  - Z.ai notes it can get stuck in overly long "marathon thinking" loops
+tags: [glm, loop-transformer, coding]
+lastChecked: 2026-11-29

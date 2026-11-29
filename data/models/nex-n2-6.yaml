@@ -1,0 +1,30 @@
+id: nex-n2-6
+name: Nex-N2.6
+org: Nex AGI
+released: 2026-11-10
+dateSource: huggingface
+summary: Nex AGI's multimodal agent model built on GLM-5.3-Flash, for computer use, coding and long tool-using tasks. Much less repetitive reasoning than Nex-N2.5-Pro.
+description: |
+  A post-trained GLM-5.3-Flash (about 321B parameters) that follows Nex-N2.5-Pro. Nex AGI focused on two failure
+  modes: reasoning repetition fell from 16.0% to 1.6% in its checkpoint-replay tests, and the model only called tools
+  that were actually available in 100% of tool-calling responses. OSWorld rose to 83.0 (Nex-N2.5-Pro 82.2, GLM-5.3-Flash
+  78.0); Terminal-Bench 2.1 is 84.1, slightly below the base model. Released as FP8 weights; reasoning_effort low, high
+  or max. Also on OpenRouter.
+tasks: [agents, coding, image-understanding]
+architecture: moe-transformer
+access: both
+license: { id: Apache-2.0, commercial: yes }
+io: { in: [text, image], out: [text, code] }
+params: { total: 321 }
+pricing: { inputPerM: 0.12, outputPerM: 0.40, note: OpenRouter price on 29.11.2026., source: https://openrouter.ai/nex-agi/nex-n2.6 }
+hardware: { platforms: [cuda], note: "Multi-GPU server with an FP8-capable SGLang setup for GLM-5.3-Flash." }
+links:
+  weights: https://huggingface.co/nex-agi/Nex-N2.6
+benchmarks:
+  - { name: OSWorld, score: 83.0, selfReported: true, source: https://huggingface.co/nex-agi/Nex-N2.6 }
+  - { name: Terminal-Bench 2.1, score: 84.1, selfReported: true, source: https://huggingface.co/nex-agi/Nex-N2.6 }
+  - { name: AutomationBench, score: 45.7, selfReported: true, source: https://huggingface.co/nex-agi/Nex-N2.6 }
+strengths: [Strong computer use, Rarely loops in its reasoning, Apache-2.0, Cheap on OpenRouter]
+limitations: [Large, "Not better than its GLM-5.3-Flash base on Terminal-Bench or AutomationBench", Reliability numbers are internal tests]
+tags: [nex, glm, computer-use, agents]
+lastChecked: 2026-11-29

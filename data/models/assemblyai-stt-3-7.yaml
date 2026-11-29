@@ -1,0 +1,35 @@
+id: assemblyai-stt-3-7
+name: AssemblyAI STT-3.7
+org: AssemblyAI
+released: 2026-11-18
+dateSource: vendor
+summary: AssemblyAI's speech-to-text family. A model for recordings, a realtime model for meetings and captions, and a realtime model tuned for voice agents.
+description: |
+  Three models: AssemblyAI-STT-3.7 for pre-recorded audio, STT-3.7-Realtime for live calls, meetings and captions, and
+  STT-3.7-Realtime-Agent for voice agents, which returns the final transcript 86 ms after speech ends and changes only
+  1.0% of words between partial and final results. The realtime models handle 32 languages per stream with automatic
+  detection; adding universal-2 covers 99 languages for recordings. Speaker labels in realtime are final as soon as a
+  turn ends. A new diarization model is rolling out to all models.
+tasks: [speech-to-text, diarization]
+architecture: other
+access: api
+license: { id: Proprietary, commercial: yes }
+io: { in: [audio], out: [text, structured] }
+pricing: { note: "Per hour of audio: STT-3.7 0.21 USD, Realtime 0.30 USD, Realtime-Agent 0.45 USD. Diarization adds 0.02 USD (async) or 0.12 USD (streaming) per hour.", source: https://www.assemblyai.com/pricing }
+hardware: { platforms: [api] }
+variants:
+  - { name: AssemblyAI-STT-3.7, note: "Pre-recorded, 0.21 USD per hour" }
+  - { name: AssemblyAI-STT-3.7-Realtime, note: "Streaming, 0.30 USD per hour" }
+  - { name: AssemblyAI-STT-3.7-Realtime-Agent, note: "Voice agents, 0.45 USD per hour" }
+links:
+  homepage: https://www.assemblyai.com/blog/introducing-assemblyai-stt-3-7
+  docs: https://www.assemblyai.com/docs/getting-started/models
+  pricing: https://www.assemblyai.com/pricing
+benchmarks:
+  - { name: WER, score: 3.23, unit: "%", setting: "Realtime, short English", lowerIsBetter: true, selfReported: true, source: https://www.assemblyai.com/blog/introducing-assemblyai-stt-3-7 }
+  - { name: WER, score: 4.53, unit: "%", setting: "Realtime-Agent, voice-agent calls", lowerIsBetter: true, selfReported: true, source: https://www.assemblyai.com/blog/introducing-assemblyai-stt-3-7 }
+  - { name: Diarization error rate, score: 10.7, unit: "%", setting: Pre-recorded, lowerIsBetter: true, selfReported: true, source: https://www.assemblyai.com/blog/introducing-assemblyai-stt-3-7 }
+strengths: [Separate model tuned for voice agents, Low partial-to-final churn, Cheap recorded transcription]
+limitations: [API only, "32 languages per realtime stream", The agent model does not detect turn ends for you]
+tags: [assemblyai, transcription, realtime, voice-agents]
+lastChecked: 2026-11-29

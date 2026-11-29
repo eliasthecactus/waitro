@@ -1,0 +1,43 @@
+id: alphaanything
+name: AlphaAnything
+org: Tsinghua University, ByteDance, Peking University (Qijie Wang et al.)
+released: 2026-11-22
+dateSource: github
+summary: LoRA adapters plus an alpha decoder branch that make FLUX.2 Klein 9B and Qwen-Image output RGBA images with transparency, from text or by extracting a layer from a photo.
+description: |
+  Extends pretrained RGB image generators to RGBA without separate RGBA reconstruction training: LoRA modules in the
+  transformer, an alpha branch on the frozen RGB VAE decoder, one-way feature sharing from RGB to alpha and an
+  endpoint-aware alpha loss. Released adapters cover text-to-RGBA and image-to-RGBA (extracting a described
+  foreground or background layer from a source image) for FLUX.2 Klein Base 9B (also loadable on the 4-step Klein 9B)
+  and for Qwen-Image-2512 / Qwen-Image-Edit-2511. Training data is released too. Paper on arXiv since 2026-10-23;
+  code, data and checkpoints followed on 2026-11-22.
+tasks: [image-generation, background-removal]
+architecture: diffusion
+access: open-weights
+license: { id: Apache-2.0 / FLUX Non-Commercial, commercial: limited, note: "Qwen-Image adapters are Apache-2.0; the FLUX.2 Klein adapters fall under the FLUX non-commercial licence. Base models keep their own licences." }
+io: { in: [text, image], out: [image] }
+weightsSizeGB: 1.8
+hardware:
+  platforms: [cuda]
+  note: No VRAM figure from the authors. The adapters are small, but the full base model (FLUX.2 Klein 9B or Qwen-Image-2512 / Edit-2511) has to be loaded as well.
+variants:
+  - { name: FLUX.2 Klein 9B text-to-RGBA, weights: https://huggingface.co/WLuLi/AlphaAnything, note: Non-commercial. }
+  - { name: FLUX.2 Klein 9B image-to-RGBA, weights: https://huggingface.co/WLuLi/AlphaAnything, note: Non-commercial. }
+  - { name: Qwen-Image-2512 text-to-RGBA, weights: https://huggingface.co/WLuLi/AlphaAnything, note: Apache-2.0. }
+  - { name: Qwen-Image-Edit-2511 image-to-RGBA, weights: https://huggingface.co/WLuLi/AlphaAnything, note: Apache-2.0. }
+links:
+  repo: https://github.com/WLuLi/AlphaAnything
+  paper: https://arxiv.org/abs/2610.32413
+  weights: https://huggingface.co/WLuLi/AlphaAnything
+  homepage: https://wluli.github.io/AlphaAnything/
+strengths:
+  - Native transparent output from strong existing generators
+  - Text-to-RGBA and layer extraction from photos
+  - Qwen-Image adapters allow commercial use; training data released
+limitations:
+  - No numeric benchmarks on the project page or model card
+  - FLUX.2 Klein adapters are non-commercial only
+  - Must be loaded through the official repo; Diffusers load_lora_weights alone does not decode alpha
+  - "Default image-to-RGBA adapters were retrained after the paper; the paper's weights are under the \"paper\" tag"
+tags: [rgba, transparency, lora, layers, flux-2, qwen-image]
+lastChecked: 2026-11-29

@@ -1,0 +1,33 @@
+id: mellum-2-1
+name: Mellum2.1
+org: JetBrains
+released: 2026-11-13
+dateSource: huggingface
+summary: JetBrains' small open coding model, a 12B MoE with 2.5B active. The new Instruct version answers directly for fast sub-agents and tool loops; a Thinking version reasons first.
+description: |
+  Same architecture as Mellum2, with new post-training: large-scale reinforcement learning inside real repositories with
+  shell and file tools, rewarded when tests pass. Mellum2.1 Instruct (November 2026) answers without a chain of thought
+  and uses about half the tokens of Mellum2.1 Thinking (September 2026). Instruct resolves 40.4% of SWE-bench Verified
+  (Mellum2 Instruct: 20.2%), Thinking 47.0%, both with the open Pi agent harness. 131K context, sliding-window attention
+  in 3 of 4 layers. JetBrains publishes GGUF and MTP builds.
+tasks: [coding, agents, on-device-llm]
+architecture: moe-transformer
+access: open-weights
+license: { id: Apache-2.0, commercial: yes }
+io: { in: [text], out: [text, code] }
+params: { total: 12, active: 2.5 }
+contextTokens: 131072
+hardware: { platforms: [cuda, apple-silicon, cpu], note: "Small enough for a laptop with the GGUF build; vLLM for serving. Needs transformers 5.11 or later." }
+variants:
+  - { name: Mellum2.1 Instruct, params: 12, weights: https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Instruct, note: "Direct answers, released November 2026" }
+  - { name: Mellum2.1 Thinking, params: 12, weights: https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Thinking, note: "Reasons before acting, released September 2026" }
+links:
+  weights: https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Instruct
+benchmarks:
+  - { name: SWE-bench Verified, score: 40.4, setting: "Instruct, Pi harness", selfReported: true, source: https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Instruct }
+  - { name: SWE-bench Verified, score: 47.0, setting: "Thinking, Pi harness", selfReported: true, source: https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Instruct }
+  - { name: LiveCodeBench v6, score: 53.7, setting: Instruct, selfReported: true, source: https://huggingface.co/JetBrains/Mellum2.1-12B-A2.5B-Instruct }
+strengths: [Only 2.5B active, Fast direct answers for sub-agents, Apache-2.0]
+limitations: [Below Qwen3.5 9B on SWE-bench Verified and Terminal-Bench in JetBrains' own table, Text only, Weak general knowledge (GPQA Diamond 48.6 for Instruct)]
+tags: [jetbrains, small, moe, coding]
+lastChecked: 2026-11-29

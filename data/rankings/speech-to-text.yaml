@@ -1,9 +1,12 @@
 task: speech-to-text
-updated: 2026-11-08
+updated: 2026-11-29
 picks:
   - id: nemotron-3-5-transcribe
     label: "Most accurate for long recordings"
-    why: "Hour-long audio, 40 languages, lowest error rates here. Needs a GPU."
+    why: "Hour-long audio, 40 languages, among the lowest error rates here. Needs a GPU."
+  - id: sov-transcribe-1
+    label: "Most accurate open English"
+    why: "2.28% AA-WER, first open model on Artificial Analysis at launch (Salesforce's numbers); instructions for output style. Seven languages, Apache-2.0."
   - id: qwen3-asr
     label: "Best small multilingual"
     why: "52 languages and dialects at 0.6B or 1.7B, Apache-2.0."

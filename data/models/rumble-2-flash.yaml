@@ -1,0 +1,29 @@
+id: rumble-2-flash
+name: Rumble-2-Flash
+org: Reson8
+released: 2026-11-18
+dateSource: vendor
+summary: Tiny open speech recognition model (0.5B) distilled from Reson8's Rumble-2. Over 40 languages, very high throughput, Apache-2.0.
+description: |
+  Uses the Qwen3-ASR architecture, so it runs in Transformers and vLLM without custom code. Distilled from Reson8's
+  larger production model Rumble-2, with automatic language detection for over 40 languages. Reson8 reports 6.6% WER on
+  the English Open ASR Leaderboard (Qwen3-ASR 1.7B: 7.4%) and over 7,000x real-time at full batches, about half a
+  second per hour of audio. Already a popular base for community fine-tunes in other languages.
+tasks: [speech-to-text]
+architecture: transformer
+access: open-weights
+license: { id: Apache-2.0, commercial: yes }
+io: { in: [audio], out: [text] }
+params: { total: 0.5 }
+hardware: { platforms: [cuda, cpu], note: Small enough for a single consumer GPU. }
+links:
+  weights: https://huggingface.co/Reson8/Rumble-2-Flash
+  homepage: https://huggingface.co/blog/rumble-2-flash
+benchmarks:
+  - { name: Open ASR Leaderboard WER (English), score: 6.6, unit: "%", lowerIsBetter: true, selfReported: true, source: https://huggingface.co/blog/rumble-2-flash }
+  - { name: Open ASR Leaderboard multilingual error rate, score: 6.96, unit: "%", setting: 9-language average, lowerIsBetter: true, selfReported: true, source: https://huggingface.co/blog/rumble-2-flash }
+  - { name: Throughput, score: 7000, unit: RTFx, setting: full batches, selfReported: true, source: https://huggingface.co/blog/rumble-2-flash }
+strengths: [Very fast, Small, Apache-2.0, Standard Qwen3-ASR architecture]
+limitations: [New vendor, Numbers not yet independently reproduced]
+tags: [asr, small, multilingual]
+lastChecked: 2026-11-29

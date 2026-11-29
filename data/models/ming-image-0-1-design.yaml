@@ -33,6 +33,10 @@ limitations:
   - Requires a single CUDA GPU with 80 GiB VRAM in the validated configuration
   - Resolution requests are mapped to the supported 1024 or 2048 buckets
   - Transparent output requires prepending one of the recommended RGBA phrases
+betterOptions:
+  - id: ming-image-0-2-design
+    why: "Same size and inference code; inclusionAI reports better composition, lighting and text rendering, and a preliminary #1 open-weights rank on the Artificial Analysis text-to-image leaderboard (2026-11-25), per the 0.2 model card."
+    aspects: [quality]
 notes: Drafted from the model card; date, licence and size taken from Hugging Face/GitHub metadata.
 tags:
   - text-to-image

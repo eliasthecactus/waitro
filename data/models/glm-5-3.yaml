@@ -19,5 +19,9 @@ links:
   weights: https://huggingface.co/zai-org/GLM-5.3
 strengths: [Long-horizon coding agents, Permissive licence for almost everyone]
 limitations: [Very large, Text only (see GLM-5.3-Flash for images)]
+betterOptions:
+  - id: glm-5-4
+    why: Successor on the same GLM-5 base, looped for more reasoning depth; Z.ai claims 2T-3T-class intelligence. Only via Coding Plan and chat so far (no API, no weights) and no benchmark table yet.
+    aspects: [quality]
 tags: [glm, moe, coding]
 lastChecked: 2026-11-08

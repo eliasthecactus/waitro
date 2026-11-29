@@ -1,0 +1,29 @@
+id: longcat-video-avatar-1-6
+name: LongCat-Video-Avatar 1.6
+org: Meituan
+released: 2026-11-13
+dateSource: huggingface
+summary: Meituan's open audio-driven avatar video model. More natural lip movement than 1.5, stable videos over 10 minutes and faster inference. MIT licence.
+description: |
+  Same base architecture as 1.5 (built on LongCat-Video), with two LoRA adapters (DMD and OPSD) mixed over 8 denoising
+  steps, an optional INT8 DiT and FP8 support. It reduces exaggerated mouth movement and error build-up in long
+  autoregressive continuation, so single- and multi-person videos can run past 10 minutes. In Meituan's human
+  preference arena (33,051 votes across six systems) it ranked second with 1068.1 Elo, behind OmniHuman-2.0 and ahead of
+  LongCat-Video-Avatar 1.5, HeyGen, OmniHuman-1.5 and Kling Avatar 2.0.
+tasks: [video-generation]
+architecture: diffusion
+access: open-weights
+license: { id: MIT, commercial: yes }
+io: { in: [audio, text, image, video], out: [video] }
+hardware: { platforms: [cuda], note: "CUDA GPU with FlashAttention 2 or 3; INT8 or FP8 to save memory. Multi-GPU torchrun examples." }
+links:
+  weights: https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.6
+  repo: https://github.com/meituan-longcat/LongCat-Video
+  homepage: https://meigen-ai.github.io/LongCat-Video-Avatar-1.6-Page/
+  paper: https://github.com/meituan-longcat/LongCat-Video/blob/main/assets/LongCat-Video-Avatar-1.6-Tech-Report.pdf
+benchmarks:
+  - { name: Human preference arena Elo, score: 1068.1, setting: "6 systems, 33,051 votes; rank 2", selfReported: true, source: https://huggingface.co/meituan-longcat/LongCat-Video-Avatar-1.6 }
+strengths: [Videos over 10 minutes, MIT licence, Multi-person audio-driven video]
+limitations: [Needs a CUDA GPU setup, Ranked behind OmniHuman-2.0 in Meituan's own arena]
+tags: [audio-driven, avatar, lip-sync, longcat]
+lastChecked: 2026-11-29

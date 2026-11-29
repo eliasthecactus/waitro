@@ -1,0 +1,42 @@
+id: ling-3-2-air
+name: Ling-3.2-air
+org: Ant Group / InclusionAI
+released: 2026-11-23
+dateSource: huggingface
+summary: Open-weights hybrid-linear MoE (124B total, 5.5B active) with image and video input, tuned for workflow automation and reasoning over professional documents.
+description: |
+  Same native multimodal architecture as Ling-3.0-flash-VL (35 KDA linear-attention + 7 gated MLA layers, 512 routed
+  experts, 8 active). Compared with that predecessor, inclusionAI reports AutomationBench-AA up from 15.7% to 61%,
+  AA-Briefcase v1.1 Elo from 987 to 1340 and Terminal-Bench 4.0 from 0% to 27%. Thinking mode and tool calling are
+  supported; 256K context is the recommended configuration.
+tasks: [agents, reasoning, chat, image-understanding]
+architecture: hybrid
+access: open-weights
+license: { id: MIT, commercial: yes }
+io: { in: [text, image, video], out: [text] }
+params: { total: 124, active: 5.5 }
+contextTokens: 262144
+hardware:
+  platforms: [cuda]
+  note: "SGLang recipe for 256K context: 4x 141 GB GPUs (H20-3e/H200) or a 4-GPU B300/GB300 node; --tp 8 on 80 GB H100/H800. vLLM needs inclusionAI's vllm-ling-v3 fork."
+links:
+  weights: https://huggingface.co/inclusionAI/Ling-3.2-air
+  repo: https://github.com/inclusionAI/vllm-ling-v3
+benchmarks:
+  - { name: AutomationBench-AA, score: 61, unit: "%", selfReported: true, source: https://huggingface.co/inclusionAI/Ling-3.2-air }
+  - { name: AA-Briefcase v1.1, score: 1340, unit: Elo, selfReported: true, source: https://huggingface.co/inclusionAI/Ling-3.2-air }
+  - { name: Terminal-Bench 4.0, score: 27, unit: "%", selfReported: true, source: https://huggingface.co/inclusionAI/Ling-3.2-air }
+  - { name: GDP.pdf, score: 16, unit: "%", setting: all-pass rate, selfReported: true, source: https://huggingface.co/inclusionAI/Ling-3.2-air }
+  - { name: AA Intelligence Index v5.0.1, score: 23, selfReported: true, source: https://huggingface.co/inclusionAI/Ling-3.2-air }
+  - { name: Harvey LAB-AA v1.1, score: 87.7, unit: "%", setting: criterion pass rate, selfReported: true, source: https://huggingface.co/inclusionAI/Ling-3.2-air }
+strengths:
+  - Only 5.5B active parameters with image and video input
+  - Big jump over Ling-3.0-flash-VL on workflow automation (vendor numbers)
+  - MIT licence
+limitations:
+  - Needs a multi-GPU server (4x 141 GB or 8x 80 GB for 256K context)
+  - vLLM support only through a fork
+  - "Legal all-pass rate is low: 8.3% on Harvey LAB-AA, 0.8% after the hallucination check"
+  - Very new; no independent evaluations yet
+tags: [ling, ant, moe, linear-attention, multimodal]
+lastChecked: 2026-11-29

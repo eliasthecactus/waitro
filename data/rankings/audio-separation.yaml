@@ -1,5 +1,5 @@
 task: audio-separation
-updated: 2026-11-08
+updated: 2026-11-29
 picks:
   - id: sam-audio
     label: "Isolate any sound"
@@ -7,3 +7,6 @@ picks:
   - id: demucs
     label: "Music stems"
     why: "Vocals, drums, bass and other; runs on CPU, MIT licence."
+  - id: inworld-voice-isolator
+    label: "Clean up speech"
+    why: "48 kHz voice isolation for recordings and live audio (realtime model with 20 ms look-ahead), Apache-2.0."

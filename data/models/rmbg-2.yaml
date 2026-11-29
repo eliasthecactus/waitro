@@ -15,5 +15,9 @@ links:
   weights: https://huggingface.co/briaai/RMBG-2.0
 strengths: [Tiny, Clean edges on hair and fine detail]
 limitations: [Non-commercial without an agreement, Gated]
+betterOptions:
+  - id: rmbg-3
+    why: "Newer BRIA model with cleaner cutouts on hair, groups and motion blur and an optional prompt, but much larger (about 8B parameters) and also non-commercial."
+    aspects: [quality]
 tags: [cutout]
 lastChecked: 2026-11-08

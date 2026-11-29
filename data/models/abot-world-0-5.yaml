@@ -1,0 +1,46 @@
+id: abot-world-0-5
+name: ABot-World 0.5 Iris
+org: AMap CV Lab (Alibaba)
+released: 2026-11-24
+dateSource: huggingface
+summary: Real-time interactive world model. Steer a character with WASD and change events by text mid-rollout; streams 1280×704 video at 21 FPS on one RTX 5090.
+description: |
+  ABot-World 0.5 is the successor to ABot-World 0. Iris is the open 5B causal model, fine-tuned from Wan2.2-TI2V-5B:
+  you give it a first frame, reference images and a scene prompt, then move with WASD, look with IJKL and inject
+  new events by text (Prompt Switch, skill buttons) without restarting the stream. Training on 1.2M clips that keep
+  cause-and-effect chains intact (PhysTracer) is meant to make collisions, falls and contact carry over between actions.
+  FantasyDecoder is an optional streaming decoder. Iris-BiT, the bidirectional teacher, is released too.
+  The larger Halo (30B) adds synchronized audio but runs only in the cloud on Reactor.
+tasks: [video-generation]
+architecture: diffusion
+access: open-weights
+license: { id: Apache-2.0, commercial: yes }
+io: { in: [image, text], out: [video] }
+params: { total: 5 }
+weightsSizeGB: 27.8
+hardware:
+  platforms: [cuda]
+  note: "Single NVIDIA GPU, Linux recommended (multi-GPU not supported yet). 21 FPS on an RTX 5090 per the authors. VRAM for v0.5 is not stated; the FAQ says the v0 19 GB figure does not apply. Native FP8 needs compute capability 8.9 or newer."
+variants:
+  - { name: Iris, params: 5, weights: https://huggingface.co/acvlab/ABot-World-0-5-5B-Iris, note: "Causal real-time student; 27.8 GB package incl. Wan2.2 VAE, UMT5 encoder and FantasyDecoder." }
+  - { name: Iris-BiT, params: 5, weights: https://huggingface.co/acvlab/ABot-World-0-5-5B-Iris-BiT, note: "Bidirectional teacher for offline generation (48 steps, CFG 3.0); needs the Iris package for VAE and text encoder." }
+  - { name: Halo, params: 30, note: "Video plus synchronized audio at 24 FPS (480p on one B200, 720p on four). Cloud only via Reactor, no weights." }
+links:
+  repo: https://github.com/amap-cvlab/ABot-World
+  weights: https://huggingface.co/acvlab/ABot-World-0-5-5B-Iris
+  homepage: https://amap-cvlab.github.io/ABot-World/
+  demo: https://abot-world.amap.com
+benchmarks:
+  - { name: Speed, score: 21, unit: FPS, setting: "Iris streaming, one RTX 5090", selfReported: true, source: https://github.com/amap-cvlab/ABot-World }
+  - { name: Physical Score, score: 68.07, setting: "Iris trained on 1.2M examples (32.43 with 150K); authors' metric over 319 video cases", selfReported: true, source: https://github.com/amap-cvlab/ABot-World }
+strengths:
+  - Real-time keyboard-controlled rollout on one desktop GPU
+  - Text prompts change events mid-stream without restarting
+  - Apache-2.0 weights for both the real-time model and its teacher, plus Gradio demo and Docker setup
+limitations:
+  - v0.5 technical report not published yet; Physical Score is the authors' own metric and not independently reproduced
+  - VRAM needs for v0.5 not stated
+  - Halo (30B, with audio) is cloud-only on Reactor, no weights
+  - Linux and a single NVIDIA GPU only
+tags: [world-model, interactive-world, real-time, wan, image-to-video]
+lastChecked: 2026-11-29

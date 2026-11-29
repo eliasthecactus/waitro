@@ -1,0 +1,30 @@
+id: clairic
+name: Clairic
+org: Cloudflare
+released: 2026-11-18
+dateSource: vendor
+summary: Cloudflare's open extraction models. Pull fields from text, images and PDFs (vendor, line items, totals) with confidence scores and source spans, in under a second.
+description: |
+  Clairic (27B) and Clairic-flash (9B) return structured fields with confidence values, character spans and
+  probabilities instead of free text, from up to four images or PDF pages per request. On Cloudflare's evaluations
+  Clairic got 335 of 336 fresh text fields right and Clairic-flash 328, with median full-response times of 358 ms and
+  155 ms. Both run on Workers AI (@cf/cloudflare/clairic and @cf/cloudflare/clairic-flash), where only input tokens are
+  billed, and the weights are on Hugging Face.
+tasks: [ocr, agents]
+access: both
+license: { id: Apache-2.0, commercial: yes }
+io: { in: [text, image], out: [structured] }
+params: { total: 27.8 }
+pricing: { inputPerM: 0.24, outputPerM: 0, note: "From 01.12.2026. Promotion until then: 0.10 USD per M input tokens. Clairic-flash stays at 0.10. Output tokens are free.", source: https://blog.cloudflare.com/open-clairic/ }
+hardware: { platforms: [cuda, api], note: Community GGUF and MLX builds exist. }
+variants:
+  - { name: Clairic, params: 27.8, weights: https://huggingface.co/Cloudflare/clairic }
+  - { name: Clairic-flash, params: 9.7, weights: https://huggingface.co/Cloudflare/clairic-flash, note: "About twice as fast, 0.10 USD per M input tokens" }
+links:
+  weights: https://huggingface.co/Cloudflare/clairic
+  homepage: https://blog.cloudflare.com/open-clairic/
+strengths: [Calibrated confidence and source spans for every field, Sub-second responses, "Free output tokens on Workers AI", Apache-2.0 weights]
+limitations: [Extraction only (no free-form chat), "Accuracy numbers are Cloudflare's own small eval sets", At most four images or pages per request]
+notes: "The Hugging Face repo for Clairic dates from 16.10.2026 and Clairic-flash from 12.11.2026; Cloudflare's open-weights announcement is dated 18.11.2026."
+tags: [cloudflare, extraction, documents, decision-model]
+lastChecked: 2026-11-29

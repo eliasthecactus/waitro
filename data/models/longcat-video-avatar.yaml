@@ -35,6 +35,10 @@ limitations:
   - Requires CUDA GPU setup with FlashAttention-2 and multi-GPU torchrun examples
   - Avatar-v1.5 inference requires distillation mode and INT8 use is limited to v1.5
   - Not comprehensively evaluated for every downstream application
+betterOptions:
+  - id: longcat-video-avatar-1-6
+    why: "Newer version: more natural lip movement, stable videos over 10 minutes and faster inference, still MIT. Ahead of 1.5 in Meituan's preference arena."
+    aspects: [quality, speed]
 notes: Drafted from the model card; date, licence and size taken from Hugging Face/GitHub metadata.
 tags:
   - audio-driven

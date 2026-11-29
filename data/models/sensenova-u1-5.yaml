@@ -39,6 +39,10 @@ limitations:
   - Dense lengthy small or mixed Chinese-English text in images may contain errors
   - Broad multi-turn or multi-reference edits may drift when many regions must be preserved
   - Small faces hands limbs and fine object structures may remain unstable
+betterOptions:
+  - id: sensenova-u1-6
+    why: "Newer version, same size and Apache-2.0: about 10% better aesthetics and self-correction that fixes text in infographics, per SenseTime."
+    aspects: [quality]
 notes: Drafted from the model card; date, licence and size taken from Hugging Face/GitHub metadata.
 tags:
   - image-generation

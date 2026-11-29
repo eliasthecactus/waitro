@@ -1,0 +1,48 @@
+id: pixelmatte
+name: PixelMatte
+org: UC San Diego (Baihan Yang et al.)
+released: 2026-11-27
+dateSource: github
+summary: Trimap-based image matting that fine-tunes 7-8B pixel-space diffusion transformers to predict the alpha matte in one step, Apache-2.0.
+description: |
+  PixelMatte turns a pretrained pixel-space diffusion transformer (no VAE) into a one-step matting model. Image,
+  trimap and a noisy alpha matte enter as spatially aligned tokens through the backbone's own patch embedding. Two
+  light modules sit on top: LayerShift corrects opacity in unknown regions and a High-Pass Refiner sharpens contours.
+  Two checkpoints: HiDream-O1-Image 8B (short side 2048) and PRX-7B (short side 1024). Paper by UC San Diego, Princeton,
+  UC Irvine and NTU authors.
+tasks: [background-removal, segmentation]
+architecture: diffusion
+access: open-weights
+license: { id: Apache-2.0, commercial: yes, note: "Code and weights Apache-2.0; the bundled HiDream-O1-Image code keeps its MIT licence." }
+io: { in: [image, mask], out: [mask] }
+params: { total: 8 }
+weightsSizeGB: 29.2
+hardware:
+  platforms: [cuda]
+  minVramGB: 16
+  note: "About 18 GB for a 2048x2048 input with HiDream-8B and about 16 GB for 1024x1024 with PRX-7B, in bfloat16 (authors' numbers)."
+variants:
+  - { name: HiDream-8B, params: 8, weights: https://huggingface.co/WhiteYC/PixelMatte, note: "Subfolder HiDream-8B; best scores; 2048 px short side." }
+  - { name: PRX-7B, params: 7, weights: https://huggingface.co/WhiteYC/PixelMatte, note: "Subfolder PRX-7B; 1024 px short side." }
+links:
+  repo: https://github.com/White-YC/pixelmatte
+  paper: https://arxiv.org/abs/2611.34929
+  weights: https://huggingface.co/WhiteYC/PixelMatte
+  homepage: https://white-yc.github.io/pixelmatte/
+  demo: https://huggingface.co/spaces/WhiteYC/PixelMatte
+benchmarks:
+  - { name: P3M-500-NP SAD, score: 4.3, setting: HiDream-8B (RenderMatte 6.2), lowerIsBetter: true, selfReported: true, source: https://white-yc.github.io/pixelmatte/ }
+  - { name: AM-2K SAD, score: 4.4, setting: HiDream-8B (RenderMatte 6.5), lowerIsBetter: true, selfReported: true, source: https://white-yc.github.io/pixelmatte/ }
+  - { name: AIM-500 SAD, score: 12.6, setting: HiDream-8B (RenderMatte 13.6), lowerIsBetter: true, selfReported: true, source: https://white-yc.github.io/pixelmatte/ }
+  - { name: RM-2K SAD, score: 3.3, setting: HiDream-8B (RenderMatte 3.6), lowerIsBetter: true, selfReported: true, source: https://white-yc.github.io/pixelmatte/ }
+strengths:
+  - Lower SAD and gradient error than ViTMatte, DiffMatte and RenderMatte on four benchmarks (authors' numbers)
+  - One forward pass, no VAE or text encoder needed
+  - Apache-2.0, commercial use allowed
+limitations:
+  - Needs a trimap as input; not an automatic background remover
+  - Large for a matting model (7-8B, 16-18 GB VRAM)
+  - Training code not released yet
+  - Very new (Nov 2026); results not independently reproduced
+tags: [matting, alpha-matte, trimap, pixel-space]
+lastChecked: 2026-11-29

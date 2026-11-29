@@ -1,0 +1,44 @@
+id: omnievie-4b
+name: OmniEVIE-4B
+org: Tencent (IMA Product Center and Youtu Lab)
+released: 2026-11-24
+dateSource: huggingface
+summary: "Multi-vector embedding model for retrieval across text, images, document pages and video; top non-audio model on the MMEB leaderboard, Apache-2.0."
+description: |
+  Unified multimodal, multi-vector retrieval model built on Qwen3.5-4B with bidirectional attention. One checkpoint
+  has two modes: Full keeps every token as an uncompressed 2048-d vector, Compressed reduces each page, image or video
+  to at most 128 x 64-d int8 vectors via Prefix-MRL and spatio-temporal clustering (8.82 GiB per million records).
+  Hits can be traced back to a page region (bounding box) or a video timestamp. Also covers agent, tool, GUI and
+  memory retrieval tasks.
+tasks: [embeddings]
+architecture: transformer
+access: open-weights
+license: { id: Apache-2.0, commercial: yes }
+io: { in: [text, image, video], out: [embedding] }
+params: { total: 4.54 }
+weightsSizeGB: 9.1
+hardware:
+  platforms: [cuda]
+  note: "Needs flash-attn >= 2.7 (tested with torch 2.7.1 and flash-attn 2.8.1). No VRAM figure given. Compressed search over 1M records takes 54.2 ms on one CPU thread (authors' number)."
+links:
+  weights: https://huggingface.co/tencent/OmniEVIE-4B
+  repo: https://github.com/Tencent/OmniEVIE
+  paper: https://arxiv.org/abs/2611.32203
+benchmarks:
+  - { name: MMEB-V3 (190 tasks), score: 60.68, setting: Full mode, selfReported: true, source: https://huggingface.co/tencent/OmniEVIE-4B }
+  - { name: MMEB-V3 (190 tasks), score: 60.06, setting: "Compressed mode, 32 frames", selfReported: true, source: https://huggingface.co/tencent/OmniEVIE-4B }
+  - { name: MMEB-V2 (78 tasks), score: 78.56, setting: Full mode, selfReported: true, source: https://huggingface.co/tencent/OmniEVIE-4B }
+  - { name: MMEB Visual Doc, score: 84.7, setting: Full mode, selfReported: true, source: https://huggingface.co/tencent/OmniEVIE-4B }
+  - { name: ViDoRe V3 nDCG@10, score: 64.34, setting: Full mode, selfReported: true, source: https://huggingface.co/tencent/OmniEVIE-4B }
+strengths:
+  - One model for text, image, document-page and video retrieval
+  - "Compressed mode keeps nearly all accuracy at under 9.5 KB per record"
+  - Points to the page region or video second behind each hit
+  - Apache-2.0
+limitations:
+  - "No audio retrieval; the MMEB leaderboard top spot is among non-audio models only (snapshot 2026-11-24)"
+  - Multi-vector index is larger and more complex to serve than single-vector embeddings
+  - Needs flash-attn and a CUDA GPU for encoding
+  - batch_size 1 recommended for exact reference embeddings (left padding shifts results)
+tags: [rag, search, multimodal, multi-vector, document-retrieval, video-retrieval]
+lastChecked: 2026-11-29

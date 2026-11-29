@@ -1,0 +1,48 @@
+id: kandinsky-image-sr-2-0
+name: Kandinsky ImageSR 2.0
+org: Kandinsky Lab
+released: 2026-11-24
+dateSource: huggingface
+summary: One 4B Kandinsky transformer that does native-resolution enhancement (x1) and 2x or 4x image upscaling, with a creativity dial, MIT licence.
+description: |
+  Diffusers-native image super-resolution pipeline. A single transformer derived from Kandinsky 5 handles x1
+  enhancement and x2 / x4 upscaling; the VAE comes from FLUX.1-schnell. Output is generated in 1024 px tiles blended
+  with Hanning windows, so large outputs (up to 8192x8192 in the authors' tests) work. A creativity level from 0 to 8
+  sets how much detail the model invents; lower levels are recommended for fine text. Ships as a BF16 bundle and a
+  GGUF Q8_0 build, with a ComfyUI node in the repo.
+tasks: [image-upscaling]
+architecture: diffusion
+access: open-weights
+license: { id: MIT, commercial: yes, note: "Transformer and pipeline MIT; bundled FLUX.1-schnell VAE is Apache-2.0." }
+io: { in: [image], out: [image] }
+params: { total: 4 }
+scale: 4
+weightsSizeGB: 8.1
+hardware:
+  platforms: [cuda]
+  minVramGB: 10
+  note: "Peak 9.35 GiB PyTorch VRAM for a compiled x4 run from 1024x1024 on an H100 (authors' numbers). The fastest path uses FlashAttention-3, which needs a Hopper GPU; FlashAttention-2 is Linux only."
+variants:
+  - { name: BF16, weights: https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0 }
+  - { name: GGUF Q8_0, weights: https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0-GGUF, note: About 3-5% slower than compiled BF16 per the authors. }
+links:
+  repo: https://github.com/kandinskylab/kandinsky-image-sr
+  weights: https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0
+  demo: https://huggingface.co/spaces/kandinskylab/Kandinsky-ImageSR-2.0-Demo
+  homepage: https://kandinskylab.ai/
+benchmarks:
+  - { name: x4 latency, score: 4.04, unit: s, setting: "1024x1024 to 4096x4096, compiled BF16 + FlashAttention-3, H100 80GB", lowerIsBetter: true, selfReported: true, source: https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0 }
+  - { name: x2 latency, score: 1.46, unit: s, setting: "1024x1024 to 2048x2048, compiled BF16 + FlashAttention-3, H100 80GB", lowerIsBetter: true, selfReported: true, source: https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0 }
+  - { name: Peak VRAM, score: 9.35, unit: GiB, setting: "compiled x4 run from 1024x1024, H100", lowerIsBetter: true, selfReported: true, source: https://huggingface.co/kandinskylab/Kandinsky-ImageSR-2.0 }
+strengths:
+  - x1 enhancement and x2 / x4 upscaling in one model
+  - Creativity dial from faithful to generative
+  - Tiled output scales to 8K images
+  - MIT licence, ComfyUI node and GGUF build available
+limitations:
+  - No quality comparison with other upscalers and no paper published
+  - Speed numbers are for an H100 with FlashAttention-3; no consumer-GPU numbers
+  - High creativity levels can alter fine text and small details
+  - Very new (Nov 2026)
+tags: [diffusion, comfyui, gguf, kandinsky]
+lastChecked: 2026-11-29

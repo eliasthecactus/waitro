@@ -1,45 +1,36 @@
 id: magi-2
-name: Magi 2
+name: MAGI-2
 org: Sand AI
-released: 2026-08-03
-dateSource: huggingface
-summary: Magi-2 Preview is a 114B-parameter MoE audio-video generation model that produces 10-second 1080p clips with synchronized sound from text or a still image.
-description: "Magi-2 Preview is a 114B-parameter unified audio-video generation model that activates just 6B parameters per token. It generates 10-second clips with sound from a text prompt (T2V) or a prompt plus a still image (I2V) in two stages: a preview stage at low resolution and a refiner stage up to 1080p."
-tasks:
-  - video-generation
-  - music-generation
+released: 2026-11-24
+dateSource: vendor
+summary: Sand AI's 480B MoE flagship (~28B active). Up to 30 s of 1080p 25 fps video with native audio, up to 20 image/video/audio references, timeline control and editing.
+description: |
+  Full-scale successor to MAGI-2 Preview (Aug 2026): the Multi-Head Latent MoE backbone grows from ~114B to 480B
+  total parameters (~6B to ~28B active) and pre-training data to about 4T tokens. One single-stream transformer
+  generates video and synchronized audio (dialogue with lip-sync, foley, ambience, music) at 1080p and 25 fps for up
+  to 30 seconds, in six aspect ratios, with a latent spatio-temporal upscaler. Omni-reference takes up to 10 images,
+  5 videos and 5 audio clips per request; it also offers timeline and shot-cut control and video editing.
+  Available on the Sand AI platform; Sand AI says open-source releases and a technical report will follow.
+tasks: [video-generation, music-generation]
 architecture: moe-transformer
-access: open-weights
-license:
-  id: Apache-2.0
-  commercial: yes
-  note: Released under Apache 2.0. The preview-stage and refiner-stage transformers are released on Hugging Face at sand-ai/MAGI-2-preview (~307 GB total).
-io:
-  in:
-    - text
-    - image
-  out:
-    - video
-    - audio
-hardware:
-  platforms:
-    - cuda
-  note: Requires 8 NVIDIA Hopper GPUs.
+access: api
+license: { id: Proprietary, commercial: unknown, note: "Licence and terms not stated in the announcement. Open-source release announced but not out yet." }
+io: { in: [text, image, video, audio], out: [video, audio] }
+params: { total: 480, active: 28 }
+hardware: { platforms: [api] }
 links:
-  weights: https://huggingface.co/sand-ai/MAGI-2-preview
+  homepage: https://sand.ai/blog/magi-2/
+  demo: https://platform.sand.ai/
+benchmarks:
+  - { name: Artificial Analysis Video Arena v2.1 Elo, score: 1150.3, setting: "4-task average (I2V, I2V-Silent, T2V-Silent, T2V); MAGI-2 Preview 998.5", selfReported: true, source: https://sand.ai/blog/magi-2/ }
 strengths:
-  - Generates sound alongside video and muxes it into the output
-  - Two-stage pipeline with refiner up to 1080p
-  - Open weights under Apache 2.0
+  - Up to 30 s of 1080p video with native audio in one pass
+  - Omni-reference with up to 20 images, videos and audio clips
+  - Timeline and shot-cut control plus editing of existing video
 limitations:
-  - Requires 8 NVIDIA Hopper GPUs
-  - Only supports 10-second clips
-  - ~307 GB checkpoint download
-  - Requires MagiAttention MagiCompiler and ffmpeg for audio muxing
-notes: Drafted from the model card; date, licence and size taken from Hugging Face/GitHub metadata.
-tags:
-  - moe
-  - video-generation
-  - audio-video
-  - text-to-video
-lastChecked: 2026-11-08
+  - Weights and technical report not released yet (announced as coming soon)
+  - API pricing and licence not stated in the announcement
+  - Very new (Nov 2026); arena figure comes from Sand AI's post
+notes: The open MAGI-2 Preview weights (114B, 10 s clips) are listed separately as magi-2-preview.
+tags: [moe, audio-video, text-to-video, image-to-video, video-editing]
+lastChecked: 2026-11-29

@@ -1,0 +1,29 @@
+id: sov-transcribe-1
+name: SOV-Transcribe-1
+org: Salesforce
+released: 2026-11-12
+dateSource: vendor
+summary: Salesforce's open speech recognition model (Whisper large-v3 encoder plus Gemma 4 26B-A4B). Top open model on Artificial Analysis for English transcription, with instructions for style and context.
+description: |
+  A speech-augmented language model for non-streaming ASR: Whisper large-v3 audio encoder, a projector and the Gemma 4
+  26B-A4B MoE, 26.6B parameters in total and about 4.6B active. Plain-language instructions choose verbatim or cleaned-up
+  output and number formatting, and names or topic hints help with rare words. Strong on entities such as names, phone
+  numbers and emails. Salesforce reports 2.28% AA-WER (Nemotron 3.5 Transcribe 2.81%), first among open models and
+  seventh overall on Artificial Analysis as of 12.11.2026. Up to 30 minutes of audio per request (tested).
+tasks: [speech-to-text]
+architecture: moe-transformer
+access: open-weights
+license: { id: Apache-2.0, commercial: yes }
+io: { in: [audio, text], out: [text] }
+params: { total: 26.6, active: 4.6 }
+hardware: { platforms: [cuda], note: "BF16 weights about 53 GB; vLLM plugin or Transformers. Community 4-bit and 8-bit MLX builds exist." }
+links:
+  weights: https://huggingface.co/salesforce-sovereign-intelligence/SOV-Transcribe-1
+  homepage: https://huggingface.co/blog/salesforce-sovereign-intelligence/sov-transcribe-1
+benchmarks:
+  - { name: AA-WER, score: 2.28, unit: "%", setting: Artificial Analysis speech-to-text, lowerIsBetter: true, selfReported: true, source: https://huggingface.co/blog/salesforce-sovereign-intelligence/sov-transcribe-1 }
+  - { name: WER, score: 8.21, unit: "%", setting: "AppTek call-centre dialogues, 14 English accents", lowerIsBetter: true, selfReported: true, source: https://huggingface.co/blog/salesforce-sovereign-intelligence/sov-transcribe-1 }
+strengths: [Most accurate open English transcription at launch, Instruction-controlled output style, Context biasing for names and jargon, Apache-2.0]
+limitations: [Seven languages only, Not streaming, Heavy for an ASR model (about 27B parameters)]
+tags: [salesforce, asr, gemma, whisper]
+lastChecked: 2026-11-29

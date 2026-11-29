@@ -1,0 +1,39 @@
+id: memt-1-0-pro
+name: MemT-1.0-Pro
+org: MemTensor
+released: 2026-11-20
+dateSource: huggingface
+summary: Memory foundation model on NVIDIA Nemotron 3 Ultra that keeps a fixed-size, persistent memory state across turns instead of re-reading the full history.
+description: |
+  Adds a Native Memory Block next to the backbone attention: a dynamic multi-channel local memory plus trainable
+  "hyper memory" projections and gates, updated by a GDN-2 step after each turn or segment. The memory state can be
+  saved and restored per session. MemTensor says the persistent state is about 66x smaller than a full KV cache at
+  128K history. Trained on 34B tokens on top of NVIDIA-Nemotron-3-Ultra-550B-A55B. Per the authors, Pro ranks first
+  among the parametric-memory methods they tested on 11 memory benchmarks, but strong text-based memory systems
+  remain ahead overall, especially on long histories.
+tasks: [chat, agents]
+architecture: hybrid
+access: open-weights
+license: { id: OpenMDW-1.1, commercial: yes, note: "Inherited from the Nemotron backbone; see openmdw.ai/license/1-1." }
+io: { in: [text], out: [text] }
+params: { total: 554, active: 59 }
+hardware:
+  platforms: [cuda]
+  note: "Multi-GPU server (BF16 checkpoint ~565B parameters); needs trust_remote_code plus mamba-ssm and causal-conv1d for the Nemotron backbone. Serves via vLLM or SGLang."
+variants:
+  - { name: MemT-1.0-Flash, params: 288, weights: https://huggingface.co/MemTensor/MemT-1.0-Flash, note: "DeepSeek-V4-Flash backbone, 17B active." }
+  - { name: MemT-1.0-Nano, params: 36, weights: https://huggingface.co/MemTensor/MemT-1.0-Nano, note: "Qwen3.6-35B-A3B backbone, 3B active." }
+links:
+  weights: https://huggingface.co/MemTensor/MemT-1.0-Pro
+  repo: https://github.com/MemTensor/MemT-1.0
+  paper: https://arxiv.org/abs/2610.26825
+strengths:
+  - Constant-size memory state across long conversations
+  - Memory state can be saved and restored per user or session
+  - Experience reuse for long-horizon coding agents without adding text to the context
+limitations:
+  - No benchmark numbers in the model card text (results only in a figure and the paper)
+  - Text-based memory systems still beat it on long histories, per the authors
+  - Huge (554B) and needs custom code
+tags: [memory, nemotron, research]
+lastChecked: 2026-11-29

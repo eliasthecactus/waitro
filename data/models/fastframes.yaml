@@ -1,0 +1,32 @@
+id: fastframes
+name: FastFrames
+org: Apple
+released: 2026-11-17
+dateSource: paper
+summary: Apple's autoregressive two-step video diffusion models that make 480p video at interactive latency, for camera-controlled and world-model style generation.
+description: |
+  FastFrames-S (1.3B) builds on a frozen Causal Forcing++ generator; FastFrames-L (14B) is distilled from Wan2.1-14B.
+  Both add a pixel decoder and a KV refinement network, so one 480p frame step on FastFrames-S takes about 36 ms on one
+  GPU. Apple also releases an optimised LingBot 1.3B that runs 16x faster than the original for fluid camera control.
+  Text-to-video output is 832x480, 81 frames at 16 fps. All checkpoints along the distillation chain are released.
+tasks: [video-generation]
+architecture: diffusion
+access: open-weights
+license: { id: Apple-AMLR, commercial: no, note: "Weights under Apple's research licence; LingBot parts CC BY-NC-SA 4.0; code under the Apple Sample Code License." }
+io: { in: [text], out: [video] }
+params: { total: 14 }
+hardware: { platforms: [cuda], note: "Linux and an NVIDIA GPU with CUDA 12.8. FastFrames-S runs on one GPU; the L latency demo uses 8 GPUs." }
+variants:
+  - { name: FastFrames-S, params: 1.3, weights: https://huggingface.co/apple/FastFrames-S }
+  - { name: FastFrames-L, params: 14, weights: https://huggingface.co/apple/FastFrames-L }
+links:
+  repo: https://github.com/apple-aiml-research/ml-fastframes
+  paper: https://arxiv.org/abs/2611.23226
+  weights: https://huggingface.co/apple/FastFrames-L
+  homepage: https://apple-aiml-research.github.io/ml-fastframes/
+benchmarks:
+  - { name: Latency per frame step, score: 35.4, unit: ms, setting: "FastFrames-S, 1 GPU, 480p, full KV cache", lowerIsBetter: true, selfReported: true, source: https://huggingface.co/apple/FastFrames-L }
+strengths: [Interactive frame rates, Two model sizes, Full training chain released]
+limitations: [Research licence, 480p only, Very new (Nov 2026)]
+tags: [apple, realtime, autoregressive, wan, world-model]
+lastChecked: 2026-11-29

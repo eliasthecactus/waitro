@@ -40,4 +40,8 @@ tags:
   - translation
   - moe
   - multilingual
+betterOptions:
+  - id: hy-mt3
+    why: Same sizes and Apache 2.0 licence, 102 languages instead of 38, and per Tencent 43% fewer mistranslations, 74% fewer omissions or additions and 40% fewer instruction-following errors.
+    aspects: [quality, languages]
 lastChecked: 2026-11-08

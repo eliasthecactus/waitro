@@ -1,0 +1,31 @@
+id: sarvam-105b-1711
+name: Sarvam-105B-1711
+org: Sarvam AI
+released: 2026-11-22
+dateSource: vendor
+summary: New checkpoint of Sarvam's 105B MoE (10.3B active) with much better tool calling, instruction following and Indian-language skills. Apache-2.0, NVFP4 build fits one workstation GPU.
+description: |
+  Same base as Sarvam-105B (February 2026), post-trained again for tool calling, instruction following, agentic work and
+  Indian languages, with context extended to about 160K tokens. Sarvam positions it as a cheap model for customer
+  support and voice agents: its eight-benchmark conversational-agent average went from 42.6 to 73.9 (Gemini 3.5
+  Flash-Lite: 74.0). A 65 GB NVFP4 build runs on one RTX PRO 6000; BF16 weights are separate. Also on Sarvam's Token
+  Factory API.
+tasks: [chat, agents]
+architecture: moe-transformer
+access: open-weights
+license: { id: Apache-2.0, commercial: yes }
+io: { in: [text], out: [text] }
+params: { total: 105, active: 10.3 }
+hardware: { platforms: [cuda], minVramGB: 96, note: "NVFP4 build on one RTX PRO 6000 (96 GB) or one B200; tested with vLLM." }
+links:
+  weights: https://huggingface.co/sarvamai/sarvam-105b-1711
+  homepage: https://www.sarvam.ai/blogs/sarvam-105b-1711
+benchmarks:
+  - { name: IFBench, score: 82.5, setting: BF16, selfReported: true, source: https://huggingface.co/sarvamai/sarvam-105b-1711 }
+  - { name: τ²-Bench, score: 85.5, setting: BF16, selfReported: true, source: https://huggingface.co/sarvamai/sarvam-105b-1711 }
+  - { name: Indic Suite, score: 79.1, setting: BF16, selfReported: true, source: https://huggingface.co/sarvamai/sarvam-105b-1711 }
+  - { name: AIME 2026, score: 89.7, setting: BF16, selfReported: true, source: https://huggingface.co/sarvamai/sarvam-105b-1711 }
+strengths: [Strong Indian-language results, Good tool calling for its size, Apache-2.0, Fits one 96 GB GPU in NVFP4]
+limitations: [Weak on hard knowledge (HLE 12.3), Text only, Mostly vendor-run benchmarks]
+tags: [sarvam, india, moe, indic]
+lastChecked: 2026-11-29

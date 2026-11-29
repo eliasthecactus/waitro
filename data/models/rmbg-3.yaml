@@ -1,0 +1,25 @@
+id: rmbg-3
+name: RMBG 3.0
+org: BRIA AI
+released: 2026-11-10
+dateSource: huggingface
+summary: BRIA's background removal model, a 4-step distilled version of its FIBO 2.0 image model. Cleaner cutouts on hair, fur, groups and motion blur; optional text prompt to adjust the cutout.
+description: |
+  Unlike the small segmentation network in RMBG 2.0, RMBG 3.0 is a distilled diffusion model built on BRIA FIBO 2.0. It
+  returns an alpha matte or transparent PNG at the input size and accepts an optional prompt to add or remove subjects
+  from the cutout. BRIA trains only on licensed data. Weights are gated on Hugging Face for non-commercial use; a
+  ComfyUI version is published separately, and the model is also offered through BRIA's API and partner APIs.
+tasks: [background-removal, segmentation]
+architecture: diffusion
+access: open-weights
+license: { id: CC-BY-NC-4.0, commercial: no, note: "Gated. Commercial use needs an agreement with BRIA or its paid API." }
+io: { in: [image, text], out: [mask, image] }
+params: { total: 8.1 }
+hardware: { platforms: [cuda], note: Diffusers pipeline; far heavier than RMBG 2.0. }
+links:
+  weights: https://huggingface.co/briaai/RMBG-3.0
+  demo: https://fal.ai/models/bria/rmbg-3
+strengths: [Fine detail on hair and fur, Handles group photos and motion blur, Prompt to adjust what is kept, Trained on licensed data]
+limitations: [Non-commercial weights, About 8B parameters instead of 0.2B, "Glass, nets and smoke can come out opaque"]
+tags: [bria, cutout, fibo]
+lastChecked: 2026-11-29

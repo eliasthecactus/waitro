@@ -1,0 +1,34 @@
+id: hy4
+name: Hy4
+org: Tencent
+released: 2026-11-04
+dateSource: press
+summary: Tencent's flagship open-weights model. 770B MoE with 49B active, text and image input, 1M context, with computer use and office, finance and game-dev skills.
+description: |
+  The full version of Hy4 preview (August 2026), now with vision and much more post-training. It uses gated DeepSeek-style
+  sparse attention and a built-in 3.3B DFly2 drafter for speculative decoding. Tencent launched it on 4 November 2026
+  through its API and products (WorkBuddy, CodeBuddy); the Hy4, Hy4-FP8 and Hy4 base weights followed on Hugging Face
+  on 20 November. Tencent reports it ranks first among open models on 579 real finance tasks rated by professionals
+  (3.04/4 vs 2.97 for DeepSeek V4.1 Flash) and cut its hallucination rate from 15.76% to 5.45% versus the preview, but
+  says a clear gap to top closed models remains on hard maths, long coding and visual QA.
+tasks: [chat, coding, agents, reasoning, image-understanding]
+architecture: moe-transformer
+access: both
+license: { id: Tencent-Hy-License, commercial: limited, note: "Apache-2.0-derived. Model-as-a-Service businesses above US$50M yearly revenue, or products above 100M monthly users, need a separate licence from Tencent." }
+io: { in: [text, image], out: [text, code] }
+params: { total: 770, active: 49 }
+contextTokens: 1048576
+pricing: { inputPerM: 0.417, outputPerM: 1.2505, note: OpenRouter price on 29.11.2026. Tencent Cloud TokenHub sells it too., source: https://openrouter.ai/tencent/hy4 }
+hardware: { platforms: [cuda], note: "Multi-node or large multi-GPU server; the BF16 weights are about 1.5 TB. FP8 version available." }
+links:
+  weights: https://huggingface.co/tencent/Hy4
+  repo: https://github.com/Tencent-Hunyuan/Hy4
+  homepage: https://hy.tencent.ai/research/hy4
+strengths: [One of the strongest open-weights models in late 2026, "Computer use across CLI and GUI, including Blender and CAD", 1M context]
+limitations: [Huge, "Licence is not Apache-2.0 (Hy4 preview was)", "Most benchmark claims are Tencent's internal evaluations", Release date of the API and of the weights differ by two weeks]
+betterOptions:
+  - id: hy4-flash
+    why: "Similar results on everyday office tasks (WorkIndex 42.1 vs 51.4) at about 1/20 of the cost per task, per Tencent. Keep Hy4 for long software projects."
+    aspects: [cost, speed, size]
+tags: [hy, tencent, moe, multimodal, frontier-open]
+lastChecked: 2026-11-29

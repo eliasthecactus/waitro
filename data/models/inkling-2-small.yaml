@@ -3,38 +3,42 @@ name: Inkling 2 Small
 org: Thinking Machines Lab
 released: 2026-11-05
 dateSource: vendor
-summary: Inkling 2 Small is Thinking Machines Lab's second-generation Mixture-of-Experts model with 594B total parameters and 17B active parameters. It accepts image inputs and supports variable effort.
-tasks:
-  - coding
-  - agents
-  - reasoning
-access: api
-license:
-  id: Proprietary
-  commercial: yes
-io:
-  in:
-    - text
-    - image
-  out:
-    - text
-    - code
-    - 3d
-contextTokens: 10000
+summary: Thinking Machines Lab's open-weights MoE (594B total, 17B active) for agentic coding and autoresearch, with image input and a 1M context.
+description: |
+  A 48-layer decoder-only transformer with a sparse Mixture-of-Experts backbone (8 of 384 experts per token) and a
+  hybrid of local and global attention. Images go in through a vision transformer; output is text. It was trained
+  natively in NVFP4, which is the main checkpoint; an MXFP8 build is also published. First available through Tinker
+  on 05.11.2026, the Apache 2.0 weights followed on Hugging Face on 12.11.2026 after safety testing.
+tasks: [coding, agents, reasoning]
+architecture: moe-transformer
+access: both
+license: { id: Apache-2.0, commercial: yes, note: "Thinking Machines' acceptable use policy also applies." }
+io: { in: [text, image], out: [text, code] }
+params: { total: 594, active: 17 }
+contextTokens: 1000000
+weightsSizeGB: 393.5
 hardware:
-  platforms:
-    - api
+  platforms: [cuda]
+  note: "NVFP4 checkpoint needs about 500 GB of aggregated VRAM (2× B300 or 4× H200); MXFP8 needs about 800 GB (4× B300 or 8× H200). Runs with SGLang, vLLM, TokenSpeed or Unsloth."
 links:
   homepage: https://thinkingmachines.ai/news/inkling-2-small/
+  weights: https://huggingface.co/thinkingmachines/Inkling-2-Small
+  demo: https://tinker.thinkingmachines.ai/playground
+variants:
+  - { name: NVFP4, note: Native precision and the recommended checkpoint. }
+  - { name: MXFP8, note: "About 1–2 points better on some evals per the vendor, needs more VRAM." }
+benchmarks:
+  - { name: AA Index v5.0, score: 30.6, setting: "As listed on the model card", selfReported: true, source: https://huggingface.co/thinkingmachines/Inkling-2-Small }
+  - { name: DeepSWE v1.1, score: 72.1, unit: "%", setting: mini-swe-agent v2.4.6, selfReported: true, source: https://huggingface.co/thinkingmachines/Inkling-2-Small }
+  - { name: Vibe Code Bench v1.1, score: 81.6, unit: "%", setting: openhands (vals), selfReported: true, source: https://huggingface.co/thinkingmachines/Inkling-2-Small }
+  - { name: BioMysteryBench, score: 70.0, unit: "%", setting: terminus v2, selfReported: true, source: https://huggingface.co/thinkingmachines/Inkling-2-Small }
 strengths:
-  - Strong long-horizon agentic coding and autoresearch
-  - Uses visual feedback to build and refine websites games and 3D designs
-  - MoE with 594B total and 17B active parameters plus variable effort
+  - Long-horizon agentic coding and autoresearch
+  - Apache 2.0 weights at frontier-adjacent scale
+  - Uses visual feedback to build and refine websites, games and designs
+  - Offered by many hosts (Together, Fireworks, Baseten, Nebius, Modal, Cloudflare)
 limitations:
-  - API only
-  - Initially closed weights available through Tinker only
-  - Full Apache 2.0 weights pending external safety testing and red-teaming
-notes: Summary from the official announcement page.
-tags:
-  - thinking
-lastChecked: 2026-11-08
+  - Needs a multi-GPU data-centre node to self-host
+  - Text output only
+tags: [moe, thinking, nvfp4]
+lastChecked: 2026-11-29

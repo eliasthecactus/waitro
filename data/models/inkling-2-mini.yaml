@@ -1,0 +1,51 @@
+id: inkling-2-mini
+name: Inkling 2 Mini
+org: Thinking Machines Lab
+released: 2026-11-20
+dateSource: vendor
+summary: Small open-weights looped MoE (26.4B total, 3.4B active) that takes text and images, runs on a 32 GB Mac or DGX Spark and is strong at agentic coding for its size.
+description: |
+  Thinking Machines' first looped transformer: 24 stored layers in four blocks of six, with the two middle blocks run
+  three times, so each token passes through 48 layers (5.4B effective active parameters). Two thirds of the experts
+  were pruned (128 per layer, 8 active). Trained and shipped in mixed NVFP4/MXFP8 as a single checkpoint of about
+  20 GB. Context up to 1M tokens. On the vendor's table it leads open models under 100B on DeepSWE, SWE-bench Pro and
+  Vals Index, while Qwen3.8-27B is ahead on Terminal Bench 2.1 and multi-turn chat.
+tasks: [coding, agents, reasoning, on-device-llm]
+architecture: moe-transformer
+access: open-weights
+license: { id: Apache-2.0, commercial: yes }
+io: { in: [text, image], out: [text, code] }
+params: { total: 26.4, active: 3.4 }
+contextTokens: 1000000
+weightsSizeGB: 20
+hardware:
+  platforms: [cuda, apple-silicon]
+  minVramGB: 32
+  note: "Model card lists 1x DGX Spark, Apple Silicon with 32 GB or more, or other GPUs with 32 GB+ VRAM recommended. SGLang, vLLM, Ollama, llama.cpp/Unsloth GGUF."
+links:
+  weights: https://huggingface.co/thinkingmachines/Inkling-2-Mini
+  homepage: https://thinkingmachines.ai/news/inkling-2-mini/
+  docs: https://tinker-docs.thinkingmachines.ai/tinker/
+  demo: https://tinker.thinkingmachines.ai/playground
+benchmarks:
+  - { name: SWE-bench Verified, score: 79.2, unit: "%", setting: bash only, selfReported: true, source: https://huggingface.co/thinkingmachines/Inkling-2-Mini }
+  - { name: SWE-bench Pro v2 (Hard), score: 77.9, unit: "%", setting: mini-swe-agent v2.4.6, selfReported: true, source: https://huggingface.co/thinkingmachines/Inkling-2-Mini }
+  - { name: DeepSWE v1.1, score: 48.2, unit: "%", setting: mini-swe-agent v2.4.6, selfReported: true, source: https://huggingface.co/thinkingmachines/Inkling-2-Mini }
+  - { name: Terminal Bench v2.1, score: 71.6, unit: "%", setting: pi v0.83.0, selfReported: true, source: https://huggingface.co/thinkingmachines/Inkling-2-Mini }
+  - { name: BrowseComp, score: 79.0, unit: "%", setting: with compaction, selfReported: true, source: https://huggingface.co/thinkingmachines/Inkling-2-Mini }
+  - { name: MCP Atlas, score: 82.7, unit: "%", setting: Public, selfReported: true, source: https://huggingface.co/thinkingmachines/Inkling-2-Mini }
+  - { name: MMMU Pro, score: 74.9, unit: "%", setting: Standard 10, selfReported: true, source: https://huggingface.co/thinkingmachines/Inkling-2-Mini }
+  - { name: OmniDocBench v1.6, score: 92.8, unit: "%", selfReported: true, source: https://huggingface.co/thinkingmachines/Inkling-2-Mini }
+  - { name: AA Intelligence Index v5.0, score: 20.1, selfReported: true, source: https://huggingface.co/thinkingmachines/Inkling-2-Mini }
+strengths:
+  - Strong agentic coding for a ~26B model (vendor numbers)
+  - Runs locally on a 32 GB Mac or a DGX Spark
+  - Apache 2.0 with image input and 1M context
+limitations:
+  - Weaker at multi-turn chat and many-constraint instructions (MultiChallenge 50.0%, ComplexConstraints 33.4%)
+  - Less factual than Inkling 2 Small and can be confidently wrong; quality lower outside English
+  - Can loop on long reasoning, and as an agent may take destructive actions without asking
+  - Looped-model support in local runtimes is new; speed varies
+notes: Thinking Machines offers it in the Tinker playground; third-party hosts also list it on OpenRouter. Pricing there not checked against a vendor page.
+tags: [loop-transformer, moe, multimodal, local]
+lastChecked: 2026-11-29

@@ -1,0 +1,35 @@
+id: depth-pro-2
+name: Depth Pro 2
+org: Apple
+released: 2026-11-19
+dateSource: paper
+summary: Apple's metric depth model for photos, whole videos and live feeds at full resolution. Sharp edges and steady depth from frame to frame. Four sizes, research use only.
+description: |
+  A multi-view transformer looks at one or several frames together (alternating per-frame and cross-frame attention)
+  and a DPT decoder outputs depth in metres for every pixel. A shared 23.5M focal-length estimator handles photos and
+  videos without EXIF data. Apple reports better edge sharpness (boundary F1) and temporal consistency (jitter) than
+  earlier single- and multi-image methods on Sintel and Spring, without giving numbers on the project page. Sizes:
+  S 24M, B 97M, L 334M and H+ 872M parameters; Core ML weights exist for Apple devices.
+tasks: [depth-estimation]
+architecture: transformer
+access: open-weights
+license: { id: Apple-AMLR, commercial: no, note: Apple Machine Learning Research Model licence; non-commercial research and teaching only. }
+io: { in: [image, video], out: [depth] }
+params: { total: 0.872 }
+hardware: { platforms: [cuda, apple-silicon], minVramGB: 4, note: "L model on a B200 for a 32-frame clip: 4.0 GB at VGA, 21.7 GB at 1080p, 82.6 GB at 4K (Apple's numbers)." }
+variants:
+  - { name: Depth Pro 2 S, params: 0.024, weights: https://huggingface.co/apple/DepthPro2-S }
+  - { name: Depth Pro 2 B, params: 0.097, weights: https://huggingface.co/apple/DepthPro2-B }
+  - { name: Depth Pro 2 L, params: 0.334, weights: https://huggingface.co/apple/DepthPro2-L }
+  - { name: Depth Pro 2 H+, params: 0.872, weights: https://huggingface.co/apple/DepthPro2-H }
+links:
+  repo: https://github.com/apple-aiml-research/ml-depth-pro-2
+  paper: https://arxiv.org/abs/2611.26603
+  weights: https://huggingface.co/apple/DepthPro2
+  homepage: https://apple-aiml-research.github.io/ml-depth-pro-2/
+benchmarks:
+  - { name: Throughput, score: 33.7, unit: FPS, setting: "L model, 720p, B200, bf16, no compilation", selfReported: true, source: https://huggingface.co/apple/DepthPro2-L }
+strengths: [Metric depth for video with little flicker, Full input resolution, "Sizes from 24M to 872M parameters", Core ML version]
+limitations: [Research use only, "4K video needs a very large GPU", No public accuracy numbers on the project page]
+tags: [apple, metric-depth, video-depth]
+lastChecked: 2026-11-29

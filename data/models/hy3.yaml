@@ -38,6 +38,13 @@ limitations:
   - 295B total size requires multi-GPU serving such as 8 H20-3e GPUs
   - Base weights are BF16
   - Large total parameter count is not suited to single-GPU or on-device deployment
+betterOptions:
+  - id: hy4
+    why: "Tencent's newer flagship: 1M context instead of 256K, image input and computer use, with large gains on Tencent's own evaluations."
+    aspects: [quality, modalities]
+  - id: hy4-flash
+    why: "Newer and much cheaper to run: 12B active instead of 21B, 1M context and image input, per Tencent."
+    aspects: [cost, speed, modalities]
 notes: Drafted from the model card; date, licence and size taken from Hugging Face/GitHub metadata.
 tags:
   - text

@@ -1,0 +1,38 @@
+id: ming-image-0-2-design
+name: Ming-Image-0.2-Design
+org: InclusionAI
+released: 2026-11-25
+dateSource: huggingface
+summary: 6B text-to-image model for e-commerce hero images, UI drafts and other text-heavy designs; successor to Ming-Image-0.1-Design with better composition, lighting and text.
+description: |
+  Upgrade of Ming-Image-0.1-Design with the same 6B DiT size and the same inference code and options. InclusionAI says
+  it improves complex composition, lighting and text rendering, and pitches it for e-commerce hero images, UI design
+  drafts and spatial renderings. The model card reports a preliminary #1 rank among open-weight models on the overall
+  Artificial Analysis text-to-image leaderboard (AA-Image-T2I v2.1, as of 2026-11-25). Recommended settings are
+  2048x2048 (1024x1024 for faster squares), 12 steps, CFG 1.0 and BF16. Serving via vLLM-Omni is supported, and
+  inclusionAI pairs it with Ling-3.2-flash to turn design concepts into interactive web pages.
+tasks: [image-generation]
+architecture: diffusion
+access: open-weights
+license: { id: MIT, commercial: yes }
+io: { in: [text], out: [image] }
+params: { total: 6 }
+weightsSizeGB: 52.9
+hardware:
+  platforms: [cuda]
+  note: Validated configuration is one CUDA GPU with 80 GiB VRAM in BF16. The 52.9 GB download includes the MLLM text encoder and connector besides the 6B DiT.
+links:
+  weights: https://huggingface.co/inclusionAI/Ming-Image-0.2-Design
+  repo: https://github.com/inclusionAI/Ming-Image
+strengths:
+  - Text-rich designs such as posters, UI drafts and product hero images
+  - "2K output in several aspect ratios (16:9, 4:3, 2:3) at 12 steps"
+  - MIT licence, commercial use allowed
+  - Drop-in replacement for 0.1 (same inference code and options)
+limitations:
+  - Validated only on an 80 GiB GPU; no smaller-VRAM numbers from the authors
+  - The leaderboard rank is the vendor's own preliminary claim; no paper or benchmark scores published
+  - "The model card no longer documents the RGBA / transparent-background prompts of 0.1 (only an rgba tag), so treat transparency support as unverified"
+  - Very new (Nov 2026)
+tags: [text-to-image, design, ui, poster]
+lastChecked: 2026-11-29

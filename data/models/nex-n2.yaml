@@ -35,6 +35,10 @@ strengths:
   - Supports adjustable reasoning effort none medium adaptive and high
   - Supports function calling via the qwen3_coder tool-call parser
   - Apache-2.0 licensing
+betterOptions:
+  - id: nex-n2-6
+    why: "Newer Nex model (on GLM-5.3-Flash): OSWorld 83.0 vs 82.2 for Nex-N2.5-Pro and far less repetitive reasoning, per Nex AGI. Much larger than the 35B N2.5-mini, so keep N2.5-mini for small setups."
+    aspects: [quality]
 notes: Drafted from the model card; date, licence and size taken from Hugging Face/GitHub metadata.
 tags:
   - agentic

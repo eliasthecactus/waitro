@@ -1,0 +1,34 @@
+id: hy4-flash
+name: Hy4 flash
+org: Tencent
+released: 2026-11-17
+dateSource: huggingface
+summary: Tencent's cheapest Hy model. 220B MoE with 12B active, text and image input, 1M context, aimed at everyday office and agent work. Open weights.
+description: |
+  A 42-layer MoE (16 of 512 experts per token) with hybrid sparse and sliding-window attention and learned bigram and
+  trigram "Engram" embeddings (63.5B of the 220B parameters). A built-in 0.85B DFly2 drafter does speculative decoding.
+  Tencent reports a WorkIndex score of 42.1 versus 39.7 for Hy4 preview at about 1/20 of Hy4's cost per task, and a blind
+  user rating of 2.79/4 against 2.81/4 for Claude Haiku 5.5. Tencent recommends the full Hy4 for long-horizon software
+  engineering. Instruct, FP8 and base weights are on Hugging Face, ModelScope and AtomGit.
+tasks: [chat, agents, coding, image-understanding]
+architecture: moe-transformer
+access: both
+license: { id: Tencent-Hy-License, commercial: limited, note: "Apache-2.0-derived. Model-as-a-Service businesses above US$50M yearly revenue, or products above 100M monthly users, need a separate licence from Tencent." }
+io: { in: [text, image], out: [text, code] }
+params: { total: 220, active: 12 }
+contextTokens: 1048576
+pricing: { inputPerM: 0.035, outputPerM: 0.1405, note: "OpenRouter price on 29.11.2026. Secondary reports say Tencent Cloud TokenHub bills half price until 30.11.2026, so this may double; not checked on Tencent's own price list.", source: https://openrouter.ai/tencent/hy4-flash }
+hardware: { platforms: [cuda], note: "Serving examples use 8 GPUs with tensor parallelism; FP8 and community GGUF builds exist." }
+links:
+  weights: https://huggingface.co/tencent/Hy4-flash
+  repo: https://github.com/Tencent-Hunyuan/Hy4-flash
+  homepage: https://hy.tencent.ai/research/hy4-flash
+benchmarks:
+  - { name: MMMU-Pro, score: 75.8, setting: "standard, 10 options", selfReported: true, source: https://huggingface.co/tencent/Hy4-flash }
+  - { name: HLE, score: 55.2, selfReported: true, source: https://huggingface.co/tencent/Hy4-flash }
+  - { name: APEX-Agents, score: 63.1, selfReported: true, source: https://huggingface.co/tencent/Hy4-flash }
+  - { name: Terminal-Bench 4, score: 19.2, selfReported: true, source: https://huggingface.co/tencent/Hy4-flash }
+strengths: [Very cheap per task, 1M context with a small KV cache (1/6 of Hy4's), Text and image input, "Over 150 tokens/s with 4-bit and speculative decoding (Tencent's numbers)"]
+limitations: [Weaker than Hy4 on long software projects, Still needs a multi-GPU server, "Licence is not Apache-2.0 (Hy4 preview was)", WorkIndex is an internal benchmark]
+tags: [hy, tencent, moe, multimodal]
+lastChecked: 2026-11-29

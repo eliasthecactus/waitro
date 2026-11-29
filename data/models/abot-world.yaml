@@ -1,5 +1,5 @@
 id: abot-world
-name: ABot World
+name: ABot-World 0
 org: AMap CV Lab
 released: 2026-07-09
 dateSource: huggingface
@@ -24,6 +24,8 @@ hardware:
     - cuda
   note: Tested on Ubuntu 22.04 with CUDA 13.3 and an NVIDIA RTX 5090; requires about 19GB of GPU memory.
 links:
+  repo: https://github.com/amap-cvlab/ABot-World
+  paper: https://arxiv.org/abs/2607.19191
   weights: https://huggingface.co/acvlab/ABot-World-0-5B-LF
   homepage: https://amap-cvlab.github.io/ABot-World/
 strengths:
@@ -33,10 +35,14 @@ strengths:
 limitations:
   - Requires a CUDA-capable NVIDIA GPU with about 19GB of memory
   - The bidirectional teacher model has not yet been released
+betterOptions:
+  - id: abot-world-0-5
+    why: "ABot-World 0.5 Iris, same 5B size class: 21 vs 16 FPS on an RTX 5090, text prompts that change events mid-rollout and physics-focused training data, per the authors. Teacher weights are released too."
+    aspects: [quality, speed]
 notes: Drafted from the model card; date, licence and size taken from Hugging Face/GitHub metadata.
 tags:
   - image-to-video
   - interactive-world
   - diffusion
   - real-time
-lastChecked: 2026-11-08
+lastChecked: 2026-11-29

@@ -1,0 +1,49 @@
+id: steppe
+name: Steppe
+org: TensorForger
+released: 2026-11-21
+dateSource: huggingface
+summary: Small one-step generative latent upscaler (20M or 200M) for Wan 2.1 / Qwen-Image and FLUX.2 latents; 2x resolution, and 2x frame rate for Wan video.
+description: |
+  Family of generative latent upscalers trained only for upscaling. A window transformer on the full-resolution latent
+  grid generates missing detail with rectified flow, distilled to one step, and the result is decoded straight by the
+  VAE: no second sampling pass, hires fix or prompt. One model family works on Wan 2.1 VAE latents (Wan 2.1, Wan 2.2
+  14B, Qwen-Image, Qwen-Image-Edit, Krea 2), the other on FLUX.2 VAE latents (FLUX.2 dev and Klein, MOSS-Image).
+  The Wan models also double the frame rate of videos. Ships as a ComfyUI node and a standalone PyTorch package;
+  passes can be chained for 4x.
+tasks: [image-upscaling, video-upscaling, frame-interpolation]
+architecture: diffusion
+access: open-weights
+license: { id: MIT, commercial: yes, note: "Steppe code and weights MIT. The base generator you pair it with keeps its own licence (FLUX.2 dev, for example, is non-commercial)." }
+io: { in: [image, video], out: [image, video] }
+params: { total: 0.2 }
+scale: 2
+weightsSizeGB: 0.45
+hardware:
+  platforms: [cuda]
+  note: "81 frames at 480x832 to 960x1664 with 2x frame rate takes 3.5 s and 9 GB peak VRAM on an RTX 5090 with the 1-step model, plus VAE decode (authors' numbers)."
+variants:
+  - { name: Wan 2.1 200M 1-step, params: 0.2, weights: https://huggingface.co/TensorForger/Steppe-Wan2.1 }
+  - { name: Wan 2.1 20M 1-step, params: 0.02, weights: https://huggingface.co/TensorForger/Steppe-Wan2.1 }
+  - { name: FLUX.2 200M 1-step, params: 0.2, weights: https://huggingface.co/TensorForger/Steppe-Flux.2 }
+  - { name: FLUX.2 20M 1-step, params: 0.02, weights: https://huggingface.co/TensorForger/Steppe-Flux.2 }
+links:
+  repo: https://github.com/tensorforger/ComfyUI-Steppe
+  weights: https://huggingface.co/TensorForger/Steppe-Wan2.1
+  demo: https://huggingface.co/spaces/TensorForger/Steppe
+benchmarks:
+  - { name: Patch FID, score: 4.36, setting: "Wan 2.1 VAE, 200M 1-step, 512 to 1024 on 1000 Axis-V1 photos (Wan2.1-VAE-upscale2x decoder: 6.33)", lowerIsBetter: true, selfReported: true, source: https://github.com/tensorforger/ComfyUI-Steppe }
+  - { name: Patch FID, score: 1.75, setting: "FLUX.2 VAE, 200M 1-step, 512 to 1024 on 1000 Axis-V1 photos (FlowUpscaler: 4.28)", lowerIsBetter: true, selfReported: true, source: https://github.com/tensorforger/ComfyUI-Steppe }
+  - { name: Latency, score: 179, unit: ms, setting: "Wan 2.1 VAE, 200M 1-step, 1024 px output, RTX 5090, VAE decode included", lowerIsBetter: true, selfReported: true, source: https://github.com/tensorforger/ComfyUI-Steppe }
+strengths:
+  - Replaces a hires-fix second pass with one fast step
+  - Tiny models (39 to 445 MB files)
+  - 2x resolution and 2x frame rate in one pass for Wan video
+  - MIT licence, ComfyUI node and standalone package
+limitations:
+  - Only works on Wan 2.1 / Qwen-Image or FLUX.2 VAE latents; not SDXL, SD3, FLUX.1 or the Wan 2.2 5B VAE
+  - Frame-rate doubling only for Wan 2.1 latents; FLUX.2 models are image only
+  - Built to sit inside a Wan, Qwen-Image or FLUX.2 pipeline; standalone photos must be VAE-encoded first
+  - Small community project, very new (Nov 2026); benchmark is the authors' own
+tags: [latent-upscaler, comfyui, wan, flux-2, qwen-image, one-step]
+lastChecked: 2026-11-29

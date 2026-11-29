@@ -1,0 +1,37 @@
+id: moss-zeta
+name: MOSS-ZETA
+org: MOSS (OpenMOSS)
+released: 2026-11-26
+dateSource: github
+summary: Real-time game agent for GTA V. A Qwen3.5-9B-based policy reads the screen and outputs gamepad actions every 200 ms; an external LLM "Brain" keeps the task plan and memory.
+description: |
+  ZETA (Zeroth Embodied Task Agent) splits control into System 1, a visual Policy initialised from Qwen3.5-9B
+  (MOSS-ZETA-preview), and System 2, an external Brain model that reviews progress and updates stage instructions
+  and task memory. The Policy sees the full frame, minimap, OCR and recent history and emits short gamepad actions
+  (both sticks plus two 100 ms button states) and decides when to ask the Brain. It was trained on about 4,000 hours
+  of human GTA V gameplay, then instruction-tuned on about 1,200 hours. The GitHub release contains the Windows
+  harness, the serving infrastructure (two TP4 routes on one 8×H200 node) and the 200 ms action scheduler.
+tasks: [agents]
+architecture: transformer
+access: open-weights
+license: { id: Unspecified, commercial: unknown, note: The repository has no licence file. }
+io: { in: [image, text], out: [structured] }
+hardware:
+  platforms: [cuda]
+  note: "Reference setup is one node with eight H200 GPUs (two TP4 routes) plus a Windows PC running GTA V and an OCR service. The Brain is any separate LLM API."
+links:
+  repo: https://github.com/OpenMOSS/MOSS-ZETA
+  homepage: https://openmoss.ai/MOSS-ZETA/
+benchmarks:
+  - { name: Request latency, score: 179.4, unit: ms, lowerIsBetter: true, setting: "Average per Policy request, TP4, Graph512, Qwen3.5-9B BF16 on H200, 160 requests", selfReported: true, source: https://openmoss.ai/MOSS-ZETA/ }
+strengths:
+  - Plays a AAA open-world game from pixels in real time (driving, combat, flying)
+  - Separates fast control from slower planning and memory
+  - Harness, serving stack and scheduler are open source
+limitations:
+  - Policy weights (MOSS-ZETA-preview) are not released; the repo expects you to bring a compatible Policy service
+  - No licence file, so reuse terms are unclear
+  - Needs a data-centre GPU node and a Windows GTA V machine; no task success rates published
+  - Paper not on arXiv yet
+tags: [game-agent, embodied-agent, vision-language-action, qwen]
+lastChecked: 2026-11-29

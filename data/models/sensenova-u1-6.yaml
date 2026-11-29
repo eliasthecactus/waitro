@@ -1,0 +1,29 @@
+id: sensenova-u1-6
+name: SenseNova U1.6
+org: SenseTime (SenseNova)
+released: 2026-11-24
+dateSource: vendor
+summary: SenseTime's open unified image generation and editing model (8B-MoT). Better aesthetics than U1.5 and native self-correction that fixes text errors in its own infographics.
+description: |
+  Builds on U1.5 (NEO-unify architecture) with a focus on portraits, posters and illustrations; SenseTime reports about
+  10% better aesthetic ratings than U1.5 in user studies. New native self-correction: the model drafts an image, checks
+  it against the prompt and redraws to fix text errors, raising UltraTextBench dense-infographic scores from 86.04 to
+  92.28. Trained square resolution is 2048x2048. BF16, FP8, INT8 and GGUF builds, plus ComfyUI support.
+tasks: [image-generation, image-editing]
+architecture: other
+access: open-weights
+license: { id: Apache-2.0, commercial: yes }
+io: { in: [text, image], out: [image] }
+params: { total: 17.53 }
+weightsSizeGB: 35.07
+hardware: { platforms: [cuda], note: "BF16 file 35 GB; FP8 and INT8 W8A8 files about 19 GB. CUDA 12.8 setup." }
+links:
+  weights: https://huggingface.co/sensenova/SenseNova-U1.6-8B-MoT
+  repo: https://github.com/OpenSenseNova/SenseNova-U1
+  homepage: https://www.sensetime.com/cn/news/sensenova-u1-6-open-source-20261124-1152
+benchmarks:
+  - { name: UltraTextBench (dense infographics), score: 92.28, setting: with self-correction, selfReported: true, source: https://www.sensetime.com/cn/news/sensenova-u1-6-open-source-20261124-1152 }
+strengths: [Self-correction for text in images, Apache-2.0, FP8 and INT8 builds]
+limitations: [Self-correction costs an extra generation pass, Complex prompt constraints still imperfect]
+tags: [image-generation, image-editing, text-rendering, sensenova]
+lastChecked: 2026-11-29

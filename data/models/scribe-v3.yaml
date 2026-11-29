@@ -1,0 +1,33 @@
+id: scribe-v3
+name: ElevenLabs Scribe v3
+org: ElevenLabs
+released: 2026-11-10
+dateSource: vendor
+summary: ElevenLabs' speech-to-text models, Scribe v3 for recordings and Scribe v3 Live for realtime audio, with diarization, turn detection and keyterm prompting.
+description: |
+  Scribe v3 transcribes recorded audio in more than 100 languages (tested on 102 in FLEURS) with 27% fewer word errors
+  than Scribe v2 and 12% fewer diarization errors. Scribe v3 Live is the low-latency version for agents and live audio:
+  31% lower WER than Scribe v2 Realtime, speaker labels while streaming, a multilingual mode for speakers who switch
+  language mid-sentence, and context-aware turn detection. Both take up to 1,000 keyterms. Model ids are scribe_v3 and
+  scribe_v3_live in the ElevenLabs API; Live also runs in ElevenAgents. EU, India and Singapore data residency and a
+  zero-retention mode are available for enterprise.
+tasks: [speech-to-text, diarization]
+architecture: other
+access: api
+license: { id: Proprietary, commercial: yes }
+io: { in: [audio], out: [text, structured] }
+pricing: { note: "Scribe v3 0.20 USD per hour of audio, Scribe v3 Live 0.22 USD per hour, same rate on all plans.", source: https://elevenlabs.io/pricing/api }
+hardware: { platforms: [api] }
+variants:
+  - { name: Scribe v3, note: Recorded audio }
+  - { name: Scribe v3 Live, note: "Realtime, streaming diarization and turn detection" }
+links:
+  homepage: https://elevenlabs.io/blog/scribe-v3
+  docs: https://elevenlabs.io/docs/eleven-api/guides/cookbooks/speech-to-text
+  pricing: https://elevenlabs.io/pricing/api
+benchmarks:
+  - { name: Diarization error rate, score: 3.1, unit: "%", setting: "Scribe v3 Live, English", lowerIsBetter: true, selfReported: true, source: https://elevenlabs.io/blog/scribe-v3 }
+strengths: [Over 100 languages, Diarization in realtime, "Keyterm prompting (up to 1,000 terms)", Data residency and zero-retention options]
+limitations: [API only, "Most comparisons are against ElevenLabs' own older models", "AssemblyAI reports lower diarization and code-switching error than Scribe v3 on its own tests"]
+tags: [elevenlabs, transcription, realtime]
+lastChecked: 2026-11-29

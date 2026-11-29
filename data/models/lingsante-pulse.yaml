@@ -1,0 +1,33 @@
+id: lingsante-pulse
+name: LingSante-Pulse
+org: Ant Group / InclusionAI
+released: 2026-11-20
+dateSource: github
+summary: Small open encoder for physiological signals (ECG, EEG, PPG waveforms and continuous glucose) that outputs embeddings for your own downstream health models.
+description: |
+  A Python package with two branches. The waveform encoder (LingSante-Pulse-1.0 on Hugging Face, about 17M
+  parameters) resamples to 128 Hz and returns 256-dimensional features per channel, optionally per 0.25 s patch.
+  The CGM branch turns 24-hour glucose windows (mg/dL on a 5-minute grid) into a 146-dimensional representation per
+  day and models longitudinal history; its weights ship in the repository, and a public-data pretraining recipe is
+  included. It produces representations, not diagnoses: no task-specific prediction heads are included.
+tasks: [medical]
+access: open-weights
+license: { id: MIT, commercial: yes, note: "Code and bundled weights are MIT; third-party datasets keep their own licences and are not redistributed." }
+io: { in: [timeseries], out: [embedding] }
+params: { total: 0.017 }
+hardware:
+  platforms: [cpu, cuda]
+  note: CPU inference works for both branches; CGM pretraining needs a CUDA GPU.
+links:
+  repo: https://github.com/inclusionAI/LingSante-Pulse
+  weights: https://huggingface.co/inclusionAI/LingSante-Pulse-1.0
+strengths:
+  - Tiny and runs on CPU
+  - Covers waveforms (ECG, EEG, PPG) and continuous glucose in one package
+  - MIT licence with a reproducible public pretraining recipe for CGM
+limitations:
+  - Research tool, not a medical device; no disease predictions out of the box
+  - Task performance must be validated on your own data; no benchmark numbers in the README
+  - Bundled CGM weights also used private data, so public retraining does not fully reproduce them
+tags: [medical, physiological-signals, ecg, cgm, encoder]
+lastChecked: 2026-11-29

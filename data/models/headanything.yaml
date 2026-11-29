@@ -1,0 +1,30 @@
+id: headanything
+name: Head Anything
+org: TU Munich and Huawei Noah's Ark Lab (Umut Kocasari et al.)
+released: 2026-11-23
+dateSource: paper
+summary: Generates a detailed 3D head mesh for each of a few photos of one person, sharing information across the photos for unseen regions. Code and weights announced, not out.
+description: |
+  Correspondence-guided joint generation of 3D heads from a few images. Builds on Pixal3D, a pretrained single-image 3D
+  generator with a native 3D latent space (TRELLIS-based, DINOv3 image features), and denoises all input frames
+  jointly so each frame's mesh borrows information from the others. Input is a handful of photos of one person with
+  different expressions and viewpoints; output is one head mesh per photo. The authors report 32% lower head Chamfer
+  distance than the best image-to-3D generator and 47% lower cross-frame inconsistency on head scans.
+tasks: [3d-generation]
+access: open-weights
+license: { id: Unspecified, commercial: unknown, note: No licence published yet. }
+io: { in: [image], out: [3d] }
+links:
+  homepage: https://kocasariumut.github.io/HeadAnything/
+  paper: https://arxiv.org/abs/2611.31143
+  repo: https://github.com/kocasariumut/HeadAnything
+strengths:
+  - Consistent meshes across frames of the same person
+  - 32% lower head Chamfer distance than the best image-to-3D baseline (authors' numbers)
+  - The meshes improve downstream face tracking, per the authors
+limitations:
+  - "Code and weights not yet released (repo README says \"Coming soon!\" as of 2026-11-29)"
+  - No licence, hardware requirements or demo yet
+  - Heads only; needs several photos of the same person
+tags: [3d-head, mesh, trellis, multi-view]
+lastChecked: 2026-11-29

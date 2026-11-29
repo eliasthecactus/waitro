@@ -30,6 +30,10 @@ strengths:
 limitations:
   - API only
   - API and app access only
+betterOptions:
+  - id: ideogram-4-6
+    why: "Newer version with up to 4K output and many more usable results for character consistency, exact colours and product details (for example 83% vs 46% on exact colour), per Ideogram."
+    aspects: [quality]
 notes: Summary from the official announcement page.
 tags:
   - ideogram

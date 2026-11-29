@@ -1,0 +1,41 @@
+id: hy-mt3
+name: Hy-MT3
+org: Tencent
+released: 2026-11-24
+dateSource: github
+summary: Tencent's third-generation open translation models (1.8B, 7B, 30B-A3B MoE) covering 102 languages, up from 38 in Hy-MT2, with fewer mistranslations and omissions.
+description: |
+  Same three sizes as Hy-MT2, now covering 102 languages (64 new). On Tencent's real-world data, compared with
+  Hy-MT2, mistranslations drop by 43%, omissions or additions by 74% and instruction-following errors by 40%.
+  Tencent says the 30B-A3B beats all evaluated models in non-thinking mode (incl. Qwen3.8-Max, Kimi-K3.1-Pro) and the
+  1.8B beats commercial APIs such as Microsoft Translator. Tuned for game localisation (placeholders, rich text,
+  terminology) and OCR-cascaded image translation. Prompt templates cover terminology, style, personalisation,
+  delimiters and structured data. Ships with TransRubric, a rubric-based translation evaluator.
+tasks: [translation, on-device-llm]
+architecture: moe-transformer
+access: open-weights
+license: { id: Apache-2.0, commercial: yes }
+io: { in: [text], out: [text] }
+params: { total: 30.06, active: 3 }
+contextTokens: 8192
+hardware:
+  platforms: [cuda, cpu]
+  note: "transformers >= 5.6.0, vLLM, SGLang or llama.cpp (GGUF, CPU example). Under 1 TFLOP per sample for the 30B-A3B, per Tencent. No default system prompt."
+variants:
+  - { name: Hy-MT3-1.8B, params: 1.8, weights: https://huggingface.co/tencent/Hy-MT3-1.8B, note: FP8 and GGUF builds available. }
+  - { name: Hy-MT3-7B, params: 7, weights: https://huggingface.co/tencent/Hy-MT3-7B, note: FP8 and GGUF builds available. }
+  - { name: Hy-MT3-30B-A3B-GGUF, weights: https://huggingface.co/tencent/Hy-MT3-30B-A3B-GGUF }
+links:
+  repo: https://github.com/Tencent-Hunyuan/Hy-MT3
+  paper: https://arxiv.org/abs/2611.27673
+  weights: https://huggingface.co/tencent/Hy-MT3-30B-A3B
+strengths:
+  - 102 languages, including Chinese minority languages and dialects
+  - Small sizes with FP8 and GGUF builds for local or on-device use
+  - Handles placeholders, rich text and structured data for localisation
+limitations:
+  - 8K token context
+  - Benchmark scores only in figures and the report, not in the README text
+  - Image translation relies on a separate OCR step
+tags: [translation, moe, multilingual]
+lastChecked: 2026-11-29

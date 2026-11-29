@@ -4,19 +4,39 @@ org: Baidu
 released: 2026-11-11
 dateSource: vendor
 summary: First post-trained model on ERNIE 5.5 Flash Base. 280B MoE with 14B active and 1M context, strong at coding, game development, 3D modeling and knowledge work.
-description: Baidu trained it with game-engine (Unreal, Unity, Godot) and Blender/CAD data and shows long agentic runs, such as an 11-hour Unreal Engine 5.8 game build. Text-only. API on Baidu Qianfan and OpenRouter (free preview there); Baidu says weights will follow under Apache 2.0.
+description: |
+  Baidu trained it with game-engine (Unreal, Unity, Godot) and Blender/CAD data and shows long agentic runs, such as
+  an 11-hour Unreal Engine 5.8 game build. Text-only. Announced on 11.11.2026 with API on Baidu Qianfan and
+  OpenRouter; the weights followed on Hugging Face and ModelScope on 23.11.2026 under Apache 2.0, in three builds
+  (FP8 with MXFP4 W4A8 experts as default, FP8, BF16), each with a DSpark draft head for speculative decoding.
+  Thinking is on by default, with reasoning_effort low/medium/high. Baidu calls it an intermediate post-training
+  checkpoint; the official release will follow.
 tasks: [chat, coding, agents]
 architecture: moe-transformer
-access: api
-license: { id: Proprietary, commercial: yes, note: "Baidu says the weights will be open-sourced under Apache 2.0 soon." }
+access: both
+license: { id: Apache-2.0, commercial: yes, note: "Covers the Preview weights only; ERNIE 5.5 Flash Base keeps its own licence." }
 io: { in: [text], out: [text, code] }
 params: { total: 280, active: 14 }
-contextTokens: 1024000
+contextTokens: 1048576
 pricing: { inputPerM: 0, outputPerM: 0, note: "Free preview on OpenRouter. Qianfan pricing not checked.", source: https://openrouter.ai/baidu/ernie-5.5-flash-preview:free }
-hardware: { platforms: [api] }
+hardware:
+  platforms: [cuda, api]
+  note: "Multi-GPU server (SGLang --tp 4 / vLLM data-parallel 4 examples; no VRAM figure given). Default build needs FP4 kernels, otherwise use the FP8 or BF16 repo."
+variants:
+  - { name: ERNIE-5.5-Flash-Preview-FP8, weights: https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview-FP8 }
+  - { name: ERNIE-5.5-Flash-Preview-BF16, weights: https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview-BF16, note: Recommended starting point for fine-tuning. }
 links:
   homepage: https://ernie.baidu.com/release/ernie-5-5-flash-preview/
-strengths: [Long-horizon agentic coding, Game engines and Blender scripting, 1M-token context, Only 14B active parameters]
-limitations: [Text only, Preview, Weights not out yet, No benchmark numbers on the announcement page]
+  weights: https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview
+benchmarks:
+  - { name: Terminal-Bench 4.0, score: 46.5, selfReported: true, source: https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview }
+  - { name: DeepSWE v1.1, score: 71.2, selfReported: true, source: https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview }
+  - { name: NL2Repo-Bench, score: 64.8, selfReported: true, source: https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview }
+  - { name: BlenderWorld, score: 79.0, setting: text-only, selfReported: true, source: https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview }
+  - { name: MCP-Atlas, score: 84.6, selfReported: true, source: https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview }
+  - { name: BrowseComp, score: 87.4, selfReported: true, source: https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview }
+  - { name: HLE, score: 46.4, setting: "no tools, text-only subset", selfReported: true, source: https://huggingface.co/baidu/ERNIE-5.5-Flash-Preview }
+strengths: [Long-horizon agentic coding, Game engines and Blender scripting, 1M-token context, Only 14B active parameters, Apache 2.0 weights]
+limitations: [Text only, "Preview: intermediate post-training checkpoint", Needs a multi-GPU server despite 14B active, Default weights need FP4 kernels]
 tags: [baidu, ernie, moe]
-lastChecked: 2026-11-15
+lastChecked: 2026-11-29

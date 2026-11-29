@@ -1,0 +1,48 @@
+id: kandinsky-6-0-vsr-2-0
+name: Kandinsky 6.0 VSR 2.0
+org: Kandinsky Lab
+released: 2026-11-26
+dateSource: github
+summary: 2-step distilled video upscaler from the Kandinsky 6.0 Video family; x2, x2.25 or x4 on clips up to 15 s, MIT licence.
+description: |
+  Video super-resolution model of the Kandinsky 6.0 Video pipeline. The clip is encoded once with the KVAE video VAE,
+  split into overlapping latent tiles, each tile is upscaled by a latent upscaler (x2 or x4) and refined by a
+  1.41B SR DiT distilled to two evaluations per tile (pi-Flow), then decoded and blended. Version 2.0 keeps the
+  architecture, VAE and latent-upscaler bank of VSR 1.0 and only changes the DiT weights and sampler shift; the authors
+  say it gives more natural detail and a noticeably cleaner x4 upscale (SD to 2K). Available in Diffusers
+  (Kandinsky6SRPipeline), as a CLI and as a ComfyUI node.
+tasks: [video-upscaling]
+architecture: diffusion
+access: open-weights
+license: { id: MIT, commercial: yes }
+io: { in: [video], out: [video] }
+params: { total: 6.8 }
+scale: 4
+weightsSizeGB: 17.5
+hardware:
+  platforms: [cuda]
+  note: "No VRAM figure from the authors; timings are on an H100. Params are the whole bundle: 1.41B SR DiT, 3.65B x2/x4 latent upscalers, 1.74B video VAE. CPU offload and decoder splitting reduce peak memory."
+variants:
+  - { name: VSR 2.0 (2-step distilled), weights: https://huggingface.co/kandinskylab/Kandinsky-6.0-VSR-2.0-distilled2steps-Diffusers }
+  - { name: VSR 1.0 (2-step distilled), weights: https://huggingface.co/kandinskylab/Kandinsky-6.0-VSR-distilled2steps-5s-Diffusers }
+  - { name: Flow-matching teacher, weights: https://huggingface.co/kandinskylab/Kandinsky-6.0-VSR-5s-Diffusers }
+links:
+  repo: https://github.com/kandinskylab/kandinsky-video-sr
+  paper: https://arxiv.org/abs/2610.05608
+  weights: https://huggingface.co/kandinskylab/Kandinsky-6.0-VSR-2.0-distilled2steps-Diffusers
+  homepage: https://kandinskylab.ai/
+benchmarks:
+  - { name: x2 time per clip, score: 41, unit: s, setting: "5 s clip, 121 frames, 768x512 to 1536x1024, H100, excluding load and warm-up", lowerIsBetter: true, selfReported: true, source: https://github.com/kandinskylab/kandinsky-video-sr }
+  - { name: x4 time per clip, score: 118, unit: s, setting: "5 s clip, 121 frames, 768x512 to 3072x2048, H100, excluding load and warm-up", lowerIsBetter: true, selfReported: true, source: https://github.com/kandinskylab/kandinsky-video-sr }
+strengths:
+  - x4 from SD to 2K in one pass, any input resolution
+  - Clips up to 15 s (361 frames at 24 fps)
+  - MIT licence; Diffusers pipeline and ComfyUI node
+limitations:
+  - Far from real time (41 s for a 5 s clip at x2 on an H100)
+  - No published quality comparison with SeedVR2, FlashVSR or RelayVSR
+  - Trained on 5 s clips; longer clips are supported but less tested
+  - Video only; the audio track has to be muxed back separately
+  - Distilled checkpoints need num_inference_steps=2 set explicitly (Diffusers defaults to 4)
+tags: [diffusion, comfyui, kandinsky, distilled]
+lastChecked: 2026-11-29

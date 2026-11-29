@@ -1,0 +1,38 @@
+id: native-lam
+name: Native LAM
+org: PAW Team (SenseTime Research, NTU S-Lab)
+released: 2026-11-23
+dateSource: paper
+summary: Turns a pretrained video world model into a latent action model that compresses a clip's motion into 32 tokens, used to replay motion across robots and to pretrain the 3.8B PAWlicy robot policy.
+description: |
+  Native LAM runs one pretrained video diffusion transformer (Kairos 3.1 in the paper) as both inverse and forward
+  dynamics model, with learnable dynamics registers as the only bridge. Trained on pairs of clips that share a first
+  frame but differ in motion, the registers distil a clip's dynamics into 32 latent action tokens of dimension 128.
+  The latents replay the same motion on new robots, scenes or from human hands to robots, and interpolate smoothly.
+  A frozen Native LAM then teaches PAWlicy, a 3.8B vision-language-action policy (PaliGemma VLM plus 0.43B latent
+  action and action experts) that never generates video at training or inference time.
+tasks: [video-generation]
+architecture: diffusion
+access: open-weights
+license: { id: Unspecified, commercial: unknown, note: Code and models are not released yet; no licence stated. }
+io: { in: [video, image], out: [video, embedding] }
+hardware:
+  platforms: [cuda]
+  note: "PAWlicy timed at 106 ms per control step on one RTX 6000 Ada (authors' number). Native LAM was trained on 32 GPUs."
+links:
+  repo: https://github.com/PAWTeam-EAI/native-lam
+  paper: https://arxiv.org/abs/2611.30898
+  homepage: https://pawteam-eai.github.io/native-lam/
+benchmarks:
+  - { name: RoboTwin 2.0 success rate, score: 93.6, unit: "%", setting: "PAWlicy 3.8B, 50 bimanual tasks, clean + randomized training", selfReported: true, source: https://arxiv.org/abs/2611.30898 }
+  - { name: Policy latency, score: 106, unit: ms, lowerIsBetter: true, setting: "PAWlicy per control step, one RTX 6000 Ada, 10 action sampling steps", selfReported: true, source: https://pawteam-eai.github.io/native-lam/ }
+strengths:
+  - Reuses a public video world model instead of training a separate latent action encoder and decoder
+  - Motion transfer across robots, scenes and human hands
+  - Policy runs without generating video, so it is much cheaper than world action models
+limitations:
+  - Code and models not yet released ("coming soon")
+  - Research release; real-robot results cover only two tasks (30 trials each)
+  - Outputs latent actions and robot commands, not a general video generator
+tags: [world-model, latent-action, robotics, vla]
+lastChecked: 2026-11-29

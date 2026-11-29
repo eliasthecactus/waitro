@@ -1,0 +1,26 @@
+id: ideogram-4-6
+name: Ideogram 4.6
+org: Ideogram
+released: 2026-11-19
+dateSource: vendor
+summary: Ideogram's image generation and precise-edit model. Up to 4K output, more consistent characters, exact colours and product details than 4.5; first on Rapidata's multi-step edit board.
+description: |
+  Generation takes up to five reference images; the precise-edit endpoint edits an existing image, optionally with a
+  mask. Ideogram measured the share of usable results at High quality against 4.5: character consistency 85% vs 69%,
+  exact colour 83% vs 46%, product details 86% vs 61%, masked edits 90% vs 82%. Four quality tiers (Very low to High);
+  Very low is limited to 2K. Available in the app, the API and through Ideogram's MCP server.
+tasks: [image-generation, image-editing]
+access: api
+license: { id: Proprietary, commercial: yes }
+io: { in: [text, image], out: [image] }
+pricing: { perImage: 0.06, note: "Medium quality 2K generation. Generation 0.008 (Very low) to 0.20 USD (High, 4K); editing up to 0.60 USD (High, 4K).", source: https://ideogram.ai/models/4.6/ }
+hardware: { platforms: [api] }
+links:
+  homepage: https://ideogram.ai/models/4.6/
+  pricing: https://ideogram.ai/models/4.6/
+benchmarks:
+  - { name: Rapidata multi-step image edit Elo, score: 1892, setting: "Precise Edit, High quality; ranking as of 17.11.2026, rank 1", selfReported: true, source: https://ideogram.ai/models/4.6/ }
+strengths: [Edits stay clean over many rounds, Native 4K, "Strong on product shots, colours and text"]
+limitations: [API and app only, High-quality 4K edits are expensive]
+tags: [ideogram, text-rendering]
+lastChecked: 2026-11-29

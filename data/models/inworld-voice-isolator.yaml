@@ -1,0 +1,33 @@
+id: inworld-voice-isolator
+name: Inworld Voice Isolator
+org: Inworld AI
+released: 2026-11-18
+dateSource: vendor
+summary: Open 48 kHz voice isolation (speech denoising) for recordings and live audio. Offline model (64M) and realtime model (58M, 20 ms look-ahead). Apache-2.0.
+description: |
+  Two models with one architecture: voice-isolator-v1 for recordings (sees 8-second chunks) and
+  voice-isolator-v1-realtime for live calls and streams (causal, 20 ms look-ahead, 63 ms algorithmic latency).
+  Subtracting the voice from the input gives the background, which also works as a rough vocal/backing-track split.
+  On Inworld's own multilingual VIBE benchmark (0 = unprocessed, 1 = clean reference) it scored 0.768 offline and 0.718
+  realtime, ahead of ClearerVoice MossFormer2 (0.695), resemble-enhance (0.646) and DeepFilterNet3 (0.510).
+tasks: [audio-separation]
+architecture: other
+access: open-weights
+license: { id: Apache-2.0, commercial: yes }
+io: { in: [audio], out: [audio] }
+params: { total: 0.064 }
+hardware: { platforms: [cuda, apple-silicon, cpu], note: pip install inworld-voice-isolation; community ONNX and Core ML builds. }
+variants:
+  - { name: voice-isolator-v1, params: 0.064, note: Offline }
+  - { name: voice-isolator-v1-realtime, params: 0.058, note: "Streaming, 20 ms look-ahead" }
+links:
+  repo: https://github.com/inworld-ai/voice-isolator
+  weights: https://huggingface.co/inworld/voice-isolator
+  homepage: https://inworld.ai/blog/introducing-voice-isolator
+benchmarks:
+  - { name: VIBE score, score: 0.768, setting: "offline model, 48 kHz", selfReported: true, source: https://inworld.ai/blog/introducing-voice-isolator }
+  - { name: VIBE score, score: 0.718, setting: "realtime model, 48 kHz", selfReported: true, source: https://inworld.ai/blog/introducing-voice-isolator }
+strengths: [Full-band 48 kHz, Realtime version, Tiny, Apache-2.0 with patent grant]
+limitations: [Not a speaker selector, "Does not restore damaged audio (planned for v2)", VIBE benchmark is not public yet]
+tags: [denoise, speech-enhancement, realtime]
+lastChecked: 2026-11-29
