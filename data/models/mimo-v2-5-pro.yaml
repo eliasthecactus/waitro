@@ -30,6 +30,10 @@ limitations:
   - API only
   - No pricing has been independently verified
 notes: Summary from the official announcement page.
+betterOptions:
+  - id: mimo-v2-6-pro
+    why: "Same API price as V2.5 per Xiaomi, adds image, video and audio input and a 1M context, and the weights are open under MIT."
+    aspects: [quality, modalities, license]
 tags:
   - xiaomi
 lastChecked: 2026-11-08

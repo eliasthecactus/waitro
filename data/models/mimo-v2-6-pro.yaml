@@ -1,0 +1,41 @@
+id: mimo-v2-6-pro
+name: MiMo-V2.6-Pro
+org: Xiaomi
+released: 2026-09-22
+dateSource: vendor
+summary: Xiaomi's flagship open-weights model. 1.02T MoE with 42B active, text, image, video and audio input, 1M context, MIT licence, built for agents and coding.
+description: |
+  A sparse MoE with 70 layers (60 sliding-window, 10 global attention), 384 routed experts with 8 active per token and
+  no shared expert. A 5-layer MTP drafter predicts 7 tokens per forward pass, and a 681M vision encoder plus audio
+  encoders give native image, video and audio input. Xiaomi trained it with scaled reinforcement learning and released
+  the weights, the technical report, 7'000+ RL task environments and its RL framework. Xiaomi reports a score of 46 on the
+  Artificial Analysis Intelligence Index v4.3 and calls it the strongest open-source model to date. A MOPD checkpoint
+  (multi-teacher on-policy distillation) that cuts repeated tool calls replaced the RL checkpoint on Xiaomi's API on
+  25.09.2026 under the same model name. API prices are unchanged from V2.5.
+tasks: [chat, coding, agents, reasoning, image-understanding]
+architecture: moe-transformer
+access: both
+license: { id: MIT, commercial: yes, note: "MIT, with additional use restrictions listed in the model card that Xiaomi says do not change the licence." }
+io: { in: [text, image, video, audio], out: [text, code] }
+params: { total: 1020, active: 42 }
+contextTokens: 1048576
+pricing: { inputPerM: 0.435, outputPerM: 0.87, cachedInputPerM: 0.0036, note: "Xiaomi MiMo API price. Cache writes are free for a limited time. UltraSpeed mode costs 4.35 USD in and 8.70 USD out per 1M tokens.", source: https://mimo.xiaomi.com/mimo-v2-6/article }
+hardware: { platforms: [cuda], note: "Multi-node or large multi-GPU server; about 1T parameters." }
+variants:
+  - { name: MiMo-V2.6-Pro-RL, params: 1020, weights: https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL, note: "Original release checkpoint with the model card and technical report." }
+  - { name: MiMo-V2.6-Pro-MOPD, params: 1020, weights: https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-MOPD, note: "MOPD upgrade that reduces tool-call repetition. Served as mimo-v2.6-pro on Xiaomi's API since 25.09.2026." }
+  - { name: MiMo-V2.6-Pro-UltraSpeed, note: "API mode with up to 20x faster output at the same quality per Xiaomi, at 10x the price. No weights." }
+links:
+  weights: https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL
+  homepage: https://mimo.xiaomi.com/mimo-v2-6/article
+  pricing: https://mimo.xiaomi.com/mimo-v2-6/article
+benchmarks:
+  - { name: DeepSWE v1.1, score: 71.9, selfReported: true, source: https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL }
+  - { name: Terminal-Bench 4.0, score: 34.9, selfReported: true, source: https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL }
+  - { name: OSWorld-Verified, score: 82.0, selfReported: true, source: https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL }
+  - { name: Toolathlon-Verified, score: 76.9, selfReported: true, source: https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL }
+  - { name: GDPval-AA, score: 1673, unit: Elo, selfReported: true, source: https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Pro-RL }
+strengths: [Among the strongest open-weights models in autumn 2026, "MIT licence", "Native image, video and audio input", 1M context, Cheap API]
+limitations: [Huge, "Benchmark settings (reasoning effort, samples) are not stated in the model card", "Xiaomi's API serves the MOPD checkpoint under the same name, so results may differ from the RL weights"]
+tags: [xiaomi, mimo, moe, multimodal, frontier-open]
+lastChecked: 2026-11-29

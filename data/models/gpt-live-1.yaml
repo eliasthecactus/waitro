@@ -1,0 +1,30 @@
+id: gpt-live-1
+name: GPT-Live-1
+org: OpenAI
+released: 2026-09-10
+dateSource: vendor
+summary: OpenAI's first full-duplex voice model in the API. Listens while it speaks, hands reasoning and tool calls to a backend model, 12 voices and telephony support.
+description: |
+  A speech-to-speech model for live voice conversations through v1/live/sessions. One model handles incoming and outgoing
+  speech, which OpenAI says improves how it handles interruptions. It returns transcripts and response text, has native
+  turn detection and keyword biasing, and tone, pace and style are set in the system prompt. Reasoning and tool calls can be
+  delegated to a backend text model. OpenAI reports a 30-point gain over GPT-Realtime-2.1 on Full Duplex Bench, shown only
+  as a chart. Custom voices are available through sales.
+tasks: [chat, agents, speech-to-text, text-to-speech]
+architecture: other
+access: api
+license: { id: Proprietary, commercial: yes }
+io: { in: [audio, text], out: [audio, text] }
+pricing: { perMinute: 0.05, note: "Active session 0.05 USD per minute, standby 0.02 USD per minute (WebRTC), billed per second. Backend model and tool use billed separately.", source: https://developers.openai.com/api/docs/models/gpt-live-1 }
+hardware: { platforms: [api] }
+links:
+  docs: https://developers.openai.com/api/docs/models/gpt-live-1
+  homepage: https://openai.com/index/introducing-gpt-live-1-in-the-api/
+strengths: [Full duplex, Simple per-minute pricing, Telephony support, Delegates hard work to any backend model]
+limitations: [Live API only (no Realtime or Chat Completions endpoint), "No image or video input, structured outputs or fine-tuning", Custom voices only through sales, Not on the free tier]
+betterOptions:
+  - id: gpt-live-1-1
+    why: Same price, with more accurate transcription and a more consistent voice and accent across languages, per OpenAI.
+    aspects: [quality, languages]
+tags: [openai, voice, realtime]
+lastChecked: 2026-11-29

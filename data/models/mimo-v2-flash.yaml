@@ -40,6 +40,10 @@ limitations:
   - 309B total parameters imply a large memory footprint despite only 15B being active
   - Aggressive 128-token sliding window relies on a learnable attention sink bias to hold long-context quality
 notes: Drafted from the model card; date, licence and size taken from Hugging Face/GitHub metadata.
+betterOptions:
+  - id: mimo-v2-6-flash
+    why: "Same size class (15B active) with image, video and audio input, a 1M instead of 256k context and higher agent scores, per Xiaomi. Also MIT."
+    aspects: [quality, modalities]
 tags:
   - moe
   - long-context

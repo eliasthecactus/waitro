@@ -1,0 +1,33 @@
+id: grok-4-7
+name: Grok 4.7
+org: xAI
+released: 2026-09-21
+dateSource: vendor
+summary: xAI's September 2026 flagship. A new, larger base model than Grok 4.6 with longer RL training on multi-hour tasks, 500k context, text and image input, same price as 4.6.
+description: |
+  xAI trained Grok 4.7 on a new, larger base model with longer reinforcement learning on harder tasks, many of them
+  taking several hours. xAI says it checks its own work better, handles long context better and is stronger on documents
+  and presentations. It is served at the same price and speed as Grok 4.6, with reasoning effort low, medium, high (default)
+  or xhigh. A fast variant with twice the output speed at twice the price is announced. xAI gives no parameter count.
+  Available in the xAI API, Cursor and Grok Build.
+tasks: [chat, coding, agents, reasoning, image-understanding]
+architecture: other
+access: api
+license: { id: Proprietary, commercial: yes }
+io: { in: [text, image], out: [text, code] }
+contextTokens: 500000
+pricing: { inputPerM: 2.0, outputPerM: 6.0, cachedInputPerM: 0.5, note: "Prompts of 200k tokens or more cost 4.00 in, 1.00 cached and 12.00 out for the whole request. Batch API 20% off.", source: https://docs.x.ai/docs/models/grok-4.7 }
+hardware: { platforms: [api] }
+links:
+  homepage: https://x.ai/news/grok-4-7
+  docs: https://docs.x.ai/docs/models/grok-4.7
+  pricing: https://docs.x.ai/docs/models
+benchmarks:
+  - { name: CursorBench 4.0, score: 46.3, unit: "%", setting: xhigh reasoning, selfReported: true, source: https://x.ai/news/grok-4-7 }
+  - { name: DeepSWE v1.1, score: 71.0, unit: "%", setting: high effort, selfReported: true, source: https://x.ai/news/grok-4-7 }
+  - { name: Terminal-Bench 4.0, score: 37.6, unit: "%", setting: xhigh reasoning, selfReported: true, source: https://x.ai/news/grok-4-7 }
+  - { name: HealthBench Professional, score: 56.7, unit: "%", setting: xhigh reasoning, selfReported: true, source: https://x.ai/news/grok-4-7 }
+strengths: [Large gains over Grok 4.6 on xAI's agentic coding benchmarks, 500k context, Same price as Grok 4.6, Batch API]
+limitations: [API only, "Behind the leading closed models on several of xAI's own comparison benchmarks", No parameter count or max output published, "Price doubles for prompts of 200k tokens or more"]
+tags: [xai, grok]
+lastChecked: 2026-11-29

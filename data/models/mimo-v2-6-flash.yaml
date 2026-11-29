@@ -1,0 +1,37 @@
+id: mimo-v2-6-flash
+name: MiMo-V2.6-Flash
+org: Xiaomi
+released: 2026-09-22
+dateSource: vendor
+summary: Xiaomi's fast open-weights model. About 310B MoE with 15B active, text, image, video and audio input, 1M context, MIT licence, for high-volume agent work.
+description: |
+  The small sibling of MiMo-V2.6-Pro: 48 layers (39 sliding-window, 9 global attention), 256 routed experts with 8 active
+  per token, the same vision and audio encoders and a 5-layer MTP drafter. Xiaomi aims it at high-volume production use.
+  The RL model card gives 311B total parameters, the MOPD card 309B; both give 15B active. The MOPD checkpoint, which cuts
+  repeated tool calls, replaced the RL checkpoint on Xiaomi's API on 25.09.2026 under the same name, and is listed on
+  OpenRouter as MiMo-V2.6-Flash-MOPD.
+tasks: [chat, coding, agents, reasoning, image-understanding]
+architecture: moe-transformer
+access: both
+license: { id: MIT, commercial: yes, note: "MIT, with additional use restrictions listed in the model card that Xiaomi says do not change the licence." }
+io: { in: [text, image, video, audio], out: [text, code] }
+params: { total: 311, active: 15 }
+contextTokens: 1048576
+pricing: { inputPerM: 0.14, outputPerM: 0.28, cachedInputPerM: 0.0028, note: "Xiaomi MiMo API price. Cache writes are free for a limited time.", source: https://mimo.xiaomi.com/mimo-v2-6/article }
+hardware: { platforms: [cuda], note: "Multi-GPU server; about 310B parameters." }
+variants:
+  - { name: MiMo-V2.6-Flash-RL, params: 311, weights: https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL, note: "Original release checkpoint with the model card and technical report." }
+  - { name: MiMo-V2.6-Flash-MOPD, params: 309, weights: https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-MOPD, note: "MOPD upgrade that reduces tool-call repetition. Served as mimo-v2.6-flash on Xiaomi's API since 25.09.2026; on OpenRouter as xiaomi/mimo-v2.6-flash-mopd." }
+links:
+  weights: https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL
+  homepage: https://mimo.xiaomi.com/mimo-v2-6/article
+  docs: https://mimo.xiaomi.com/blog/mimo-v2-6-tool-call-repetition
+benchmarks:
+  - { name: DeepSWE v1.1, score: 67.9, selfReported: true, source: https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL }
+  - { name: Terminal-Bench 4.0, score: 28.8, selfReported: true, source: https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL }
+  - { name: OSWorld-Verified, score: 80.8, selfReported: true, source: https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL }
+  - { name: Toolathlon-Verified, score: 73.6, selfReported: true, source: https://huggingface.co/XiaomiMiMo/MiMo-V2.6-Flash-RL }
+strengths: [Very cheap API, "MIT licence", "Native image, video and audio input", 1M context, Close to the Pro model on Xiaomi's agent benchmarks]
+limitations: [Still needs a multi-GPU server, "Benchmark settings are not stated in the model card", "Parameter count differs between the RL and MOPD cards (311B vs 309B)"]
+tags: [xiaomi, mimo, moe, multimodal]
+lastChecked: 2026-11-29

@@ -1,0 +1,29 @@
+id: wan-3-0
+name: Wan 3.0
+org: Alibaba Wan team
+released: 2026-08-06
+dateSource: vendor
+summary: Alibaba's all-in-one video model. Text, image, video and audio references in one model, up to 30 s at 1080p and 30 fps with native dialogue, music and sound effects.
+description: |
+  One API model (wan3.0-video) covers text-to-video, first-frame and first-and-last-frame generation, reference-to-video,
+  video editing and video extension. A call can take up to 20 references: up to 10 images, 5 video clips (15 s in total)
+  and 5 audio clips (15 s in total). Output is 480p, 720p or 1080p at 30 fps, 2 to 30 seconds long, with dialogue,
+  background music and sound effects generated with the video. Input and output video seconds are both billed. Alibaba
+  Cloud added wan3.0-video on 06.08.2026 and wan3.0-video-prime on 20.08.2026. No open weights.
+tasks: [video-generation]
+architecture: other
+access: api
+license: { id: Proprietary, commercial: yes }
+io: { in: [text, image, video, audio], out: [video] }
+pricing: { perSecond: 0.2, note: "International region, 1080p: 0.20 USD per second (720p 0.10, 480p 0.05). Input video seconds are billed too. Prime: 0.28 / 0.14 / 0.068. The pricing page also showed a limited-time discount, not checked.", source: https://docs.modelstudio.console.alibabacloud.com/en/model-studio/wan3-0-video }
+hardware: { platforms: [api] }
+variants:
+  - { name: Wan 3.0 Prime, note: "API id wan3.0-video-prime, added 20.08.2026. Same capabilities, priority inference at about 40% higher price; under load some tasks run at the standard rate and are billed at the standard price." }
+links:
+  homepage: https://wan.video/
+  docs: https://docs.modelstudio.console.alibabacloud.com/en/model-studio/wan3-video-generation-guide
+  pricing: https://www.alibabacloud.com/help/en/model-studio/wan3-0-video-prime
+strengths: [Many reference types in one call, Up to 30 s per clip, Native dialogue and sound, Video editing and extension in the same model]
+limitations: [API only, No published benchmarks, "Alibaba does not document how much faster Prime is for video"]
+tags: [alibaba, wan, video]
+lastChecked: 2026-11-29

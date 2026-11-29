@@ -23,6 +23,10 @@ links:
 limitations:
   - API only
 notes: Summary from the official announcement page.
+betterOptions:
+  - id: wan-3-0
+    why: "Newer generation: one model for text, image and reference-to-video plus editing, up to 30 s at 1080p with native dialogue and sound, per Alibaba Cloud."
+    aspects: [quality, modalities]
 tags:
   - alibaba
 lastChecked: 2026-11-19

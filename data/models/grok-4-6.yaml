@@ -31,6 +31,10 @@ strengths:
 limitations:
   - API only
 notes: Summary from the official announcement page.
+betterOptions:
+  - id: grok-4-7
+    why: "Same price and speed, per xAI, on a larger base model with longer RL training. Terminal-Bench 4.0 37.6% vs 20.3% in xAI's own comparison."
+    aspects: [quality]
 tags:
   - xai
 lastChecked: 2026-11-08

@@ -1,0 +1,42 @@
+id: hy4-preview
+name: Hy4 preview
+org: Tencent
+released: 2026-08-27
+dateSource: huggingface
+summary: Early text-only release of Tencent's Hy4. 770B MoE with 49B active, 1M context, Apache-2.0 open weights, aimed at coding and agent work.
+description: |
+  A 78-layer MoE (256 routed experts plus one shared, 8 active per token) with gated DeepSeek-style sparse attention and a
+  native MTP layer for speculative decoding. Tencent calls it an early version that tends to reason too long on complex
+  tasks and verify itself too often. In Tencent's blind rating by 163 experts on 203 engineering tasks it scored 2.99
+  against 2.94 for Kimi K3 and 2.92 for GLM 5.3. Unlike the full Hy4 (November 2026), it has no image input but is
+  released under plain Apache-2.0. BF16 and FP8 weights are on Hugging Face.
+tasks: [chat, coding, agents, reasoning]
+architecture: moe-transformer
+access: both
+license: { id: Apache-2.0, commercial: yes }
+io: { in: [text], out: [text, code] }
+params: { total: 770, active: 49 }
+contextTokens: 1048576
+pricing: { inputPerM: 0.834, outputPerM: 2.501, note: OpenRouter price via SiliconFlow and Tencent Cloud on 29.11.2026., source: https://openrouter.ai/tencent/hy4-preview }
+hardware: { platforms: [cuda], note: "Multi-node or large multi-GPU server, like Hy4. FP8 version available." }
+variants:
+  - { name: Hy4 preview-FP8, params: 770, weights: https://huggingface.co/tencent/Hy4-preview-FP8 }
+links:
+  weights: https://huggingface.co/tencent/Hy4-preview
+  repo: https://github.com/Tencent-Hunyuan/Hy4-preview
+benchmarks:
+  - { name: GPQA Diamond, score: 92.3, selfReported: true, source: https://huggingface.co/tencent/Hy4-preview }
+  - { name: Terminal-Bench 2.1, score: 85.4, selfReported: true, source: https://huggingface.co/tencent/Hy4-preview }
+  - { name: Toolathlon Verified, score: 74.1, selfReported: true, source: https://huggingface.co/tencent/Hy4-preview }
+  - { name: Deep SWE, score: 64.3, selfReported: true, source: https://huggingface.co/tencent/Hy4-preview }
+strengths: [Apache-2.0 licence, 1M context, Strong coding and agent scores for an open model in August 2026]
+limitations: [Huge, Text only, "Tencent calls it an early version that over-reasons and over-verifies", "Release date is the Hugging Face repo creation date; news reports gave 28.08.2026"]
+betterOptions:
+  - id: hy4
+    why: "The finished model adds image input, cuts Tencent's measured hallucination rate from 15.76% to 5.45% and costs about half as much on OpenRouter. The preview keeps the plain Apache-2.0 licence."
+    aspects: [quality, modalities, cost]
+  - id: hy4-flash
+    why: "Higher WorkIndex score (42.1 vs 39.7) at a fraction of the size and cost, per Tencent, with image input."
+    aspects: [cost, size, modalities]
+tags: [hy, tencent, moe]
+lastChecked: 2026-11-29
