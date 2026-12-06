@@ -31,6 +31,10 @@ strengths:
 limitations:
   - API only
 notes: Few details verified yet.
+betterOptions:
+  - id: gemini-4-live
+    why: "Same list prices, over 3x faster to first audio (0.39 s), adjustable thinking, proactive video and 2,000+ preset voices, per Google."
+    aspects: [speed, quality, modalities]
 tags:
   - google
-lastChecked: 2026-11-08
+lastChecked: 2026-12-06

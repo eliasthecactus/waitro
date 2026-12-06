@@ -16,5 +16,9 @@ links:
   weights: https://huggingface.co/Qwen/Qwen3.8-Flash-Next
 strengths: [Very fast per token, Strong for its active size]
 limitations: [Large memory footprint]
+betterOptions:
+  - id: qwen4-35b-a3b
+    why: Newer Qwen architecture with a substantially smaller checkpoint, native video input and Apache-2.0 weights.
+    aspects: [memory, size, modalities, license]
 tags: [qwen, moe]
-lastChecked: 2026-11-08
+lastChecked: 2026-12-06

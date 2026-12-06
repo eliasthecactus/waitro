@@ -1,0 +1,38 @@
+id: olmicro
+name: Olmicro
+org: Ai2
+released: 2026-11-30
+dateSource: vendor
+summary: Fully open suite of five small hybrid base LMs (275M to 2.7B) with 64K context and 1,707 intermediate checkpoints, built for research on modest compute.
+description: |
+  All five sizes share one recipe: Gated DeltaNet and full-attention layers at 4:1, no positional encoding, pretraining
+  on about 2,000 tokens per non-embedding parameter, then 100B tokens of mid-training and 100B of long-context
+  extension to 64K. Every intermediate checkpoint is a branch of the Hugging Face repo, with Olmo-core checkpoints
+  (optimizer state included), data and code to reproduce pretraining. Ai2 estimates the 2.7B model needs 1.55 GiB of
+  context memory at 65,536 tokens.
+tasks: [on-device-llm]
+architecture: hybrid
+access: open-weights
+license: { id: Apache-2.0, commercial: yes, note: "Ai2 intends it for research and education under its Responsible Use Guidelines." }
+io: { in: [text], out: [text] }
+params: { total: 2.69 }
+contextTokens: 65536
+hardware: { platforms: [cuda], note: "Needs trust_remote_code and flash-linear-attention for fast Gated DeltaNet kernels; vLLM via Ai2's plugin." }
+variants:
+  - { name: Olmicro 2.7B Base, params: 2.69, weights: https://huggingface.co/allenai/olmicro-2.7b-base }
+  - { name: Olmicro 1.4B Base, params: 1.42, weights: https://huggingface.co/allenai/olmicro-1.4b-base }
+  - { name: Olmicro 810M Base, params: 0.81, weights: https://huggingface.co/allenai/olmicro-810m-base }
+  - { name: Olmicro 450M Base, params: 0.454, weights: https://huggingface.co/allenai/olmicro-450m-base }
+  - { name: Olmicro 275M Base, params: 0.276, weights: https://huggingface.co/allenai/olmicro-275m-base }
+links:
+  repo: https://github.com/allenai/olmicro
+  paper: https://allenai.org/papers/olmicro
+  weights: https://huggingface.co/allenai/olmicro-2.7b-base
+  homepage: https://allenai.org/blog/olmicro
+benchmarks:
+  - { name: OlmoBaseEval, score: 56.5, setting: "2.7B, average of five task clusters", selfReported: true, source: https://allenai.org/blog/olmicro }
+  - { name: OlmoBaseEval generative QA, score: 68.6, setting: 2.7B, selfReported: true, source: https://allenai.org/blog/olmicro }
+strengths: ["Everything is open, including data and every checkpoint", Low KV-cache memory at long context, Good base for post-training experiments]
+limitations: [Base models only with no instruction or safety tuning, Mostly English, "Behind math- and code-focused base models of similar size", Custom architecture not yet in upstream transformers or vLLM]
+tags: [open-science, ai2, hybrid, small]
+lastChecked: 2026-12-06

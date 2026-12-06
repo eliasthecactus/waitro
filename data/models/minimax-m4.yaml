@@ -1,0 +1,41 @@
+id: minimax-m4
+name: MiniMax-M4
+org: MiniMax
+released: 2026-12-04
+dateSource: vendor
+summary: MiniMax's flagship natively multimodal MoE (2.74T total, 66B active) with 1M context, aimed at long-horizon coding and agents. API now; weights promised later.
+description: |
+  All 68 attention layers use MiniMax Sparse Attention 2, which MiniMax says cuts per-token KV cache 4× against the
+  previous version, with KV cache offloaded to SSD during decoding (MFlashKV). Post-trained with large-scale RL across
+  28 domain specialists merged into one model. Thinking is always on, with adjustable effort. The API takes text,
+  image and video input. MiniMax says it weakened some cybersecurity abilities in this public version and will offer a
+  separate Cyber edition to vetted security researchers.
+tasks: [coding, agents, chat]
+architecture: moe-transformer
+access: api
+license: { id: Proprietary, commercial: yes, note: "API only for now; MiniMax says it will release the weights after safety evaluations, hopefully within a few weeks." }
+io: { in: [text, image, video], out: [text, code] }
+params: { total: 2740, active: 66 }
+contextTokens: 1000000
+pricing: { inputPerM: 0.8, outputPerM: 3.1, cachedInputPerM: 0.05, source: https://platform.minimax.io/docs/pricing/overview }
+hardware: { platforms: [api] }
+links:
+  repo: https://github.com/MiniMax-AI/MiniMax-M4
+  paper: https://github.com/MiniMax-AI/MiniMax-M4/blob/main/docs/MiniMax_M4_Technical_Report.pdf
+  homepage: https://www.minimax.io/blog/m4
+  docs: https://platform.minimax.io/docs/guides/text-generation
+  pricing: https://platform.minimax.io/docs/pricing/overview
+benchmarks:
+  - { name: FrontierCode-AA 2.0, score: 33.0, selfReported: true, source: https://www.minimax.io/blog/m4 }
+  - { name: Posttrain Bench v1.2, score: 38.2, selfReported: true, source: https://www.minimax.io/blog/m4 }
+  - { name: Finance Agent v2.1, score: 66.7, selfReported: true, source: https://www.minimax.io/blog/m4 }
+  - { name: Code Arena (WebDev), score: 1725, unit: Elo, selfReported: true, source: https://www.minimax.io/blog/m4 }
+strengths: [Long-horizon agentic coding, 1M context with image and video input, Low price for a flagship]
+limitations:
+  - "Weights not released yet, so API only"
+  - "Behind Claude Opus 5.5, Gemini 4 Neon and GPT-6.2 Sol on MiniMax's own charts"
+  - Thinking cannot be turned off
+  - Cybersecurity abilities deliberately weakened in the public version
+notes: Also available through MiniMax's M Plan subscription and the MiniMax Code client.
+tags: [minimax, moe, long-context, frontier]
+lastChecked: 2026-12-06

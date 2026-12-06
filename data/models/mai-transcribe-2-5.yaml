@@ -1,0 +1,30 @@
+id: mai-transcribe-2-5
+name: MAI Transcribe 2.5
+org: Microsoft
+released: 2026-12-03
+dateSource: vendor
+summary: Transcribes recorded speech in 65 languages with speaker labels, word-level timestamps, and up to 10,000 custom keywords.
+description: |
+  Microsoft Foundry's Fast Transcription API offers MAI-Transcribe-2.5 with automatic language detection,
+  optional speaker diarization and word timestamps, and a choice of verbatim or cleaned-up transcripts.
+  The model is also served by OpenRouter and Vercel AI Gateway.
+tasks: [speech-to-text, diarization]
+access: api
+license: { id: Proprietary, commercial: yes, note: Use is subject to the hosting provider's terms. }
+io: { in: [audio], out: [text, structured] }
+pricing:
+  note: "$0.10 per hour of audio. Microsoft lists this as a promotional rate through the end of 2026."
+  source: https://microsoft.ai/models/mai-transcribe-2-5/
+hardware: { platforms: [api] }
+links:
+  homepage: https://microsoft.ai/models/mai-transcribe-2-5/
+  docs: https://learn.microsoft.com/en-us/azure/ai-services/speech-service/mai-transcribe?pivots=programming-language-rest
+  pricing: https://openrouter.ai/microsoft/mai-transcribe-2.5
+  demo: https://labs.microsoft.ai/?model=mai-transcribe-2-5
+benchmarks:
+  - { name: FLEURS word error rate, score: 4.5, unit: "%", setting: "Test split, 64 languages with language specified; excludes Serbian", lowerIsBetter: true, selfReported: true, source: https://microsoft.ai/pdf/MAI-Transcribe-2.5-Model-Card-Memo.pdf }
+limitations:
+  - Foundry access is limited to supported Azure regions. Diarization has a shorter recording limit than transcription alone.
+  - Keyword biasing supplies hints rather than forcing words into the transcript.
+tags: [microsoft, transcription, multilingual]
+lastChecked: 2026-12-06

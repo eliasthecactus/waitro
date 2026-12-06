@@ -1,0 +1,43 @@
+id: molmo-3
+name: Molmo 3
+org: Ai2
+released: 2026-12-03
+dateSource: vendor
+summary: Open 4B and 8B vision-language models for 3D and spatial understanding with pointing, segmentation masks, point depth, surface normals and 3D boxes from text queries.
+description: |
+  Built on Qwen3 LLMs and a SigLIP 2 vision encoder, with dedicated pointing and segmentation heads instead of
+  coordinates as text. Takes text, images, multi-image sets, video, input points and an optional depth map; returns
+  text plus grounded JSON (points, COCO RLE masks, depth or normals at points, 3D boxes, tracks). Keeps Molmo 2's
+  general image and video QA. Weights, training data, code and a vLLM plugin are released.
+tasks: [image-understanding, segmentation, object-detection]
+architecture: transformer
+access: open-weights
+license: { id: Apache-2.0, commercial: limited, note: "Weights are Apache 2.0, but Ai2 says it was trained on third-party datasets limited to academic and non-commercial research; review them before commercial use." }
+io: { in: [text, image, video, depth], out: [text, structured, mask] }
+params: { total: 8.7 }
+weightsSizeGB: 35
+hardware: { platforms: [cuda], minVramGB: 16, note: "Ai2 recommends at least 16 GB for 4B and 24 GB for 8B; fp32 checkpoints are 20 GB and 35 GB." }
+variants:
+  - { name: Molmo3-8B, params: 8.7, weights: https://huggingface.co/allenai/Molmo3-8B }
+  - { name: Molmo3-4B, params: 4.88, weights: https://huggingface.co/allenai/Molmo3-4B }
+links:
+  repo: https://github.com/allenai/molmo3
+  paper: https://allenai.org/papers/molmo3
+  weights: https://huggingface.co/allenai/Molmo3-8B
+  homepage: https://allenai.org/blog/molmo3
+  demo: https://playground.allenai.org/?model=molmo3-8b
+benchmarks:
+  - { name: Depth-Eval, score: 83.0, unit: "δ1.25", setting: 8B, selfReported: true, source: https://huggingface.co/allenai/Molmo3-8B }
+  - { name: NYUv2 normals, score: 67.8, unit: "% < 11.25°", setting: 8B, selfReported: true, source: https://huggingface.co/allenai/Molmo3-8B }
+  - { name: PixMo-Points2, score: 86.8, unit: F1, setting: 8B, selfReported: true, source: https://huggingface.co/allenai/Molmo3-8B }
+  - { name: Omni3D, score: 32.1, unit: AP3D, setting: 8B, selfReported: true, source: https://huggingface.co/allenai/Molmo3-8B }
+  - { name: Spatial reasoning average (7 benchmarks), score: 64.9, setting: 8B, selfReported: true, source: https://huggingface.co/allenai/Molmo3-8B }
+strengths: [Point-level depth and surface normals ahead of closed VLMs on Ai2's tests, "Pointing, masks and 3D boxes from free-form text", Fully open weights data and code]
+limitations:
+  - "Depth and normals come at points or for objects, not as dense depth maps"
+  - SAM 3 is still better on SA-Co/Gold segmentation
+  - Weaker on long videos and complex step-by-step reasoning
+  - 3D accuracy drops outdoors and on unusual lenses such as panoramas
+  - "Not for coding, tool use or direct robot actions"
+tags: [ai2, vision-language, spatial, grounding, 3d]
+lastChecked: 2026-12-06

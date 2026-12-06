@@ -1,0 +1,34 @@
+id: gemini-4-live
+name: Gemini 4 Live
+org: Google
+released: 2026-12-02
+dateSource: vendor
+summary: Real-time Gemini voice model that can follow a camera or screen feed and use tools while carrying on a conversation.
+description: |
+  The Gemini Live API model `gemini-4-live` handles low-latency conversations by default. Higher thinking levels
+  let it give spoken updates while reasoning and calling tools in the background. Proactive Video lets it speak up
+  about changes in a live camera or screen feed.
+tasks: [chat, agents, reasoning, image-understanding]
+access: api
+license: { id: Proprietary, commercial: yes, note: Subject to the Gemini API Additional Terms of Service. }
+io: { in: [text, image, audio, video], out: [audio, text] }
+contextTokens: 131072
+maxOutputTokens: 65536
+pricing:
+  inputPerM: 0.75
+  outputPerM: 4.5
+  note: "Token fields are text rates. Paid audio is $3 input and $12 output per million tokens (about $0.005/min in and $0.018/min out). Image/video input is $1 per million tokens (about $0.002/min). Free tier available."
+  source: https://aistudio.google.com/docs/pricing#gemini-4-live
+hardware: { platforms: [api] }
+links:
+  homepage: https://deepmind.google/models/model-cards/gemini-4-audio/
+  docs: https://aistudio.google.com/docs/models/gemini-4-live
+  pricing: https://aistudio.google.com/docs/pricing#gemini-4-live
+  demo: https://aistudio.google.com/live
+benchmarks:
+  - { name: Tau Voice v2, score: 79.6, unit: '%', setting: High thinking level; Gemini 3.8 Live scored 65.1%, selfReported: true, source: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-4-live-gemini-4-live-translate/ }
+limitations:
+  - Proactive Video is in preview at launch. Custom voice replication requires a Tier 3 API project and verified consent.
+  - Higher thinking levels require asynchronous tool calls and do not support function response scheduling.
+tags: [google, realtime, voice-agents]
+lastChecked: 2026-12-06

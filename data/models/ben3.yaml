@@ -1,0 +1,52 @@
+id: ben3
+name: BEN3
+org: Prama LLC (BackgroundErase)
+released: 2026-10-04
+dateSource: vendor
+summary: Background remover for images and video. MIT open weights cover only the candidate-mask generator; the full model with mask fusion is API-only.
+description: |
+  A DINOv3 ViT-B/16 encoder with a DPT-style decoder proposes three candidate alpha masks at 1024×1024.
+  In the open release, a learned score head picks one of them. The full commercial model (research name MHFNet)
+  adds a second-stage fusion network that reads the image together with all three candidates and builds a new mask.
+  That fusion stage is only available through the BackgroundErase API, web app or a paid on-device licence.
+tasks: [background-removal, segmentation]
+architecture: transformer
+access: both
+license:
+  id: MIT
+  commercial: yes
+  note: Covers the open hypothesis generator and code, subject to third-party terms such as the DINOv3 backbone. The fusion network is proprietary.
+io: { in: [image, video], out: [image, mask, video] }
+weightsSizeGB: 0.46
+pricing:
+  perImage: 0.01
+  note: "API needs the Business plan at $20/month plus $0.01 per image, with 1,000 trial calls. Enterprise volume pricing goes as low as $0.0025 per image."
+  source: https://backgrounderase.com/pricing
+hardware:
+  platforms: [cuda, api]
+  note: Official examples run on CUDA. Transparent WebM output and audio muxing need ffmpeg and ffprobe.
+links:
+  repo: https://github.com/PramaLLC/BEN3
+  weights: https://huggingface.co/PramaLLC/BEN3
+  paper: https://arxiv.org/abs/2611.38399
+  homepage: https://backgrounderase.com/research/ben3
+  docs: https://backgrounderase.com/docs
+  pricing: https://backgrounderase.com/pricing
+  demo: https://huggingface.co/spaces/PramaLLC/BEN3
+benchmarks:
+  - { name: DIS5K weighted F-measure, score: 0.905, setting: "DIS-TE1–4, 1024×1024, full API model with fusion (not the open weights)", selfReported: true, source: https://backgrounderase.com/research/ben3 }
+  - { name: DIS5K MAE, score: 0.026, lowerIsBetter: true, setting: "DIS-TE1–4, 1024×1024, full API model with fusion (not the open weights)", selfReported: true, source: https://backgrounderase.com/research/ben3 }
+  - { name: DIS5K IoU, score: 0.861, setting: "DIS-TE1–4, 1024×1024, full API model with fusion (not the open weights)", selfReported: true, source: https://backgrounderase.com/research/ben3 }
+strengths:
+  - Small MIT-licensed checkpoint (about 0.46 GB) that allows commercial use
+  - Built-in video mode that outputs transparent WebM or a solid-background MP4
+  - Batched image inference
+  - Fine hair, wires and thin structures (authors' examples)
+limitations:
+  - The published DIS5K scores are for the API-only fusion model, not the open generator
+  - Trained on a proprietary set of about 38,000 images
+  - The fusion model adds a second high-resolution pass, which costs extra compute and memory
+  - Very new (open weights Dec 2026); not independently benchmarked yet
+notes: The API has served BEN3 since 4 October 2026 (vendor blog). The open generator weights were published on Hugging Face on 1 December 2026.
+tags: [cutout, matting, video-matting, dinov3]
+lastChecked: 2026-12-06

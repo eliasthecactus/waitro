@@ -1,0 +1,46 @@
+id: visionpsy2-850m
+name: VisionPsy2-850M
+org: Tether AI Research (QVAC)
+released: 2026-12-03
+dateSource: huggingface
+summary: Sub-1B vision-language model for phones that reads documents, charts and photos; the authors score it level with Qwen3.5-2B at under half the size. Apache-2.0.
+description: |
+  A post-trained Qwen3.5-0.8B (hybrid Gated DeltaNet and full-attention decoder with the native Qwen3.5 vision encoder),
+  improved with logit distillation from Qwen3.5-2B, merged GRPO specialist runs and on-policy alignment. It handles
+  single and multiple images and multi-turn chat in non-thinking mode. Runs in Transformers and vLLM on servers, and in
+  llama.cpp and the QVAC SDK on device from 4-bit GGUF builds.
+tasks: [image-understanding, ocr, on-device-llm]
+architecture: hybrid
+access: open-weights
+license: { id: Apache-2.0, commercial: yes, note: "The model card says it is released for research and educational exploration; the licence itself is plain Apache 2.0." }
+io: { in: [image, text], out: [text] }
+params: { total: 0.85 }
+contextTokens: 131072
+weightsSizeGB: 1.71
+hardware:
+  platforms: [cuda, apple-silicon, cpu]
+  note: "BF16 safetensors are 1.71 GB; the Q4_0 GGUF is 0.50 GB plus a 0.11 GB vision projector. About 1.2 GB peak RAM on a Galaxy S26+ at 512×512 (authors' numbers)."
+links:
+  weights: https://huggingface.co/qvac/VisionPsy2-850M
+  repo: https://github.com/tether-ai-research/qvac-visionpsy2
+  homepage: https://huggingface.co/blog/qvac/visionpsy2-blog
+variants:
+  - { name: VisionPsy2-850M-GGUF, params: 0.85, weights: https://huggingface.co/qvac/VisionPsy2-850M-GGUF, note: "Q4 to BF16 builds for llama.cpp and the QVAC SDK" }
+benchmarks:
+  - { name: 26-benchmark average, score: 69.3, setting: "In-house VLMEvalKit, non-thinking; Qwen3.5-2B 69.25, Qwen3.5-0.8B 59.70", selfReported: true, source: https://huggingface.co/qvac/VisionPsy2-850M }
+  - { name: DocVQA, score: 95.55, unit: "%", setting: "In-house VLMEvalKit", selfReported: true, source: https://huggingface.co/qvac/VisionPsy2-850M }
+  - { name: OCRBench, score: 87.5, unit: "%", setting: "In-house VLMEvalKit", selfReported: true, source: https://huggingface.co/qvac/VisionPsy2-850M }
+  - { name: MMMU, score: 46.67, unit: "%", setting: "In-house VLMEvalKit", selfReported: true, source: https://huggingface.co/qvac/VisionPsy2-850M }
+  - { name: MM-IFEval, score: 58.35, unit: "%", setting: "In-house VLMEvalKit", selfReported: true, source: https://huggingface.co/qvac/VisionPsy2-850M }
+  - { name: Decode speed, score: 74.9, unit: tok/s, setting: "Q4_0 GGUF, Galaxy S26+ GPU, llama.cpp", selfReported: true, source: https://huggingface.co/qvac/VisionPsy2-850M }
+strengths:
+  - Strong document, chart and OCR reading for its size (95.6 DocVQA, 81.2 ChartQA per the authors)
+  - Fits in about 1.2 GB of RAM on a phone with 4-bit weights
+  - Multi-image and multi-turn conversations
+  - Stock Qwen3.5 checkpoint, no trust_remote_code needed
+limitations:
+  - All scores come from the authors' own evaluation harness; not independently reproduced yet
+  - Non-thinking mode only; put the image before the text in the prompt
+  - Very new (Dec 2026)
+tags: [vlm, tiny, on-device, gguf, qwen3.5]
+lastChecked: 2026-12-06

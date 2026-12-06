@@ -1,0 +1,27 @@
+id: gemini-4-live-translate
+name: Gemini 4 Live Translate
+org: Google
+released: 2026-12-02
+dateSource: vendor
+summary: Continuous speech-to-speech translation in more than 70 languages, with optional transcripts and output that can preserve the speaker's voice.
+description: |
+  The Gemini Live API model `gemini-4-live-translate` translates as the speaker talks rather than waiting for
+  a turn to end. It mirrors the source speaker's tone, pacing, and pitch by default or can use a preset voice.
+  Echo reduction helps prevent it from translating its own playback.
+tasks: [translation]
+access: api
+license: { id: Proprietary, commercial: yes, note: Subject to the Gemini API Additional Terms of Service. }
+io: { in: [audio], out: [audio, text] }
+pricing:
+  note: "Paid audio is $3.50 per million input tokens and $21 per million output tokens (about $0.0053/min in and $0.0315/min out). Billing uses total audio tokens consumed. Free tier available."
+  source: https://aistudio.google.com/docs/pricing#gemini-4-live-translate
+hardware: { platforms: [api] }
+links:
+  homepage: https://deepmind.google/models/model-cards/gemini-4-audio/#distribution
+  docs: https://aistudio.google.com/docs/live-api/live-translate
+  pricing: https://aistudio.google.com/docs/pricing#gemini-4-live-translate
+limitations:
+  - Audio input only. Text transcripts are optional outputs.
+  - No tool calling or support for custom voices enrolled through the Voices API.
+tags: [google, realtime, speech-translation]
+lastChecked: 2026-12-06

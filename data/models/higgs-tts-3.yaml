@@ -15,5 +15,9 @@ links:
   weights: https://huggingface.co/bosonai/higgs-tts-3-4b
 strengths: ["Speaks rather than reads", "85 languages under 5% WER per Boson", "Inline control of emotion, pauses and sound effects"]
 limitations: [Non-commercial]
+betterOptions:
+  - id: higgs-tts-3-1
+    why: "Boson's newer model covers 197 languages, streams text input for voice agents and allows commercial use, but is API only with no public weights."
+    aspects: [languages, license]
 tags: [tts, voice-agents]
-lastChecked: 2026-11-08
+lastChecked: 2026-12-06

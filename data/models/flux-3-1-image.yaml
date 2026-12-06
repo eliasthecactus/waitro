@@ -1,0 +1,30 @@
+id: flux-3-1-image
+name: FLUX 3.1 Image
+org: Black Forest Labs
+released: 2026-12-03
+dateSource: vendor
+summary: Generates and edits images up to 4K, with fast and quality modes, painted masks, bounding boxes and up to ten reference images.
+tasks: [image-generation, image-editing]
+access: api
+license:
+  id: Proprietary
+  commercial: yes
+  note: Commercial use of generated images is included under BFL's API terms. Self-hosting requires a separate enterprise agreement.
+io: { in: [text, image, mask], out: [image] }
+pricing:
+  perImage: 0.015
+  note: "List prices at 1 MP: $0.015 in fast mode and $0.030 in quality mode. The launch discount halves both prices. Larger outputs cost more; input images are included."
+  source: https://bfl.ai/pricing?category=flux+3.1+image
+hardware: { platforms: [api] }
+links:
+  homepage: https://bfl.ai/blog/flux-3-1
+  docs: https://docs.bfl.ai/flux_3_1/flux31_image_overview
+  pricing: https://bfl.ai/pricing?category=flux+3.1+image
+  demo: https://flux-tools.bfl.ai/image-studio
+strengths:
+  - Painted masks constrain local edits; bounding boxes specify object placement
+  - Fast mode favors throughput; quality mode favors typography, detail and consistency across references
+limitations:
+  - No public weights; hosted access through the BFL API or Image Studio
+  - Signed API result URLs expire after one hour
+lastChecked: 2026-12-06

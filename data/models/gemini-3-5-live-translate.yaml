@@ -26,6 +26,10 @@ links:
 limitations:
   - API only
 notes: Few details verified yet.
+betterOptions:
+  - id: gemini-4-live-translate
+    why: "Same audio prices, translation starts in under two seconds instead of over three, higher accuracy and echo reduction, per Google."
+    aspects: [speed, quality]
 tags:
   - google
-lastChecked: 2026-11-19
+lastChecked: 2026-12-06

@@ -1,0 +1,43 @@
+id: visionpsy2-490m
+name: VisionPsy2-490M
+org: Tether AI Research (QVAC)
+released: 2026-12-03
+dateSource: huggingface
+summary: Pruned 490M vision-language model for phones with under 1 GB of RAM; the authors score it above the Qwen3.5-0.8B it was cut from. Latin-script text only. Apache-2.0.
+description: |
+  Qwen3.5-0.8B compressed by depth pruning (24 to 16 layers), MLP width pruning and removal of non-Latin vocabulary,
+  then recovered with distillation from Qwen3.5-2B, specialist GRPO rounds and light on-policy alignment. It reads
+  documents, charts and photos, handles multiple images and multi-turn chat, and runs in Transformers, vLLM,
+  llama.cpp and the QVAC SDK.
+tasks: [image-understanding, ocr, on-device-llm]
+architecture: hybrid
+access: open-weights
+license: { id: Apache-2.0, commercial: yes, note: "The model card says it is released for research and educational exploration; the licence itself is plain Apache 2.0." }
+io: { in: [image, text], out: [text] }
+params: { total: 0.49 }
+contextTokens: 131072
+weightsSizeGB: 0.98
+hardware:
+  platforms: [cuda, apple-silicon, cpu]
+  note: "BF16 safetensors are 0.98 GB; GGUF builds from 4-bit to FP32. 776 MiB peak RAM on a Galaxy S26+ and 520 MiB on an iPhone 17 at 512×512 (authors' numbers)."
+links:
+  weights: https://huggingface.co/qvac/VisionPsy2-490M
+  repo: https://github.com/tether-ai-research/qvac-visionpsy2
+  homepage: https://huggingface.co/blog/qvac/visionpsy2-blog
+variants:
+  - { name: VisionPsy2-490M-GGUF, params: 0.49, weights: https://huggingface.co/qvac/VisionPsy2-490M-GGUF, note: "Q4 to FP32 builds for llama.cpp and the QVAC SDK" }
+benchmarks:
+  - { name: 26-benchmark average, score: 60.98, setting: "In-house VLMEvalKit, non-thinking; Qwen3.5-0.8B 59.70, VisionPsy2-850M 69.30", selfReported: true, source: https://huggingface.co/qvac/VisionPsy2-490M }
+  - { name: MM-IFEval, score: 47.14, unit: "%", setting: "In-house VLMEvalKit", selfReported: true, source: https://huggingface.co/qvac/VisionPsy2-490M }
+  - { name: Decode speed, score: 120.5, unit: tok/s, setting: "Q4_0 GGUF, Galaxy S26+ GPU, llama.cpp", selfReported: true, source: https://huggingface.co/qvac/VisionPsy2-490M }
+  - { name: Time to first token, score: 0.17, unit: s, setting: "Q4_0 GGUF, iPhone 17 GPU, 512×512 image", lowerIsBetter: true, selfReported: true, source: https://huggingface.co/qvac/VisionPsy2-490M }
+strengths:
+  - Under 1 GB of RAM on a phone, so it coexists with other apps
+  - About 23% faster than VisionPsy2-850M while keeping 88% of its score (authors' numbers)
+  - Multi-image and multi-turn conversations
+limitations:
+  - Non-Latin scripts (CJK, Arabic, Cyrillic, Devanagari, Hangul) were cut from the vocabulary; use VisionPsy2-850M for those
+  - All scores come from the authors' own evaluation harness; not independently reproduced yet
+  - Very new (Dec 2026)
+tags: [vlm, tiny, on-device, gguf, pruned]
+lastChecked: 2026-12-06

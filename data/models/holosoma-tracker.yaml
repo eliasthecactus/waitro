@@ -1,0 +1,36 @@
+id: holosoma-tracker
+name: Holosoma-Tracker
+org: Amazon Frontier AI & Robotics
+released: 2026-11-30
+dateSource: github
+summary: Open-weight whole-body motion tracking policies that turn reference motion into joint commands for the 29-DoF Unitree G1 humanoid.
+description: |
+  Holosoma-Local follows a teleoperated or recorded reference in the robot's heading frame. Holosoma-Global
+  also follows world-frame position when given a root pose from motion capture or lidar-inertial odometry.
+  The release includes training code, inference tooling, and a reproducible simulation evaluation kit.
+tasks: [agents]
+access: open-weights
+license:
+  id: Unspecified
+  commercial: unknown
+  note: "Code is Apache-2.0. The checkpoint license is pending according to the model card, which also lists separate motion-data terms."
+io: { in: [structured], out: [structured] }
+hardware:
+  platforms: [onnx]
+  note: The checkpoints target the 29-DoF Unitree G1 and can be run on its model in MuJoCo.
+variants:
+  - { name: Holosoma-Local, weights: https://github.com/amazon-far/holosoma/releases/download/holosoma-tracker-v1.0/holosoma_local.onnx, note: Heading-frame PPO tracker }
+  - { name: Holosoma-Global (motion capture), weights: https://github.com/amazon-far/holosoma/releases/download/holosoma-tracker-v1.0/holosoma_global_mocap.onnx, note: World-frame tracker with a motion-capture or simulated root pose }
+  - { name: Holosoma-Global (Super Odometry), weights: https://github.com/amazon-far/holosoma/releases/download/holosoma-tracker-v1.0/holosoma_global_superodom.onnx, note: World-frame tracker adapted for lidar-inertial odometry }
+  - { name: Holosoma-FastSAC, weights: https://github.com/amazon-far/holosoma/releases/download/holosoma-tracker-v1.0/holosoma_local_fastsac.onnx, note: Experimental off-policy local tracker }
+links:
+  homepage: https://amazon-far.github.io/holosoma-tracker/
+  paper: https://arxiv.org/abs/2611.40248
+  repo: https://github.com/amazon-far/holosoma/tree/release/holosoma-tracker
+  weights: https://github.com/amazon-far/holosoma/releases/tag/holosoma-tracker-v1.0
+  docs: https://github.com/amazon-far/holosoma/blob/release/holosoma-tracker/src/holosoma_tracker/MODEL_CARD.md
+limitations:
+  - Tracks a supplied motion reference rather than planning a task or checking the motion for collisions.
+  - Local tracking can drift over long clips. World-frame tracking requires a valid root pose.
+tags: [robotics, motion-tracking, onnx]
+lastChecked: 2026-12-06

@@ -1,0 +1,47 @@
+id: anystitch
+name: AnyStitch
+org: Zixuan Chen, Lingen Li, Junhao Zhuang, Ruikang Li, Tianfan Xue (CUHK, Tsinghua, Shanghai AI Lab)
+released: 2026-11-29
+dateSource: github
+summary: Generative panorama stitching for photos taken from different positions. A FLUX.2 klein LoRA guided by Depth Anything 3 geometry.
+description: |
+  Depth Anything 3 estimates a depth map and camera pose for each photo. The photos are then projected into a target
+  view that you choose: rectilinear, cylindrical, equirectangular or parallel. A FLUX.2 [klein] 9B diffusion transformer
+  with the AnyStitch LoRA generates the panorama one window at a time. A hierarchical projected RoPE places each input
+  patch at its projected position, so large parallax doesn't produce seams or doubled objects. The paper appeared in
+  ACM TOG (SIGGRAPH Asia 2026).
+tasks: [image-editing]
+architecture: diffusion
+access: open-weights
+license:
+  id: Apache-2.0
+  commercial: no
+  note: The code is Apache-2.0, but running it needs FLUX.2 klein 9B (FLUX Non-Commercial License) and DA3NESTED-GIANT-LARGE (CC-BY-NC-4.0).
+io: { in: [image], out: [image] }
+weightsSizeGB: 0.68
+hardware:
+  platforms: [cuda]
+  note: Linux and an NVIDIA GPU with CUDA 12.4 and PyTorch 2.6. Downloads FLUX.2 klein 9B and Depth Anything 3 Giant on first run. Reference results used an A800.
+variants:
+  - { name: "v1 (improved, 675 MB LoRA)", weights: https://drive.google.com/file/d/1Dyl7JsMjekCJSVea-oZmKhwawATSZhSu/view?usp=sharing }
+  - { name: Paper checkpoint (169 MB LoRA), weights: https://drive.google.com/file/d/1wEEZ57VFEAePuEhIAHIClJsE2ghzJU4-/view?usp=sharing, note: Use with stitch_old.py to reproduce the paper results }
+links:
+  repo: https://github.com/cecret3350/AnyStitch
+  paper: https://arxiv.org/abs/2611.37898
+  weights: https://drive.google.com/file/d/1Dyl7JsMjekCJSVea-oZmKhwawATSZhSu/view?usp=sharing
+  homepage: https://cecret3350.github.io/AnyStitch/
+benchmarks:
+  - { name: Stitching Image Quality Score (PTIS), score: 9.40, setting: "Two-view, MLLM-graded", selfReported: true, source: https://cecret3350.github.io/AnyStitch/ }
+  - { name: Stitching Image Quality Score (RISMR), score: 9.71, setting: "Two-view, MLLM-graded", selfReported: true, source: https://cecret3350.github.io/AnyStitch/ }
+strengths:
+  - Handles large parallax between shots where classic warping-based stitchers leave seams or ghosts
+  - Accepts two to many views and lets you pick the target viewpoint and projection
+  - Also handles cross-time stitching, HDR fusion of two exposures and outpainting (paper examples)
+limitations:
+  - Generative, so it can invent or change details in the overlap and filled areas
+  - Practically non-commercial because of the FLUX.2 klein and DA3 Giant licences
+  - Heavy pipeline, a 9B diffusion model plus a giant depth model
+  - Code for very large panoramas and cleaned-up training code is not released yet
+  - LoRA weights are hosted on Google Drive rather than a model hub
+tags: [panorama, image-stitching, lora, flux-2, parallax]
+lastChecked: 2026-12-06

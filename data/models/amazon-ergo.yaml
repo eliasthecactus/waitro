@@ -1,0 +1,46 @@
+id: amazon-ergo
+name: Amazon Ergo
+org: Amazon Frontier Model Research
+released: 2026-12-01
+dateSource: vendor
+summary: Text-only reasoning model for software engineering and long-running tool workflows, with downloadable weights and an Amazon Bedrock API.
+tasks: [coding, agents, reasoning]
+architecture: moe-transformer
+params: { total: 1100, active: 55 }
+contextTokens: 1048576
+maxOutputTokens: 131072
+access: both
+license:
+  id: Amazon Ergo Open-Weights License
+  commercial: limited
+  note: Commercial use and redistribution are permitted under the acceptable use policy. Model-as-a-service businesses with over $20 million in aggregate annual gross revenue need a separate agreement to offer Ergo.
+io: { in: [text], out: [text, code, structured] }
+weightsSizeGB: 626
+hardware:
+  platforms: [cuda, api]
+  note: The MXFP4 checkpoint alone is a 626 GB download. The linked model card provides vLLM and SGLang recipes for multi-GPU serving.
+pricing:
+  inputPerM: 1
+  cachedInputPerM: 0.03
+  outputPerM: 3
+  note: Bedrock Global cross-Region rates. US Geo cross-Region rates are higher; in-Region inference is not supported.
+  source: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html#model-card-amazon-ergo-1-0-pricing
+variants:
+  - { name: MXFP4, weights: https://huggingface.co/Amazon-FMR/Ergo }
+  - { name: MXFP8, weights: https://huggingface.co/Amazon-FMR/Ergo-mxfp8 }
+  - { name: BF16, weights: https://huggingface.co/Amazon-FMR/Ergo-bf16, note: Use this checkpoint for inference or fine-tuning with Transformers. }
+links:
+  homepage: https://www.aboutamazon.com/amazon-ergo
+  weights: https://huggingface.co/Amazon-FMR/Ergo
+  docs: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html
+  pricing: https://docs.aws.amazon.com/bedrock/latest/userguide/model-card-amazon-ergo-1-0.html#model-card-amazon-ergo-1-0-pricing
+benchmarks:
+  - { name: DeepSWE, score: 74.2, unit: '%', setting: pass@1, selfReported: true, source: https://huggingface.co/Amazon-FMR/Ergo }
+strengths:
+  - Long context with tool calling and structured outputs on Bedrock
+  - Self-hosting and fine-tuning checkpoints in three precisions
+limitations:
+  - Text only; does not accept screenshots or other visual inputs
+  - Self-hosting requires substantial accelerator memory even at 4-bit precision
+  - Bedrock Turbo mode is in limited preview, not standard API availability
+lastChecked: 2026-12-06

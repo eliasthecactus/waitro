@@ -1,0 +1,28 @@
+id: velvetvoice
+name: VelvetVoice
+org: Yatharth Sharma
+released: 2026-11-28
+dateSource: huggingface
+summary: Lightweight English text-to-speech with streaming, preset voices, text-prompted voice design and cloning from a reference clip.
+tasks: [text-to-speech, voice-cloning]
+access: open-weights
+license:
+  id: CC-BY-4.0
+  commercial: yes
+  note: Model weights are CC BY 4.0 and require attribution. The inference code is Apache-2.0.
+io: { in: [text, audio], out: [audio] }
+hardware:
+  platforms: [cpu, cuda]
+  note: Mini and Small bundles run offline once their weights are downloaded.
+links:
+  repo: https://github.com/ysharma3501/VelvetVoice
+  weights: https://huggingface.co/YatharthS/VelvetVoice
+  docs: https://github.com/ysharma3501/VelvetVoice/blob/main/information/advanced_usage.md
+  demo: https://colab.research.google.com/drive/1NpWVqZz1OkqQqregF9VystcBgrwHlVJy
+strengths:
+  - Voice design from descriptions of emotion, pitch, timbre and speed
+  - Optional text normalization for symbols and mathematical notation
+limitations:
+  - The model card lists English only
+  - The author recommends at least three seconds of reference audio for cloning
+lastChecked: 2026-12-06

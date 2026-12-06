@@ -1,0 +1,33 @@
+id: step-5
+name: Step 5
+org: StepFun
+released: 2026-12-01
+dateSource: vendor
+summary: Multimodal reasoning model for software engineering and knowledge work, with a 1M-token context window and tool calling.
+tasks: [coding, agents, reasoning, image-understanding]
+access: api
+license:
+  id: Proprietary
+  commercial: yes
+  note: The StepFun Open Platform Terms permit API use in customer-facing products, subject to their usage restrictions.
+io: { in: [text, image, video], out: [text, code, structured] }
+contextTokens: 1048576
+maxOutputTokens: 65536
+pricing:
+  inputPerM: 1
+  cachedInputPerM: 0.1
+  outputPerM: 2.7
+  note: StepFun Open Platform USD rates. Output charges include reasoning tokens.
+  source: https://platform.stepfun.ai/docs/en/guides/pricing/details#pricing-for-multimodal-reasoning-models
+hardware: { platforms: [api] }
+links:
+  homepage: https://www.stepfun.com/step-5
+  docs: https://platform.stepfun.ai/docs/en/guides/models/step-5
+  pricing: https://platform.stepfun.ai/docs/en/guides/pricing/details#pricing-for-multimodal-reasoning-models
+strengths:
+  - Reads long documents, images and video in the same context
+  - Supports tool calling, structured output and adjustable reasoning effort
+limitations:
+  - No public weights for the final Step 5 release; Step 5 Preview is a different checkpoint
+  - Text output only; images and video are inputs
+lastChecked: 2026-12-06

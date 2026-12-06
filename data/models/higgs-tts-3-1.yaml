@@ -1,0 +1,32 @@
+id: higgs-tts-3-1
+name: Higgs TTS 3.1
+org: Boson AI
+released: 2026-12-02
+dateSource: vendor
+summary: Text-to-speech in 197 languages, with streaming text input, token timestamps, inline delivery controls, and voice cloning.
+description: |
+  Boson's hosted `higgs-tts-3.1` can receive text over a WebSocket as a voice agent writes it and stream back
+  speech before the full reply is ready. Token timestamps show how much of the reply played before an interruption.
+  Inline tags control emotion, pace, pauses, and sound effects.
+tasks: [text-to-speech, voice-cloning]
+access: api
+license: { id: Proprietary, commercial: yes, note: The Boson API terms allow commercial products and use of outputs. Voice cloning requires the speaker's permission unless it is your own voice. }
+io: { in: [text, audio], out: [audio, structured] }
+pricing:
+  perMChars: 14
+  note: "$0.014 per 1,000 input characters. Generated audio is not billed separately."
+  source: https://www.boson.ai/pricing
+hardware: { platforms: [api] }
+links:
+  homepage: https://www.boson.ai/blog/higgs-tts-3-1
+  docs: https://docs.boson.ai/models/higgs-tts/overview
+  pricing: https://www.boson.ai/pricing
+  demo: https://www.boson.ai/workspace/voice-studio
+benchmarks:
+  - { name: Cekura naturalness, score: 4.55, unit: out of 5, setting: Default voice on Cekura's voice-agent test sentences, selfReported: false, source: https://benchmarks.cekura.ai/text-to-speech/boson-higgs-tts-3-1 }
+  - { name: Cekura streaming time to first audio, score: 373, unit: ms, setting: "Median from the first word of streamed text, default voice", lowerIsBetter: true, selfReported: false, source: https://benchmarks.cekura.ai/text-to-speech/boson-higgs-tts-3-1 }
+limitations:
+  - No public weights for 3.1. API calls require a Boson key and an available credit balance.
+  - The speech WebSocket outputs raw PCM only.
+tags: [tts, streaming, voice-agents]
+lastChecked: 2026-12-06

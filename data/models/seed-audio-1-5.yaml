@@ -1,0 +1,39 @@
+id: seed-audio-1-5
+name: Seed Audio 1.5
+org: ByteDance Seed
+released: 2026-11-30
+dateSource: vendor
+summary: Hosted audio model that makes dialogue, effects, ambience and music from text, audio, image or video references, dubs video into 30 languages and splits audio into tracks.
+description: |
+  One multimodal model for production audio: text-to-audio, generation from reference audio, an image or a video (sound
+  timed to the picture), voice-preserving video translation and dubbing, and track separation by request (for example
+  one character's voice, or voices plus effects). Up to six minutes per generation with timestamp control over speech,
+  effects, ambience and music. Available on Dreamina and through the BytePlus ModelArk API as dola-seed-audio-1-5-261128.
+tasks: [text-to-speech, voice-cloning, music-generation, audio-separation]
+access: api
+license: { id: Proprietary, commercial: yes }
+io: { in: [text, audio, image, video], out: [audio] }
+pricing:
+  perMinute: 0.15
+  note: "Per minute of output audio on BytePlus ModelArk: text-to-audio and audio or image references 0.15, with a video reference 0.90, video dubbing 0.60, track separation 0.05."
+  source: https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing
+hardware: { platforms: [api] }
+links:
+  homepage: https://seed.bytedance.com/en/seedaudio1_5
+  docs: https://ai.byteplus.com/ark/region:ap-southeast-1/docs/seed-audio-1-5
+  pricing: https://ai.byteplus.com/ark/region:ap-southeast-1/docs/model-pricing
+  demo: https://dreamina.capcut.com/ai-tool/home?type=audio
+strengths:
+  - Up to six minutes per request with a consistent voice
+  - Speech, effects, ambience and music generated together and placed by timestamp
+  - Up to 1 video and 6 audio references per request
+  - Video dubbing in 30 languages that keeps the speaker's voice, with SRT or JSONL subtitles
+  - Generation in 29 languages
+limitations:
+  - API and Dreamina only, no weights
+  - Not streaming, so not for real-time conversation
+  - Dubbing source language must be Chinese or English
+  - "Vendor notes some leakage in separated tracks and missed instructions in long, complex generations"
+  - Quality claims come only from ByteDance's own subjective evaluations
+tags: [bytedance, dubbing, sound-effects, audio-generation]
+lastChecked: 2026-12-06

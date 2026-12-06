@@ -1,0 +1,38 @@
+id: qwen4-35b-a3b
+name: Qwen4-35B-A3B
+org: Qwen (Alibaba)
+released: 2026-12-04
+dateSource: huggingface
+summary: Open multimodal Qwen4 model for coding, tool use and visual reasoning, with a native 1M-token context and a managed API.
+description: The language backbone has 35B parameters with roughly 3B active per token by Qwen's naming convention. The complete checkpoint also includes large n-gram embeddings and a multi-token prediction head, bringing it to around 56.8B stored parameters. Handles text, images and video and supports adjustable reasoning effort.
+tasks: [chat, coding, reasoning, agents, image-understanding]
+architecture: moe-transformer
+access: both
+license: { id: Apache-2.0, commercial: yes }
+io: { in: [text, image, video], out: [text, code] }
+params: { total: 56.8, active: 3.8 }
+contextTokens: 1048576
+maxOutputTokens: 262144
+weightsSizeGB: 114
+pricing:
+  inputPerM: 0.06
+  outputPerM: 0.36
+  cachedInputPerM: 0.003
+  note: Qwen Cloud pricing per million tokens. Up to 256K output tokens in thinking mode or 128K otherwise.
+  source: https://www.qwencloud.com/models/qwen4-35b-a3b
+hardware:
+  platforms: [cuda, apple-silicon, api]
+  note: Full-precision weights need substantial memory; the published CUDA serving recipes use an H200 141 GB. GGUF and MLX quantizations are available.
+variants:
+  - name: GGUF
+    weights: https://huggingface.co/ggml-org/Qwen4-35B-A3B-GGUF
+    note: Q2_K, Q4_K, Q4_K_M and Q8_0 builds for llama.cpp.
+links:
+  weights: https://huggingface.co/Qwen/Qwen4-35B-A3B
+  homepage: https://huggingface.co/blog/qwen4
+  docs: https://docs.sglang.io/cookbook/autoregressive/Qwen/Qwen4-35B-A3B
+  pricing: https://www.qwencloud.com/models/qwen4-35b-a3b
+strengths: [Native long context, Text and visual input, Adjustable reasoning effort and function calling]
+limitations: [The full checkpoint is much larger than the model name suggests, Long video inputs may need preprocessing adjustments]
+tags: [qwen, moe, multimodal, long-context]
+lastChecked: 2026-12-06

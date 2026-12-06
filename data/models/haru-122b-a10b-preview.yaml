@@ -1,0 +1,32 @@
+id: haru-122b-a10b-preview
+name: Haru-122B-A10B-Preview
+org: higurashi
+released: 2026-12-03
+dateSource: huggingface
+summary: Full-duplex speech dialogue research preview that listens while speaking, handles interruptions and uses a reference clip to set its voice.
+description: Built on Qwen3.5-122B-A10B, Haru processes incoming audio and generates its own audio and text every 133 ms. A character card sets the persona and a clean reference clip supplies the voice. The base language model has 122B parameters with 10B active per token.
+tasks: [chat, voice-cloning]
+architecture: moe-transformer
+access: open-weights
+license: { id: Apache-2.0, commercial: yes, note: The VibeVoice audio codec is MIT-licensed. }
+io: { in: [audio, text], out: [audio, text] }
+params: { total: 123.34, active: 10 }
+weightsSizeGB: 247
+hardware:
+  platforms: [cuda]
+  note: BF16 needs about 250 GB of aggregate GPU memory. A Blackwell NVFP4 build and GGUF builds that offload experts to host RAM are available.
+variants:
+  - name: NVFP4
+    weights: https://huggingface.co/higurashi-ai/Haru-122B-A10B-Preview-NVFP4
+    note: Runs on one supported Blackwell GPU.
+  - name: GGUF
+    weights: https://huggingface.co/higurashi-ai/Haru-122B-A10B-Preview-GGUF
+    note: Includes a smaller IQ2_S + IQ4_XS build. The developers tested both builds on a 24 GB RTX 4090 with 64 GB RAM.
+links:
+  weights: https://huggingface.co/higurashi-ai/Haru-122B-A10B-Preview
+  repo: https://github.com/higurashi-ai/Haru
+strengths: [Listens and speaks simultaneously, Spoken dialogue in nine languages]
+limitations: [Research preview that can go silent, Not a reliable factual or instruction-following assistant, Requires a reference clip for a voice you have permission to use]
+notes: The checkpoint includes about 123.34B parameters counting the audio components; Haru 4B is the smaller base model in the same family.
+tags: [full-duplex, speech-to-speech, japanese]
+lastChecked: 2026-12-06
