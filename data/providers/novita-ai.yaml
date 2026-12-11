@@ -3,7 +3,7 @@ name: Novita AI
 org: Novita AI
 hq: USA
 kind: inference
-summary: Low-cost API for open models (Kimi, GLM, DeepSeek, Qwen, gpt-oss) with OpenAI and Anthropic compatible endpoints, plus GPU instances and agent sandboxes.
+summary: Low-cost API for open models (Kimi, GLM, DeepSeek, Qwen, Hy, Step, MiMo) with OpenAI and Anthropic compatible endpoints, plus GPU instances and agent sandboxes.
 description: |
   Models are billed per token. Batch inference is 50% off input and output for supported models as an introductory offer. The same account sells GPU instances and agent sandboxes.
 
@@ -16,21 +16,29 @@ baseUrl: https://api.novita.ai/openai/v1
 models:
   - { name: Kimi K3, inputPerM: 3, outputPerM: 15, cachedInputPerM: 0.3 }
   - { id: kimi-k3-1-pro, name: Kimi K3.1 Pro, inputPerM: 2, outputPerM: 10, cachedInputPerM: 0.2 }
+  - { name: Kimi K3.1 Pro Highspeed, inputPerM: 4, outputPerM: 20, cachedInputPerM: 0.2 }
   - { id: glm-5-3, name: GLM 5.3, inputPerM: 1.4, outputPerM: 4.4, cachedInputPerM: 0.26 }
+  - { id: glm-5-3-flash, name: GLM 5.3 Flash, inputPerM: 0.15, outputPerM: 0.5, cachedInputPerM: 0.03 }
+  - { id: deepseek-v4-1-flash, name: DeepSeek V4.1 Flash, inputPerM: 0.3, outputPerM: 1.2, cachedInputPerM: 0.006 }
   - { id: deepseek-v4-pro, name: DeepSeek V4 Pro, inputPerM: 1.6, outputPerM: 3.2, cachedInputPerM: 0.135 }
   - { name: DeepSeek V4 Flash 0731, inputPerM: 0.44, outputPerM: 1.32, cachedInputPerM: 0.028 }
+  - { id: qwen4-max, name: Qwen4 Max, inputPerM: 1.413, outputPerM: 4.24, cachedInputPerM: 0.071 }
   - { id: qwen3-8-max, name: Qwen3.8 Max, inputPerM: 2, outputPerM: 6, cachedInputPerM: 0.25 }
-  - { id: qwen3-7-max, name: Qwen3.7 Max, inputPerM: 1.25, outputPerM: 3.75, cachedInputPerM: 0.25 }
-  - { id: gpt-oss-120b, name: gpt-oss-120b, inputPerM: 0.05, outputPerM: 0.25 }
+  - { id: qwen3-8-27b, name: Qwen3.8 27B, inputPerM: 0.42, outputPerM: 3, cachedInputPerM: 0.085 }
+  - { id: hy4-flash, name: Hy4 Flash, inputPerM: 0.07, outputPerM: 0.281, cachedInputPerM: 0.003 }
+  - { id: step-5, name: Step 5, inputPerM: 1, outputPerM: 2.7, cachedInputPerM: 0.1 }
+  - { id: step-3-7-flash, name: Step 3.7 Flash, inputPerM: 0.2, outputPerM: 1.15, cachedInputPerM: 0.04 }
+  - { id: mimo-v2-6-pro, name: MiMo V2.6 Pro, inputPerM: 0.435, outputPerM: 0.87, cachedInputPerM: 0.0036 }
+  - { id: mimo-v2-6-flash, name: MiMo V2.6 Flash, inputPerM: 0.14, outputPerM: 0.28, cachedInputPerM: 0.0028 }
 pricesSource: https://novita.ai/pricing
 privacy: "Zero data retention by default: prompts and outputs are not logged for human review or kept after the response is delivered, apart from automated safety screening. Content is not used to train Novita's models. Processing locations are not published."
 worksWith: [claude-code, opencode, codex, cursor]
-strengths: [Very cheap gpt-oss-120b, Anthropic endpoint for Claude Code, GPUs and sandboxes from the same account]
+strengths: [Wide range of Chinese open models at list price or below, Anthropic endpoint for Claude Code, GPUs and sandboxes from the same account]
 limitations: [OpenAI base path differs between docs pages, Processing region not published]
 links:
   homepage: https://novita.ai
   docs: https://novita.ai/docs/guides/claude-code
   pricing: https://novita.ai/pricing
-notes: The Anthropic base is https://api.novita.ai/anthropic. The LLM API guide gives https://api.novita.ai/openai for the OpenAI SDK, while its curl examples and the OpenCode and Codex guides use https://api.novita.ai/openai/v1; the older /v3/openai path is no longer in the docs. The pricing page says "Free to start" but gives no free credit amount. HQ is San Francisco per Novita's own press releases; the terms are under Delaware law. The privacy policy allows personal data transfers to the United States.
+notes: gpt-oss-120b and Qwen3.7 Max were no longer on the pricing page on 2026-12-11 and were dropped here; Hy4 is also offered with tiered prices. The Anthropic base is https://api.novita.ai/anthropic. The LLM API guide gives https://api.novita.ai/openai for the OpenAI SDK, while its curl examples and the OpenCode and Codex guides use https://api.novita.ai/openai/v1; the older /v3/openai path is no longer in the docs. The pricing page says "Free to start" but gives no free credit amount. HQ is San Francisco per Novita's own press releases; the terms are under Delaware law. The privacy policy allows personal data transfers to the United States.
 tags: [cheap, open-models]
-lastChecked: 2026-11-19
+lastChecked: 2026-12-11

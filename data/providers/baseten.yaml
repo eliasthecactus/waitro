@@ -14,13 +14,17 @@ billing:
 api: [openai, anthropic]
 baseUrl: https://inference.baseten.co/v1
 models:
+  - { id: glm-5-4, name: GLM 5.4, inputPerM: 1.4, outputPerM: 4.4, cachedInputPerM: 0.18 }
   - { id: glm-5-3, name: GLM 5.3, inputPerM: 1.4, outputPerM: 4.4, cachedInputPerM: 0.14 }
   - { name: GLM 5.3 Fast, inputPerM: 2.1, outputPerM: 6.6, cachedInputPerM: 0.21 }
   - { id: glm-5-3-flash, name: GLM 5.3 Flash, inputPerM: 0.15, outputPerM: 0.5, cachedInputPerM: 0.03 }
   - { id: deepseek-v4-1-flash, name: DeepSeek V4.1 Flash, inputPerM: 0.3, outputPerM: 1.2, cachedInputPerM: 0.007 }
+  - { name: DeepSeek V4.1 Flash Fast, inputPerM: 0.6, outputPerM: 2.4, cachedInputPerM: 0.014 }
   - { id: deepseek-v4-pro, name: DeepSeek V4 Pro 0813, inputPerM: 1.32, outputPerM: 3.96, cachedInputPerM: 0.132 }
   - { id: kimi-k3-1-pro, name: Kimi K3.1 Pro, inputPerM: 2, outputPerM: 10, cachedInputPerM: 0.2 }
+  - { name: Kimi K3, inputPerM: 3, outputPerM: 15, cachedInputPerM: 0.3 }
   - { id: nemotron-3-ultra, name: NVIDIA Nemotron 3 Ultra, inputPerM: 0.6, outputPerM: 2.4, cachedInputPerM: 0.12 }
+  - { id: nvidia-nemotron-3-5-super-vl, name: Nemotron 3.5 Super VL, inputPerM: 0.2, outputPerM: 0.5, cachedInputPerM: 0.04 }
   - { id: gpt-oss-120b, name: GPT OSS 120B, inputPerM: 0.1, outputPerM: 0.5 }
 pricesSource: https://www.baseten.co/pricing/
 privacy: Model APIs follow a zero data retention posture; synchronous requests are not stored. Async inference has its own input retention rules. With Claude Code through Switch, Auto permission checks are sent to Anthropic.
@@ -33,4 +37,4 @@ links:
   pricing: https://www.baseten.co/pricing/
 notes: No free credits or rate limit numbers found on the pricing or coding agent pages. Cline, Roo Code and OpenClaw are linked from Baseten docs or have Baseten provider pages; not tested.
 tags: [fast, open-models]
-lastChecked: 2026-11-19
+lastChecked: 2026-12-11

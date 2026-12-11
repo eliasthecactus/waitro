@@ -1,0 +1,36 @@
+id: dr-tulu2-4b
+name: DR-Tulu2-4B
+org: Ai2
+released: 2026-11-30
+dateSource: huggingface
+summary: Fully open 4B deep-research model built on Qwen3.5-4B. It searches, reads and reasons over many turns and leads open deep-research agents on 9 of 10 benchmarks per Ai2.
+description: |
+  A dense 4B model that answers questions by calling search and page-reading tools over multiple turns. Trained
+  with reinforcement learning in simulated search environments that use local data stores instead of the live
+  web, which makes training reproducible and avoids API limits and per-search fees. RL used a 128K-token context
+  and up to 150 tool calls per rollout. Evaluated on 10 deep-research benchmarks (average 49.3), all but
+  BrowseComp-Plus on the live web with Serper search and Jina page fetching.
+tasks: [agents, on-device-llm]
+architecture: transformer
+access: open-weights
+license: { id: Apache-2.0, commercial: yes, note: "Ai2 states it is intended for research and educational use under its Responsible Use Guidelines." }
+io: { in: [text], out: [text] }
+params: { total: 4 }
+contextTokens: 128000
+hardware: { platforms: [cuda, cpu], note: "Needs a search tool and a page fetcher to be useful. Uses Qwen3.5-4B's tokenizer and tool-call parser with a modified chat template that keeps earlier thinking blocks." }
+links:
+  weights: https://huggingface.co/allenai/DR-Tulu2-4B
+  repo: https://github.com/allenai/dr-tulu2
+  paper: https://allenai.org/papers/dr-tulu2
+benchmarks:
+  - { name: Average over 10 deep-research benchmarks, score: 49.3, setting: "Mostly LLM-judged accuracy, live web", selfReported: true, source: https://huggingface.co/allenai/DR-Tulu2-4B }
+strengths:
+  - Small enough to run locally
+  - Open model, code and training setup
+  - Long tool-use chains (up to 150 calls)
+limitations:
+  - Depends on external search and fetch services at run time
+  - Most scores come from an LLM judge
+  - Could combine sources into harmful guidance; Ai2 advises screening tool calls and final answers
+tags: [ai2, deep-research, small, agents]
+lastChecked: 2026-12-11

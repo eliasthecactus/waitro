@@ -1,0 +1,37 @@
+id: alpamayo-2-edge-robotics
+name: Alpamayo 2 Edge for Robotics
+org: NVIDIA
+released: 2026-11-30
+dateSource: huggingface
+summary: 2.6B vision-language-action model for robot navigation indoors and off-road. Takes camera frames and a goal in words or as a position and returns eight waypoints.
+description: |
+  Built on the Cosmos 3 Edge backbone and the action-expert design of Nvidia's Alpamayo 2 Edge driving model
+  (2.44B backbone plus a 0.2B action expert). Given the front-camera frames of the episode so far and a goal, it
+  predicts eight waypoints (metres forward, metres left, yaw) that a separate motion controller executes. One
+  checkpoint serves two embodiments, which differ in goal type, waypoint spacing and pose history.
+tasks: [agents, image-understanding]
+architecture: transformer
+access: open-weights
+license: { id: NVIDIA-OneWay-Noncommercial, commercial: no, note: Weights are for non-commercial academic research only. The code is Apache-2.0. }
+io: { in: [image, video, text, structured], out: [structured] }
+params: { total: 2.6 }
+weightsSizeGB: 5.3
+hardware:
+  platforms: [cuda]
+  note: Tested on one H100 80 GB. The default path needs a CUDA GPU with BF16 and FlashAttention; an SDPA fallback also runs on CPU.
+links:
+  repo: https://github.com/NVlabs/alpamayo2-edge-robotics
+  weights: https://huggingface.co/nvidia/Alpamayo2-Edge-Robotics
+benchmarks:
+  - { name: R2R-CE success rate, score: 73.08, unit: "%", setting: "val_unseen, 1,839 episodes, closed loop in Habitat", selfReported: true, source: https://huggingface.co/nvidia/Alpamayo2-Edge-Robotics }
+  - { name: RxR-CE success rate, score: 76.48, unit: "%", setting: "val_unseen, English instructions, 3,669 episodes", selfReported: true, source: https://huggingface.co/nvidia/Alpamayo2-Edge-Robotics }
+strengths:
+  - Small enough for edge hardware
+  - Language goals and position goals in one checkpoint
+  - Indoor and off-road training data
+limitations:
+  - Non-commercial research licence
+  - Outputs waypoints only; needs a motion controller and has no manipulation
+  - Validated on Nvidia Hopper GPUs only; benchmarks are in simulation
+tags: [vla, robotics, navigation, vln, embodied]
+lastChecked: 2026-12-11

@@ -1,0 +1,42 @@
+id: sensenova-realita-v1-0
+name: SenseNova-Realita V1.0
+org: SenseTime
+released: 2026-12-07
+dateSource: huggingface
+summary: Open real-time avatar model built on MiniMax-H3. From one character image it streams video with speech, steered by motion prompts, text or audio; can run for hours.
+description: |
+  Realita generates audio and video one chunk at a time with four denoising steps per chunk, so it can stream. All
+  modes take one reference image, a global prompt and per-segment motion prompts, which can change every 17 frames at
+  24 fps. Three modes: Ref2VA (speech and video from text), RefA2V (driven by a supplied recording) and RefA2VA (new
+  lines spoken in a reference voice). The demo shows 24 hours with one character. With LightX2V and FP8 weights the
+  audio-driven modes exceed 24 fps at 544p on four RTX 5090 cards and at 768p on eight. Weights went up on
+  07.12.2026 and the inference code on 10.12.2026.
+tasks: [video-generation]
+architecture: diffusion
+access: open-weights
+license: { id: MiniMax-H3-Community, commercial: limited, note: "Weights are a MiniMax-H3 derivative under the MiniMax H3 Community License: not licensed in the EU, UK, South Korea or the USA. Inference code is Apache-2.0." }
+io: { in: [image, text, audio], out: [video, audio] }
+weightsSizeGB: 144
+hardware:
+  platforms: [cuda]
+  minVramGB: 32
+  note: "Default config uses four NVIDIA Hopper GPUs on one node. LightX2V FP8: about 27 fps at 544p on 4x RTX 5090 (32 GB each), about 25 fps at 768p on 8x RTX 5090."
+variants:
+  - { name: FP8 (LightX2V), weights: https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-FP8, note: "Recommended by the authors." }
+  - { name: GGUF (LightX2V), weights: https://huggingface.co/lightx2v/SenseNova-Realita-V1.0-GGUF }
+links:
+  weights: https://huggingface.co/sensenova/SenseNova-Realita-V1.0
+  repo: https://github.com/OpenSenseNova/SenseNova-Realita
+  homepage: https://www.sensenova.ai/realita
+strengths:
+  - Generates speech and motion together in real time
+  - Motion prompts can change about every 0.7 s
+  - Very long sessions with one character
+  - Voice from text, driving audio or a reference voice
+limitations:
+  - Real time needs 4 to 8 high-end GPUs
+  - Territory restrictions inherited from MiniMax-H3
+  - No published benchmarks or paper; speed figures are the project's own
+  - Very new (Dec 2026)
+tags: [real-time, avatar, lip-sync, audio-video, minimax-h3]
+lastChecked: 2026-12-11

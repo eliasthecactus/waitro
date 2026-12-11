@@ -1,0 +1,35 @@
+id: aifs-subs
+name: AIFS-SUBS
+org: ECMWF
+released: 2026-12-01
+dateSource: vendor
+summary: ECMWF's first machine-learning ensemble model for sub-seasonal weather forecasts up to six weeks ahead, at about 1 degree resolution. Open weights, experimental.
+description: |
+  Atmosphere-only data-driven ensemble model on an O96 grid (about 1 degree) with 24-hour steps. ECMWF runs it in
+  real time with 101 members. Trained on ERA5 for 1979 to 2015 and fine-tuned on operational analyses and ERA5 for
+  2015 to 2024. ECMWF says its probabilistic skill matches the physics-based IFS extended-range ensemble from week 2
+  to week 6 with smaller systematic biases, that Madden-Julian Oscillation convection stays predictable about eight
+  days longer, and that a 46-day run uses about 200 times less energy than the IFS run.
+tasks: [forecasting]
+access: open-weights
+license: { id: CC-BY-4.0, commercial: yes }
+io: { in: [structured], out: [structured] }
+weightsSizeGB: 0.94
+hardware: { platforms: [cuda] }
+links:
+  weights: https://huggingface.co/ecmwf/aifs-subs-0.1
+  paper: https://arxiv.org/abs/2607.05100
+  homepage: https://www.ecmwf.int/node/38461
+strengths:
+  - Sub-seasonal ensemble forecasts at a fraction of the compute of a physics model
+  - Open weights under CC BY 4.0
+  - Smaller systematic biases than IFS in weeks 2 to 6 (ECMWF's assessment)
+limitations:
+  - Experimental; full operational use with data access is planned for 2027
+  - "Atmosphere only: ocean, land and sea-ice memory is represented only implicitly"
+  - No daily cycle (24-hour steps) and coarse 1 degree resolution
+  - Runs cooler than IFS in weeks 5 and 6
+  - Forecast data and reforecasts are not public yet
+notes: Version on Hugging Face is aifs-subs-0.1 (repo created July 2026 with the preprint). ECMWF's news item of 4 Dec 2026 and its press release give 1 December 2026 for the public release of charts and weights; the licence comes from the Hugging Face repo metadata. Input and output are gridded atmospheric fields.
+tags: [weather, sub-seasonal, ensemble, earth-science, ecmwf]
+lastChecked: 2026-12-11

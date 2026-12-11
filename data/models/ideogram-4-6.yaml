@@ -21,6 +21,6 @@ links:
 benchmarks:
   - { name: Rapidata multi-step image edit Elo, score: 1892, setting: "Precise Edit, High quality; ranking as of 17.11.2026, rank 1", selfReported: true, source: https://ideogram.ai/models/4.6/ }
 strengths: [Edits stay clean over many rounds, Native 4K, "Strong on product shots, colours and text"]
-limitations: [API and app only, High-quality 4K edits are expensive]
+limitations: ["Hosted only (API and app); the open weights are a separate entry, Ideogram 4.6 dev", High-quality 4K edits are expensive]
 tags: [ideogram, text-rendering]
-lastChecked: 2026-11-29
+lastChecked: 2026-12-11

@@ -1,0 +1,41 @@
+id: wepocketmodel-1-0
+name: WePocketModel 1.0
+org: Tencent
+released: 2026-11-17
+dateSource: huggingface
+summary: On-device vision-language models from WeChat AI (2B, 4B). One set of weights does text generation, multimodal embedding and structured decisions. Apache-2.0.
+description: |
+  A shared backbone and vision encoder serve three abilities: generation from text and images (OCR, captioning,
+  VQA, chat), embeddings of text and images for retrieval and ranking (2,048 dims at 4B, Matryoshka down to 64),
+  and decisions that return structured choices, ordinal scores or yes/no judgments about application state.
+  Multi-Granularity Visual Budgeting spreads visual tokens over global, regional and fine views. The 2B is based
+  on Qwen3.5-2B. MLX builds with a self-contained runtime (no PyTorch) followed on 25.11.2026, a 4-bit 2B MLX
+  build on 09.12.2026.
+tasks: [on-device-llm, image-understanding, embeddings, ocr]
+architecture: transformer
+access: open-weights
+license: { id: Apache-2.0, commercial: yes, note: "Third-party components keep their own licences." }
+io: { in: [text, image], out: [text, embedding, structured] }
+params: { total: 4 }
+hardware:
+  platforms: [cuda, cpu, apple-silicon]
+  minVramGB: 16
+  note: "For the 4B: at least 16 GB GPU memory (BF16) or 24 GiB system memory on CPU (FP32), per the card. GGUF and MLX builds available."
+variants:
+  - { name: WePocketModel1.0-4B, params: 4, weights: https://huggingface.co/tencent/WePocketModel1.0-4B }
+  - { name: WePocketModel1.0-2B, params: 2, weights: https://huggingface.co/tencent/WePocketModel1.0-2B }
+  - { name: WePocketModel1.0-4B-MLX, weights: https://huggingface.co/tencent/WePocketModel1.0-4B-MLX }
+  - { name: WePocketModel1.0-2B-MLX-4bit, weights: https://huggingface.co/tencent/WePocketModel1.0-2B-MLX-4bit }
+links:
+  weights: https://huggingface.co/tencent/WePocketModel1.0-4B
+  repo: https://github.com/Tencent/WePocketModel
+strengths:
+  - Generation, embedding and decision in one small model
+  - Runs on Apple Silicon without PyTorch
+  - Apache-2.0
+limitations:
+  - Benchmark results only as an image on the card
+  - Needs its own runtime for the embedding and decision heads
+  - New and little tested outside Tencent
+tags: [tencent, wechat, on-device, vlm, decision]
+lastChecked: 2026-12-11

@@ -1,5 +1,5 @@
 task: music-generation
-updated: 2026-11-08
+updated: 2026-12-11
 picks:
   - id: ace-step-1-5
     label: "Best open choice"
@@ -10,3 +10,6 @@ picks:
   - id: stable-audio-3
     label: "Sound effects"
     why: "Music and SFX models, small versions for on-device use."
+  - id: magenta-realtime-3
+    label: "Live accompaniment"
+    why: "Listens to an input track and plays along in real time; CC-BY-4.0 weights."

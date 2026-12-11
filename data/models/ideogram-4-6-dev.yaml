@@ -1,0 +1,52 @@
+id: ideogram-4-6-dev
+name: Ideogram 4.6 dev
+org: Ideogram
+released: 2026-12-09
+dateSource: vendor
+summary: Open-weights release of Ideogram 4.6. A 9.3B model for precise, step-by-step image edits with several reference images, plus text-to-image up to 4K. Fits a 24 GB GPU when quantized.
+description: |
+  A flow-matching, fully single-stream DiT (34 layers) that packs text, reference-image and output tokens into one
+  sequence. The text encoder is Qwen3-VL-8B-Instruct. Sampling takes 12 steps without classifier-free guidance.
+  Pass one or more reference images and describe a single change; the result can be the source for the next edit.
+  Without a reference image the same model generates from text, up to 4096×4096 pixels in total and aspect ratios
+  up to 6:1. It works best with structured JSON captions (bounding boxes, hex colours); a "magic prompt" step
+  rewrites plain prompts into that format, by default locally with a Qwen3-VL LoRA and no API key.
+  Ideogram notes that the hosted API behaves differently from this code, so results are not identical.
+tasks: [image-editing, image-generation]
+architecture: diffusion
+access: open-weights
+license:
+  id: Ideogram-4.6-Non-Commercial
+  commercial: limited
+  note: "Weights: non-commercial use, plus commercial use if total annual revenue including affiliates is under 1M USD. Offering the model as an API or hosted service needs a separate agreement. The licence also covers generated images. Gated download. Code is Apache-2.0."
+io: { in: [text, image], out: [image] }
+params: { total: 9.3 }
+weightsSizeGB: 38
+hardware:
+  platforms: [cuda, rocm, apple-silicon, cpu]
+  minVramGB: 24
+  note: "fp8 (21 GB download) and nf4 (14 GB) fit on one 24 GB GPU, at some cost in quality; nf4 is CUDA and ROCm only. Full bf16 is a 38 GB download (ComfyUI docs suggest an 80 GB card). Sizes include the text encoder, VAE and magic-prompt LoRA."
+variants:
+  - { name: bf16, weights: https://huggingface.co/ideogram-ai/Ideogram-4.6-dev, note: "Full precision, 38 GB, Diffusers support" }
+  - { name: fp8, weights: https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-fp8, note: "21 GB, fits 24 GB VRAM" }
+  - { name: nf4, weights: https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-nf4, note: "14 GB, CUDA and ROCm only" }
+  - { name: ComfyUI, weights: https://huggingface.co/ideogram-ai/Ideogram-4.6-dev-Comfy, note: "Single-file bf16 and int8 builds for ComfyUI" }
+links:
+  repo: https://github.com/ideogram-oss/ideogram4.6
+  weights: https://huggingface.co/ideogram-ai/Ideogram-4.6-dev
+  homepage: https://ideogram.ai/models/4.6-dev/
+  docs: https://docs.comfy.org/tutorials/image/ideogram/ideogram-4-6
+strengths:
+  - Edits change what was asked and keep the rest, also over many rounds
+  - Several reference images in one prompt
+  - "Text rendering and layout control with bounding boxes and hex colours"
+  - "Native ComfyUI and Diffusers support, 12 steps"
+limitations:
+  - "Not freely commercial: revenue cap of 1M USD and no hosting for others"
+  - Gated download
+  - Quantized builds needed for 24 GB cards lose some quality
+  - Output differs from the hosted Ideogram 4.6 API
+  - "The top rank on Rapidata's multi-step edit board was measured on the hosted model, not on these weights"
+notes: Added from the AI Search video "New FREE local Nanobanana is here" (10.12.2026); facts checked against the repo README, licence and Ideogram's model page.
+tags: [ideogram, comfyui, text-rendering, multi-reference]
+lastChecked: 2026-12-11

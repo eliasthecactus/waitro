@@ -10,7 +10,7 @@ openSource: true
 license: Apache-2.0
 released: 2025-07-22
 dateSource: vendor
-version: v0.28.0
+version: v0.29.9
 models: Qwen models through a Qwen subscription or Alibaba Cloud Model Studio (Coding Plan, Token Plan or API key), plus any OpenAI, Anthropic or Gemini compatible provider and local models (Ollama, vLLM).
 providers: [alibaba-coding-plan, openrouter]
 pricing:
@@ -33,6 +33,6 @@ links:
   repo: https://github.com/QwenLM/qwen-code
   docs: https://qwenlm.github.io/qwen-code-docs/en/users/overview
   pricing: https://www.alibabacloud.com/help/en/model-studio/coding-plan
-notes: "released is the first npm publish (0.0.1, 22 Jul 2025), the day Qwen3-Coder was announced; the first GitHub release is v0.0.2 (1 Aug 2025). Prices for the chat.qwen.ai Plus and Pro subscriptions could not be found. A Qwen Code 1.0 Preview that merges Qoder's agent harness is on a separate branch. Which Qwen models the subscription offers is not listed in the docs, so modelIds is omitted."
+notes: "released is the first npm publish (0.0.1, 22 Jul 2025), the day Qwen3-Coder was announced; the first GitHub release is v0.0.2 (1 Aug 2025). Prices for the chat.qwen.ai Plus and Pro subscriptions could not be found. A Qwen Code 1.0 Preview that merges Qoder's agent harness is on a separate branch. The docs do not list which Qwen models the subscription offers; the v1.0.0-preview.2 release notes (25 Nov 2026) add Qwen4 Max (1M context, image and video input) to the Qwen subscription catalog."
 tags: [alibaba, qwen, terminal, open-models]
-lastChecked: 2026-11-19
+lastChecked: 2026-12-11

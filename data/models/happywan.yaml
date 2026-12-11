@@ -1,0 +1,33 @@
+id: happywan
+name: HappyWan
+org: Alibaba
+released: 2026-12-07
+dateSource: vendor
+summary: Alibaba's all-in-one reference video model. Text, image, video and audio in, up to 45 s per clip at 480p to 1080p; also extends video. Standard and faster Prime versions.
+description: |
+  API models happywan and happywan-prime on Alibaba Cloud Model Studio (international scope). Both cover
+  text-to-video, image-to-video with first frame, last frame or both, omni-modal reference-to-video and video
+  extension, at 480P, 720P or 1080P and up to 45 seconds per clip, against 30 seconds for Wan 3.0. Prime has the same
+  capabilities and finishes tasks faster. Input and output video seconds are both billed. Alibaba's model list dates
+  both ids 07.12.2026; press coverage puts the launch on 08.12.2026 and reports native audio and up to 70 reference
+  inputs, which the documentation pages read here do not state.
+tasks: [video-generation]
+architecture: other
+access: api
+license: { id: Proprietary, commercial: yes }
+io: { in: [text, image, video, audio], out: [video] }
+pricing: { perSecond: 0.2, note: "International scope, 1080P: 0.20 USD per second (720P 0.10, 480P 0.05); other regions about 0.165 / 0.083 / 0.041. Input video seconds are billed at the same rate. Prime (Singapore): 0.28 / 0.14 / 0.068. List prices without promotions.", source: https://docs.modelstudio.console.alibabacloud.com/en/model-studio/happywan }
+hardware: { platforms: [api] }
+variants:
+  - { name: HappyWan Prime, note: "API id happywan-prime. Same capabilities, faster task completion, about 40% higher price." }
+links:
+  docs: https://docs.modelstudio.console.alibabacloud.com/en/model-studio/happywan
+  pricing: https://www.alibabacloud.com/help/en/model-studio/happywan-prime
+strengths: [Up to 45 s per clip, "Text, image, video and audio references in one model", Video extension in the same model, Same list price per second as Wan 3.0]
+limitations:
+  - API only; no open weights
+  - No published benchmarks
+  - Maximum 1080P
+  - Reference count, frame rate and audio output are not stated on the documentation pages checked
+tags: [alibaba, wan, video, reference-to-video]
+lastChecked: 2026-12-11

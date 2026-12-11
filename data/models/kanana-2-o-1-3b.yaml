@@ -1,0 +1,38 @@
+id: kanana-2-o-1-3b
+name: Kanana-2-o 1.3B
+org: Kakao
+released: 2026-12-10
+dateSource: huggingface
+summary: Compact omnimodal model (about 1.53B) for Korean and English. Takes text, images and audio, answers in text, with streaming transcription, translation and tool calling.
+description: |
+  Built on Kakao's kanana-2-1.3b-instruct with tiny vision (98.7M) and audio (122M) encoders. Handles text chat,
+  image and document understanding, speech recognition, spoken question answering and tool calls from typed or
+  spoken requests. It can transcribe or translate between Korean and English while audio is still arriving, and
+  transcribes conversations of up to 7 speakers and 20 minutes with speaker labels and timestamps. A 4-bit
+  (w4a16) build and a 259M DFlash2 draft model are branches of the same repo. Kakao compares it mainly with
+  LFM3-Omni-2B.
+tasks: [on-device-llm, image-understanding, speech-to-text, diarization, chat]
+architecture: transformer
+access: open-weights
+license: { id: Kanana Open License, commercial: limited, note: "Use in your own services is allowed; the activities listed in section 4.1 of the licence need a separate commercial licence from Kakao. Read the licence before use." }
+io: { in: [text, image, audio], out: [text] }
+params: { total: 1.53 }
+hardware: { platforms: [cuda, cpu], note: "Small enough for edge devices; w4a16 branch for 4-bit. The card gives no memory figure." }
+links:
+  weights: https://huggingface.co/kakaocorp/kanana-2-o-1.3b
+  homepage: https://tech.kakao.com/posts/853
+benchmarks:
+  - { name: LibriSpeech test-clean, score: 2.26, unit: "% WER", selfReported: true, source: https://huggingface.co/kakaocorp/kanana-2-o-1.3b }
+  - { name: LibriSpeech test-other, score: 6.03, unit: "% WER", selfReported: true, source: https://huggingface.co/kakaocorp/kanana-2-o-1.3b }
+  - { name: MMBench (en), score: 74.23, selfReported: true, source: https://huggingface.co/kakaocorp/kanana-2-o-1.3b }
+strengths:
+  - Text, image and audio in a 1.5B model
+  - Strong Korean support, with live Korean-English translation
+  - Multi-speaker transcription with timestamps
+limitations:
+  - Text output only, no speech
+  - Korean and English only
+  - Custom licence with commercial conditions
+  - Released the day before this check; no independent results
+tags: [kakao, korean, omni, small, asr]
+lastChecked: 2026-12-11

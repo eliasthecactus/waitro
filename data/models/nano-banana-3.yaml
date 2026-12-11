@@ -1,0 +1,35 @@
+id: nano-banana-3
+name: Nano Banana 3
+org: Google
+released: 2026-12-08
+dateSource: vendor
+summary: Google's image model for precise edits. Select one object by tap, sketch or text and change only that; split images into layers, transparent backgrounds and layered SVG output.
+description: |
+  Generally available since 08.12.2026 in the Gemini app, Search, Flow, Workspace and the Gemini API (paid tier, model
+  id gemini-nano-banana-3). Objects can be isolated by tap, doodle or description and edited while the rest of the
+  scene stays intact. A flat image can be split into background, objects and text, with hidden areas filled in.
+  Through the API or Flow it can return layered SVG with editable text. Colours can be set by hex code and text by
+  font name; multiple reference images keep characters, products and style consistent. Native output is 1K and 2K,
+  with upscaling to 4K and 8K. Every image carries SynthID and C2PA Content Credentials. Google published no
+  benchmarks with the launch.
+tasks: [image-generation, image-editing]
+access: api
+license: { id: Proprietary, commercial: yes }
+io: { in: [text, image], out: [image, code] }
+pricing: { inputPerM: 1.5, outputPerM: 30, perImage: 0.0336, note: "gemini-nano-banana-3: 0.0336 USD per 1K image, 2K 0.0504, 4K 0.113, 8K 0.3402; batch is half. Image output 30 USD per 1M tokens, text output 7.50. Layered SVG uses the same token prices. No free tier.", source: https://aistudio.google.com/docs/pricing }
+hardware: { platforms: [api] }
+links:
+  homepage: https://blog.google/innovation-and-ai/models-and-research/gemini-models/nano-banana-3/
+  pricing: https://aistudio.google.com/docs/pricing
+strengths:
+  - Object-level edits that leave the rest of the image unchanged
+  - Splits images into editable layers; transparent backgrounds
+  - Layered SVG output with editable text
+  - Same per-image price as Nano Banana 2.1
+limitations:
+  - API only, paid tier only
+  - Native resolution is 1K and 2K; 4K and 8K are upscaled
+  - No benchmarks published by Google at launch
+  - Features vary by product
+tags: [google, gemini, image-editing, layers, svg]
+lastChecked: 2026-12-11

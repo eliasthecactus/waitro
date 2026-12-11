@@ -35,4 +35,4 @@ links:
   pricing: https://devin.ai/pricing
 notes: "windsurf.com now redirects to devin.ai/desktop. The surf command is replaced by devin-desktop; surf and windsurf still ship for compatibility. No version is published on a release page; the Homebrew cask showed 3.14.30825 on 2026-11-19. Acquisition date and price were not checked against a primary source."
 tags: [editor, cognition, multi-agent]
-lastChecked: 2026-11-19
+lastChecked: 2026-12-11

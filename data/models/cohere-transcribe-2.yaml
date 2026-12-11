@@ -1,0 +1,48 @@
+id: cohere-transcribe-2
+name: Cohere Transcribe 2
+org: Cohere
+released: 2026-12-04
+dateSource: huggingface
+summary: Open 2B speech-to-text model for 14 languages with word timestamps, forced alignment and verbatim or clean transcripts. A 450M Nano version has the same features.
+description: |
+  A FastConformer encoder with a small Transformer decoder, trained from scratch. One encoder pass gives the
+  transcript, word timestamps (10 ms resolution in transformers, 80 ms in vLLM) and forced alignment of a transcript
+  you already have. It detects the language itself or takes a language code, and has a verbatim mode that keeps
+  fillers and a clean mode for dictation. Languages: English, French, German, Italian, Spanish, Portuguese, Greek,
+  Dutch, Polish, Mandarin, Japanese, Korean, Vietnamese and Arabic. Audio longer than 35 s is split at quiet points
+  automatically. Runs in transformers, vLLM, mlx-audio and GGUF builds. Cohere says it was the most accurate open
+  model on the Open ASR Leaderboard at release.
+tasks: [speech-to-text]
+architecture: transformer
+access: open-weights
+license: { id: Apache-2.0, commercial: yes }
+io: { in: [audio], out: [text, structured] }
+params: { total: 2.15 }
+hardware: { platforms: [cuda, apple-silicon, cpu], note: "transformers or vLLM on a GPU; mlx-audio on Apple silicon; community GGUF builds for CPU. Nano (0.46B) is the option for small devices." }
+variants:
+  - { name: Cohere Transcribe 2, params: 2.15, weights: https://huggingface.co/CohereLabs/cohere-transcribe-2.0 }
+  - { name: Cohere Transcribe 2 Nano, params: 0.46, weights: https://huggingface.co/CohereLabs/cohere-transcribe-2.0-nano, note: "5.77% on the same leaderboard average, about twice the throughput" }
+  - { name: vLLM layout, weights: https://huggingface.co/CohereLabs/cohere-transcribe-2.0-vllm, note: Same weights packaged for OpenAI-compatible serving }
+links:
+  weights: https://huggingface.co/CohereLabs/cohere-transcribe-2.0
+  paper: https://cohere.com/research/papers/cohere-transcribe-2-0-robust-speech-recognition-with-timestamps-2026-12-07
+  demo: https://huggingface.co/spaces/CohereLabs/cohere-transcribe-2.0
+  docs: https://huggingface.co/docs/transformers/main/en/model_doc/cohere_asr_v2
+benchmarks:
+  - { name: WER, score: 4.97, unit: "%", setting: "Open ASR Leaderboard v1.18.0, average of 9 English sets", lowerIsBetter: true, selfReported: true, source: https://huggingface.co/CohereLabs/cohere-transcribe-2.0 }
+  - { name: WER, score: 2.99, unit: "%", setting: "FLEURS, 14 languages (CER for zh, ja, ko)", lowerIsBetter: true, selfReported: true, source: https://huggingface.co/CohereLabs/cohere-transcribe-2.0 }
+  - { name: WER, score: 7.77, unit: "%", setting: "Long-form English, 6 sets", lowerIsBetter: true, selfReported: true, source: https://huggingface.co/CohereLabs/cohere-transcribe-2.0 }
+  - { name: RTFx, score: 4310, setting: "vLLM on one H100, long audio", selfReported: true, source: https://huggingface.co/CohereLabs/cohere-transcribe-2.0 }
+strengths:
+  - Word timestamps and forced alignment from the same model, no separate aligner
+  - Almost no output on non-speech audio (0.00% on HushBench, the March model 48.71%)
+  - Very high throughput for its accuracy
+  - Apache-2.0
+limitations:
+  - 14 languages only
+  - No native streaming; live use needs VAD-segmented chunks
+  - No diarization, no free-form prompt or custom vocabulary
+  - Word timing was evaluated on English, French and Dutch only
+  - Language detection is less reliable on clips under 4 s
+tags: [cohere, transcription, word-timestamps, forced-alignment]
+lastChecked: 2026-12-11

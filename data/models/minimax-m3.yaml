@@ -23,5 +23,8 @@ betterOptions:
   - id: minimax-m3-1-flash
     why: MiniMax's successor built on M3, with better agent, coding and cybersecurity results and faster inference.
     aspects: [quality, speed]
+  - id: minimax-m4
+    why: "MiniMax's new 2.74T flagship (03.12.2026) with major gains in long-horizon coding per MiniMax; M3 is now listed as legacy. M4 costs more (0.80/3.10 per MTok) and its weights are not out yet."
+    aspects: [quality]
 tags: [minimax, moe, long-context]
 lastChecked: 2026-11-08

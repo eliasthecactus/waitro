@@ -37,6 +37,10 @@ strengths:
 limitations:
   - Requires Zyphra's forked vLLM or transformers builds; stock libraries may not load the architecture
   - Reported comparison scores for other models were produced on Zyphra's own evaluation harness
+betterOptions:
+  - id: zaya1-5-8b-diffusion
+    why: Same architecture and base, newly post-trained for agent work, with built-in self-speculative diffusion decoding that is up to 2.1x faster at identical output quality, per Zyphra.
+    aspects: [quality, speed]
 notes: Drafted from the model card; date, licence and size taken from Hugging Face/GitHub metadata.
 tags:
   - moe

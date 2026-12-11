@@ -3,11 +3,11 @@ name: Kimi Code
 org: Moonshot AI
 hq: China
 kind: subscription
-summary: Kimi membership plans from Moonshot that include Kimi Code, usable with Kimi K3.1 Pro and K3 in Claude Code, OpenCode, Codex and Hermes. From $19 a month.
+summary: Kimi membership plans from Moonshot that include Kimi Code, usable with Kimi K3.1 Pro in Claude Code, OpenCode, Codex and Hermes. From $19 a month.
 description: |
   Kimi Code is not sold on its own. It comes with Kimi membership from Plus upward (the cheaper China-only Go tier has no coding quota). Plus and up get a rolling 5-hour limit and no weekly limit; all membership features also share one monthly credit pool, and when that runs out Kimi Code stops until it resets.
 
-  K3.1 Pro and K3 are on all plans with Kimi Code. Pro and above add 1M context and the HighSpeed models. Requests from the Kimi Code CLI, VS Code, desktop and third-party tools count toward the same quota.
+  K3.1 Pro and K3 are on all plans with Kimi Code; K3 and K3 256K leave the plan on 18 Dec 2026 (20:00 UTC+8), and Moonshot tells users to move to K3.1 Pro. Pro and above add 1M context and the HighSpeed models. Requests from the Kimi Code CLI, VS Code, desktop and third-party tools count toward the same quota.
 billing:
   types: [subscription]
   note: Monthly or annual. Annual is about 20% cheaper. Unused credit does not roll over.
@@ -21,7 +21,8 @@ baseUrl: https://api.kimi.ai/coding/
 models:
   - { id: kimi-k3-1-pro, name: Kimi K3.1 Pro, note: "Plus and up, thinking required; 1M context from Pro" }
   - { name: Kimi K3.1 Pro HighSpeed, note: "Pro and up, 2 to 3x faster at about 2x quota" }
-  - { name: Kimi K3, note: "Plus and up; 1M context from Pro" }
+  - { name: Kimi K3, note: "Plus and up; 1M context from Pro; removed from the plan on 18 Dec 2026" }
+  - { name: Kimi K3 256K, note: "Plus and up, half the quota of K3; removed on 18 Dec 2026" }
   - { name: kimi-for-coding (K2.8 Preview), note: "Plus and up, up to 1M context" }
   - { id: kimi-k2-7-code, name: Kimi K2.7 Code HighSpeed, note: "Pro and up, as kimi-for-coding-highspeed" }
 pricesSource: https://www.kimi.ai/help/membership/membership-pricing
@@ -35,4 +36,4 @@ links:
   pricing: https://www.kimi.ai/help/membership/membership-pricing
 notes: "Base URLs: overseas https://api.kimi.ai/coding/ (Anthropic) and https://api.kimi.ai/coding/v1 (OpenAI Chat Completions and Responses); China uses api.kimi.com. China prices are in CNY (Plus 99, Pro 199, Max 699, Ultra 1,399 a month). Legacy plans (Andante, Moderato, Allegretto, Allegro, Vivace) keep a weekly limit too. Credit amounts per tier are not published. Kimi Code CLI and VS Code extension are Moonshot's own clients and not listed as agents here. Privacy is from the general Kimi data usage page; the Kimi Code docs have no separate data terms, and no retention period is published. Kimi API docs say API inputs and outputs are not used for training, but it is not stated whether Kimi Code keys fall under the API or the membership terms."
 tags: [coding-plan, kimi]
-lastChecked: 2026-11-19
+lastChecked: 2026-12-11

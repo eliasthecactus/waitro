@@ -3,9 +3,9 @@ name: Z.ai GLM Coding Plan
 org: Z.ai (Zhipu)
 hq: China / Singapore
 kind: subscription
-summary: Subscription from the makers of GLM for GLM 5.3 in Claude Code, Codex, OpenCode, OpenClaw, Cline and 20+ other agents. From $18 a month; off-peak use costs half.
+summary: Subscription from the makers of GLM for GLM 5.4 and GLM 5.3 in Claude Code, Codex, OpenCode, OpenClaw, Cline and 20+ other agents. From $18 a month; off-peak use costs half.
 description: |
-  Plans (Lite, Pro, Max) give credits per 5-hour window and per week. GLM 5.3 and GLM 5.3 Flash are included; older GLM names route to them. Usage outside peak hours (weekdays 14:00 to 18:00 Singapore time) costs half the credits.
+  Plans (Lite, Pro, Max) give credits per 5-hour window and per week. GLM 5.4, GLM 5.3 and GLM 5.3 Flash are included in all plans. From 24 Nov to 24 Dec 2026 GLM 5.3 Flash uses half its normal quota. Usage outside peak hours (weekdays 14:00 to 18:00 Singapore time) costs half the credits.
 
   The plan only works inside supported agent tools, through an Anthropic-compatible endpoint (for Claude Code and goose) or an OpenAI-style one. It does not fall back to your API balance.
 billing:
@@ -18,8 +18,9 @@ plans:
 api: [anthropic, openai]
 baseUrl: https://api.z.ai/api/anthropic
 models:
+  - { id: glm-5-4, name: GLM 5.4, note: Included in all plans }
   - { id: glm-5-3, name: GLM 5.3, note: Included in all plans }
-  - { id: glm-5-3-flash, name: GLM 5.3 Flash, note: Included in all plans }
+  - { id: glm-5-3-flash, name: GLM 5.3 Flash, note: "Included in all plans; half quota until 24 Dec 2026" }
 pricesSource: https://docs.z.ai/devpack/overview
 privacy: Not checked yet.
 worksWith: [claude-code, codex, opencode, openclaw, cline, goose]
@@ -30,4 +31,4 @@ links:
   docs: https://docs.z.ai/devpack/overview
 notes: Only the Lite starting price ($18) was confirmed; Pro and Max prices not checked.
 tags: [coding-plan, glm]
-lastChecked: 2026-11-12
+lastChecked: 2026-12-11

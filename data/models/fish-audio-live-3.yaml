@@ -9,12 +9,13 @@ tasks: [chat, text-to-speech]
 access: api
 license: { id: Proprietary, commercial: yes }
 io: { in: [audio, text], out: [audio, text] }
-pricing: { perMinute: 0.07, note: "Agent platform rate including speech recognition, LLM and voice; 0.035 per minute until 2026-12-31. Phone calls extra.", source: https://fish.audio/live3/ }
+pricing: { perMinute: 0.07, note: "Agent platform rate including speech recognition, LLM and voice; 0.035 per minute until 2026-12-31. Phone calls extra. The Duplex API alone (generally available since 2026-12-07) costs 1.00 USD per session hour, billed per second.", source: https://docs.fish.audio/developer-guide/getting-started/changelog }
 hardware: { platforms: [api] }
 links:
   homepage: https://fish.audio/blog/introducing-live-3/
   pricing: https://fish.audio/live3/
+  docs: https://docs.fish.audio/developer-guide/getting-started/changelog
 strengths: [Real full duplex instead of a cascaded pipeline, Ignores backchannels but yields to real interruptions, 186 ms reaction time (vendor claim)]
-limitations: [English only at launch, No independent benchmarks]
+limitations: ["Duplex API covers eight languages (English, Chinese, Japanese, Spanish, Portuguese, French, German, Korean) and twelve preset voices", Duplex API sessions end after 30 minutes, No independent benchmarks]
 tags: [voice-agent, full-duplex, realtime]
-lastChecked: 2026-11-15
+lastChecked: 2026-12-11

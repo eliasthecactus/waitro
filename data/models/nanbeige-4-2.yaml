@@ -37,6 +37,10 @@ limitations:
   - Base model only — not instruction-tuned or alignment-tuned for chat
   - May produce inaccurate biased or harmful content due to its probabilistic nature
   - Requires trust_remote_code with a custom modeling file
+betterOptions:
+  - id: nanbeige4-3-3b
+    why: Post-trained agent model built on this 3B base, with tool use, coding and a 512K context. Keep the base model only for your own fine-tuning.
+    aspects: [quality]
 notes: Drafted from the model card; date, licence and size taken from Hugging Face/GitHub metadata.
 tags:
   - base-model

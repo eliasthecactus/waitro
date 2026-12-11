@@ -1,0 +1,39 @@
+id: longcat-audiodit2
+name: LongCat-AudioDiT2
+org: Meituan LongCat
+released: 2026-12-09
+dateSource: huggingface
+summary: Diffusion text-to-speech with voice cloning for Chinese and English. Adds a block-autoregressive model and 2-step distilled checkpoints that run up to 33 times faster than real time.
+description: |
+  Builds on LongCat-AudioDiT with a block-autoregressive 2.5B variant next to the non-autoregressive 3.5B model,
+  and a post-training recipe for both: reward fine-tuning (NFT, 16 denoising steps) and distillation combined with
+  reinforcement learning (DMDR, 2 steps). Each repository holds an nft and a dmdr checkpoint. Output is mono 24 kHz.
+  LoRA training code is in the GitHub repository. The post-training needs no paired speech supervision.
+tasks: [text-to-speech, voice-cloning]
+architecture: diffusion
+access: open-weights
+license: { id: MIT, commercial: yes }
+io: { in: [text, audio], out: [audio] }
+params: { total: 3.5 }
+hardware: { platforms: [cuda], note: "Examples use CUDA; speed was measured on one NVIDIA H800." }
+variants:
+  - { name: NAR 3.5B, params: 3.5, weights: https://huggingface.co/meituan-longcat/LongCat-AudioDiT2-NAR-3.5B, note: "nft (16 steps) and dmdr (2 steps) checkpoints" }
+  - { name: AR 2.5B, params: 2.5, weights: https://huggingface.co/meituan-longcat/LongCat-AudioDiT2-AR-2.5B, note: Block-autoregressive }
+links:
+  weights: https://huggingface.co/meituan-longcat/LongCat-AudioDiT2-NAR-3.5B
+  repo: https://github.com/meituan-longcat/LongCat-AudioDiT2
+benchmarks:
+  - { name: WER, score: 1.31, unit: "%", setting: "Seed test-en, NAR 3.5B NFT", lowerIsBetter: true, selfReported: true, source: https://huggingface.co/meituan-longcat/LongCat-AudioDiT2-NAR-3.5B }
+  - { name: CER, score: 1.08, unit: "%", setting: "Seed test-zh, NAR 3.5B NFT", lowerIsBetter: true, selfReported: true, source: https://huggingface.co/meituan-longcat/LongCat-AudioDiT2-NAR-3.5B }
+  - { name: Speaker similarity, score: 0.822, setting: "Seed test-zh, NAR 3.5B NFT", selfReported: true, source: https://huggingface.co/meituan-longcat/LongCat-AudioDiT2-NAR-3.5B }
+  - { name: RTFx, score: 33.62, setting: "NAR 3.5B 2-step DMDR, Seed-ZH, one H800", selfReported: true, source: https://huggingface.co/meituan-longcat/LongCat-AudioDiT2-NAR-3.5B }
+strengths:
+  - Fewer errors on hard Chinese text than the first version (5.01% against 6.18% CER on ZH-Hard)
+  - 2-step checkpoints are much faster than other open diffusion TTS models in the authors' test
+  - MIT licence with training code
+limitations:
+  - Chinese and English only
+  - The 2-step checkpoints lose speaker similarity (0.793 against 0.822 on Seed test-zh)
+  - The paper was not out yet when checked
+tags: [text-to-speech, voice-cloning, diffusion, distillation]
+lastChecked: 2026-12-11

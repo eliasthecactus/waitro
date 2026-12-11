@@ -1,0 +1,44 @@
+id: birefnet-v2
+name: BiRefNet-V2
+org: Peng Zheng et al. (University of Trento)
+released: 2026-12-04
+dateSource: github
+summary: Successor to BiRefNet with a mostly frozen DINOv3-L backbone. Clearly better on DIS5K, but only benchmark checkpoints are out; no general background-removal weights yet.
+description: |
+  Keeps BiRefNet's bilateral-reference idea and rebuilds both references: the inward reference uses space-to-depth and
+  overlapping patches gated by semantics, the outward reference learns its own boundary stream. The backbone is
+  DINOv3-L with only the last stage tuned (84.9M trainable parameters instead of 215M), trained for 50 epochs instead
+  of 600. Released checkpoints are the paper's benchmark models for dichotomous segmentation (DIS5K), camouflaged
+  objects (COD) and high-resolution salient objects (HRSOD), plus a lite DIS model, each with ONNX files. The authors
+  say they lack the compute to train general-use weights and that BiRefNet v1 remains the one to use in applications
+  until then.
+tasks: [segmentation, background-removal]
+architecture: transformer
+access: open-weights
+license: { id: MIT, commercial: yes, note: "Code and weights are MIT, but the weights include a DINOv3 backbone, so the DINOv3 licence also applies. DIS5K training data is for non-commercial research." }
+io: { in: [image], out: [mask] }
+weightsSizeGB: 0.62
+hardware: { platforms: [cuda, onnx, browser], minVramGB: 4, note: "18.4 FPS and 3.2 GB peak memory at 1024x1024, bf16, on one RTX 5090 (authors' numbers). ONNX float32, float16 and 8-bit files, usable with Transformers.js." }
+variants:
+  - { name: DIS5K, weights: https://huggingface.co/ZhengPeng7/BiRefNet-V2-DIS5K }
+  - { name: DIS5K lite, weights: https://huggingface.co/ZhengPeng7/BiRefNet-V2_lite-DIS5K }
+  - { name: COD, weights: https://huggingface.co/ZhengPeng7/BiRefNet-V2-COD }
+  - { name: HRSOD, weights: https://huggingface.co/ZhengPeng7/BiRefNet-V2-HRSOD }
+links:
+  weights: https://huggingface.co/ZhengPeng7/BiRefNet-V2-DIS5K
+  repo: https://github.com/ZhengPeng7/BiRefNet-V2
+  paper: https://arxiv.org/abs/2611.11272
+  demo: https://huggingface.co/spaces/ZhengPeng7/BiRefNet_demo
+benchmarks:
+  - { name: DIS5K (DIS-TE1-4) max F-measure, score: 0.936, setting: "BiRefNet 0.896", selfReported: true, source: https://github.com/ZhengPeng7/BiRefNet-V2 }
+  - { name: DIS5K (DIS-TE1-4) HCE, score: 736, setting: "BiRefNet 916", lowerIsBetter: true, selfReported: true, source: https://github.com/ZhengPeng7/BiRefNet-V2 }
+strengths:
+  - Higher accuracy than BiRefNet on DIS5K with slightly faster inference and less memory
+  - Much cheaper to train (50 epochs, 6.5 GB per step at batch size 1)
+  - ONNX and browser-ready files
+limitations:
+  - Only benchmark-trained weights (DIS, COD, HRSOD); no general background-removal or matting weights yet
+  - Authors recommend BiRefNet v1 general weights for applications for now
+  - DINOv3 licence applies to the backbone
+tags: [dichotomous-segmentation, dinov3, cutout, onnx]
+lastChecked: 2026-12-11

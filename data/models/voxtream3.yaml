@@ -1,0 +1,38 @@
+id: voxtream3
+name: VoXtream3
+org: KTH (Torgashov, Henter, Skantze)
+released: 2026-12-06
+dateSource: huggingface
+summary: Streaming zero-shot text-to-speech for 80 languages. Starts speaking while the text is still being written, changes speaking rate on the fly and runs in real time on one CPU core.
+description: |
+  Text goes in word by word and audio comes out frame by frame, with the first packet after 20 ms and more than 10
+  times real-time speed on an RTX 3090. A voice prompt of 3 to 15 seconds in any language can speak any of the 80
+  languages, and a text may switch language mid-utterance. Speaking rate follows a target in syllables per second
+  that can change during the utterance. Generates up to 5 minutes of speech. GGUF q8_0 files run the transformer
+  stacks through llama.cpp on a CPU.
+tasks: [text-to-speech, voice-cloning]
+architecture: transformer
+access: open-weights
+license: { id: CC-BY-NC-4.0, commercial: no, note: Several training corpora allow non-commercial use only. }
+io: { in: [text, audio], out: [audio] }
+params: { total: 0.47 }
+hardware: { platforms: [cuda, cpu], note: "Real-time streaming on a single CPU core with the GGUF q8_0 build; over 10x real time on an RTX 3090." }
+links:
+  weights: https://huggingface.co/herimor/voxtream3
+  repo: https://github.com/herimor/voxtream
+  paper: https://arxiv.org/abs/2612.07804
+  demo: https://huggingface.co/spaces/herimor/voxtream3
+benchmarks:
+  - { name: WER, score: 1.14, unit: "%", setting: "SEED test-en, zero-shot", lowerIsBetter: true, selfReported: true, source: https://huggingface.co/herimor/voxtream3 }
+  - { name: Speaker similarity, score: 0.718, setting: "SEED test-en, zero-shot", selfReported: true, source: https://huggingface.co/herimor/voxtream3 }
+strengths:
+  - Full streaming of both text input and audio output
+  - 80 languages with cross-language voice prompts
+  - Real time without a GPU
+  - Speaking rate can change mid-utterance
+limitations:
+  - Non-commercial licence
+  - Speaker similarity is below larger cloning models
+  - English text needs espeak-ng installed on the system
+tags: [tts, streaming, multilingual, cpu]
+lastChecked: 2026-12-11

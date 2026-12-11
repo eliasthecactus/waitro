@@ -1,33 +1,33 @@
 id: cursor
-name: Cursor
-org: Anysphere
+name: Grok Build (formerly Cursor)
+org: SpaceXSI (SpaceX)
 kind: coding
-summary: AI code editor with a terminal agent (Cursor CLI) and cloud agents on web and phone. Models from Anthropic, OpenAI, Google, xAI and Cursor's own Composer.
-surfaces: [ide, cli, cloud, web, mobile]
-os: [macos, linux, windows]
+summary: The Cursor editor, renamed Grok Build on 30 Nov 2026. Desktop app with an agents window, a terminal agent and cloud agents you mention as @Build in Slack, Teams or GitHub.
+description: Cursor became part of SpaceX in August 2026 and was renamed Grok Build on 30 November 2026. The Cursor editor is now the Grok Build desktop app; the earlier Grok Build TUI is the terminal product and runs Cursor's agent harness. Cloud agents work for whole teams under a team service account, and since 7 December 2026 the @Build handle replaces @Cursor in Slack, GitHub, Linear and Jira. Scripts that call the agent command keep working. Plans are the Grok subscriptions.
+surfaces: [ide, cli, cloud, web, mobile, chat]
+os: [macos, linux, windows, ios]
 openSource: false
 license: Proprietary
-models: Frontier models from Anthropic, OpenAI, Google, xAI and Cursor (Composer), picked in the app or set to Auto.
+models: Grok models and Cursor's Composer on every plan; third-party models from Anthropic, Google and open-weight labs are available and billed separately on the higher tiers.
 pricing:
-  summary: Free tier, then monthly plans with a shared usage pool. Higher tiers bill third-party models at API list price.
+  summary: Free tier with limited agent requests, then Grok plans. Cloud agents start at Premium; third-party models are billed separately.
   free: true
   plans:
-    - { name: Plus, price: 8, period: month, note: Grok models only }
-    - { name: Premium, price: 30, period: month, note: "4x Plus usage, cloud agents, code review" }
-    - { name: Super, price: 100, period: month, note: 15x Plus usage }
-    - { name: Ultra, price: 200, period: month, note: 50x Plus usage }
+    - { name: Plus, price: 8, period: month, note: "Grok Build included, no cloud agents" }
+    - { name: Premium, price: 30, period: month, note: "Cloud agents and automations, code review, code hosting via Origin" }
+    - { name: Super, price: 100, period: month, note: "Higher limits; third-party models billed separately" }
+    - { name: Ultra, price: 200, period: month, note: "Highest limits; third-party models billed separately" }
     - { name: Teams, price: 30, period: seat-month }
-  source: https://cursor.com/pricing
+  source: https://grok.com/pricing
 install:
-  - { label: "CLI (macOS, Linux, WSL)", cmd: 'curl https://cursor.com/install -fsS | bash' }
-  - { label: "CLI (Windows PowerShell)", cmd: "irm 'https://cursor.com/install?win32=true' | iex" }
-features: ["Agent, Plan and Ask modes", Cloud agents (hand off with &), Sandbox mode, Session resume, GitHub Actions]
-strengths: [Full editor plus CLI plus cloud agents, Many frontier models in one plan]
-limitations: [Closed source, "Plan names and limits changed recently; check the pricing page"]
+  - { label: "CLI (macOS, Linux, WSL)", cmd: 'curl -fsSL https://grok.com/product/build/install.sh | bash' }
+features: ["Agent, Plan and Ask modes", Agents window (open beta), Cloud agents with team service accounts, "@Build in Slack, Teams, GitHub, Linear and Jira", Projects for teams, Computer use, Agents over SSH, Agents SDK, "Import from Claude Code and Codex (/import-claude, /resume-codex)", Remote control from the phone app]
+strengths: [Full editor plus CLI plus cloud agents, Many frontier models in one plan, Low entry price]
+limitations: [Closed source, "Renamed and re-priced several times in 2026; check the pricing page", Cloud agents need Premium or higher]
 links:
   homepage: https://cursor.com
-  docs: https://cursor.com/docs/cli/overview
-  pricing: https://cursor.com/pricing
-notes: The pricing page now carries xAI/X subscription terms.
-tags: [editor, cloud-agents]
-lastChecked: 2026-11-12
+  docs: https://docs.grok.com/build/overview
+  pricing: https://grok.com/pricing
+notes: "The id stays cursor so existing links keep working. Rename announced on grok.com/news/cursor-is-now-grok-build (30 Nov 2026); the SpaceX deal is from cursor.com/blog/joining-spacex (14 Aug 2026), terms not checked. cursor.com/pricing redirects to grok.com/pricing and cursor.com/docs to docs.grok.com/build. The Teams price was read on 12 Nov 2026; on 11 Dec 2026 the page showed a Teams toggle but no team prices to automated reads. Yearly prices are not shown. The usage multipliers of the old page (4x, 15x, 50x Plus) are no longer stated. The old Windows CLI install line (cursor.com/install?win32=true) was not re-verified under the new name. The download page lists an iOS app but no Android app and no IDE extensions."
+tags: [editor, cloud-agents, xai]
+lastChecked: 2026-12-11

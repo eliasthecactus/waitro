@@ -7,7 +7,7 @@ summary: One API key for 400+ models from 70+ providers at provider list price w
 description: |
   You buy AI Gateway Credits and pay each provider's list price with no markup or platform fee, including with your own keys (BYOK). Requests fall back to other providers when one fails. Extra features cost extra: team-wide ZDR or provider allowlists ($0.10 per 1,000 requests), regional EU or US endpoints (5% of inference cost) and BYOK without fallback ($0.20 per 1,000 requests).
 
-  Every team gets a free tier on a subset of models with lower rate limits until it buys credits. Token Pass, for Pro teams, costs $30 a month and gives $150 of monthly credit for featured open models (Kimi K3, Kimi K3.1 Pro, GLM 5.3, GLM 5.3 Flash, DeepSeek V4.1 Flash) with zero data retention.
+  Every team gets a free tier on a subset of models with lower rate limits until it buys credits. Token Pass, for Pro teams, costs $30 a month and gives $150 of monthly credit for featured open models (Kimi K3, Kimi K3.1 Pro, GLM 5.3, GLM 5.3 Flash, DeepSeek V4.1 Flash, Amazon Ergo 1.0) with zero data retention. Token Pass requests are currently served by Wafer.
 
   `npx vercel ai-gateway setup` configures about 30 coding agents in one step.
 billing:
@@ -18,7 +18,7 @@ billing:
 plans:
   - { name: Free, price: 0, note: "$5 credit a month on a subset of models, lower rate limits" }
   - { name: Paid credits, note: "Pay as you go at list price, all models, higher limits" }
-  - { name: Token Pass, price: 30, period: month, note: "Pro teams only, $150 credit a month for 5 featured open models, early access" }
+  - { name: Token Pass, price: 30, period: month, note: "Pro teams only, $150 credit a month for 6 featured open models, early access" }
 api: [openai, openai-responses, anthropic]
 baseUrl: https://ai-gateway.vercel.sh/v1
 modelCount: 400
@@ -28,6 +28,7 @@ models:
   - { id: glm-5-3, name: GLM 5.3, inputPerM: 1.4, outputPerM: 4.4, cachedInputPerM: 0.26, note: Token Pass featured model }
   - { id: glm-5-3-flash, name: GLM 5.3 Flash, inputPerM: 0.15, outputPerM: 0.5, cachedInputPerM: 0.03, note: Token Pass featured model }
   - { id: deepseek-v4-1-flash, name: DeepSeek V4.1 Flash, inputPerM: 0.15, outputPerM: 0.6, cachedInputPerM: 0.003, note: Token Pass list price }
+  - { id: amazon-ergo, name: Amazon Ergo 1.0, inputPerM: 1, outputPerM: 3, cachedInputPerM: 0.03, note: Token Pass featured model }
 pricesSource: https://vercel.com/docs/ai-gateway/token-pass
 privacy: The gateway does not keep prompts or responses; it logs metadata (model, tokens, cost). ZDR routing to providers with ZDR agreements is free per request and $0.10 per 1,000 requests team-wide; it needs a paid account. Disallowing prompt training is a separate free setting.
 worksWith: [claude-code, codex, opencode, cline, aider, goose, hermes-agent, openclaw, cursor, deepseek-harness, github-copilot, factory-droid, kilo-code, qwen-code, zed, amp]
@@ -39,4 +40,4 @@ links:
   pricing: https://vercel.com/docs/ai-gateway/pricing
 notes: The pricing page lists $5 a month of free credit, starting with the first request; forum reports say renewal is inconsistent. Coding agent base URL is https://ai-gateway.vercel.sh/coding-agent/v1; Claude Code uses /claude-code, Codex /codex/v1, Cursor /cursor/v1. Model prices listed are the Token Pass list prices; other models use each provider's list price. Amp support is early access for Amp Megawatt and Gigawatt members.
 tags: [router, byok, coding-plan]
-lastChecked: 2026-11-19
+lastChecked: 2026-12-11

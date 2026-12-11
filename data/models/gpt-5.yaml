@@ -30,7 +30,12 @@ strengths:
   - Hosted API access from OpenAI
 limitations:
   - API only
+  - Retired; OpenAI shut down gpt-5, gpt-5-mini and gpt-5-nano on the API on 2026-12-11 (announced 2026-06-11)
 betterOptions:
+  - id: gpt-6-2-sol
+    why: OpenAI's recommended replacement for gpt-5, which was shut down on 2026-12-11.
+    aspects:
+      - quality
   - id: gpt-6-1-terra
     why: A newer version in the same model line.
     aspects:
@@ -38,4 +43,4 @@ betterOptions:
 notes: Few details verified yet.
 tags:
   - openai
-lastChecked: 2026-11-19
+lastChecked: 2026-12-11

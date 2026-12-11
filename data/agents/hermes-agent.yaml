@@ -3,29 +3,30 @@ name: Hermes Agent
 org: Nous Research
 kind: personal
 summary: Self-improving open-source agent that runs on your machine or server. Writes its own skills, remembers across sessions and talks to you over Telegram, Slack, WhatsApp and more.
-description: Hermes runs as a terminal UI plus a messaging gateway (Telegram, Discord, Slack, WhatsApp, Signal, email). When it solves a hard problem it saves a reusable skill, and it keeps searchable memory across sessions. Commands can run locally, in Docker, over SSH or in cloud sandboxes like Modal and Daytona. It can import an existing OpenClaw setup.
-surfaces: [cli, chat, desktop, web]
+description: Hermes runs as a terminal UI plus a messaging gateway (Telegram, Discord, Slack, WhatsApp, Signal, email). When it solves a hard problem it saves a reusable skill, and it keeps searchable memory across sessions. Commands can run locally, in Docker, over SSH or in cloud sandboxes like Modal and Daytona. It can import an existing OpenClaw setup. Version 1.0 (8 Dec 2026) made a redesigned Desktop and Webapp the default, starts Hermes at login, and lets a remote or Hermes Cloud agent work on your own computer when you allow it.
+surfaces: [cli, chat, desktop, web, cloud]
 os: [macos, linux, windows, android]
 openSource: true
 license: MIT
-version: v0.23.1
+version: v1.0.1
 models: Nous Portal, OpenRouter, OpenAI, Anthropic, your own endpoint and many others; switch with hermes model.
 pricing:
   summary: Free software. Optional Nous Portal plans for model access.
   free: true
   plans:
-    - { name: Nous Portal Plus, price: 20, period: month }
-    - { name: Nous Portal Super, price: 100, period: month }
-    - { name: Nous Portal Ultra, price: 200, period: month }
-  source: https://hermes-agent.nousresearch.com
+    - { name: Nous Portal Plus, price: 20, period: month, note: "Includes a Hermes Cloud machine (4 GB RAM, 25 GB disk)" }
+    - { name: Nous Portal Super, price: 100, period: month, note: "5x Plus usage; cloud machine with 4 GB RAM, 100 GB disk" }
+    - { name: Nous Portal Ultra, price: 200, period: month, note: "10x Plus usage; cloud machine with 8 GB RAM, 100 GB disk" }
+  source: https://hermesagent.com
 install:
-  - { label: "Linux, macOS, WSL2", cmd: 'curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash' }
-  - { label: "Windows PowerShell", cmd: 'iex (irm https://hermes-agent.nousresearch.com/install.ps1)' }
-features: [Creates and refines its own skills, Cross-session memory with search, Messaging gateway, Built-in cron scheduler, Subagents, MCP, "Docker, SSH, Modal and Daytona backends"]
+  - { label: "Linux, macOS, WSL2", cmd: 'curl -fsSL https://hermesagent.com/install.sh | bash' }
+  - { label: "Windows PowerShell", cmd: 'iex (irm https://hermesagent.com/install.ps1)' }
+features: [Creates and refines its own skills, Cross-session memory with search, Messaging gateway, Built-in cron scheduler, Subagents, MCP, "Docker, SSH, Modal and Daytona backends", Hermes Cloud machines, "Plugin catalog (2,900+ entries)"]
 strengths: [Learns reusable skills over time, Reach it from any chat app, Any model provider]
 limitations: [Runs commands on your machine unless you pick a sandboxed backend, Fast-moving releases]
 links:
   repo: https://github.com/NousResearch/hermes-agent
-  homepage: https://hermes-agent.nousresearch.com
+  homepage: https://hermesagent.com
+notes: "The site moved from hermes-agent.nousresearch.com to hermesagent.com (the old address redirects). The Windows install line follows the old script path on the new host (it responds), but the site itself only names the desktop download for Windows. Setup now offers a free model with no account."
 tags: [assistant, messaging, memory]
-lastChecked: 2026-11-12
+lastChecked: 2026-12-11

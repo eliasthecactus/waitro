@@ -1,0 +1,47 @@
+id: codonfm-5b
+name: CodonFM 5B
+org: NVIDIA
+released: 2026-12-02
+dateSource: vendor
+summary: 5B-parameter RNA model that reads protein-coding sequences codon by codon to score synonymous variants and guide codon optimisation for mRNA and protein expression.
+description: |
+  Largest member of Nvidia's CodonFM (Encodon) family, a masked language model over codons. Because it keeps the
+  difference between synonymous codons, it can score "silent" mutations and rank alternative coding sequences for the
+  same protein. Two checkpoints: 5B with random masking (best for zero-shot codon optimisation, expression prediction
+  and somatic variants) and 5B-CDWT with codon-frequency-weighted masking (better for species-specific codon choice
+  and germline variants). Nvidia reports the highest AUROC among compared models for separating pathogenic from
+  benign synonymous ClinVar variants (129,384 variants).
+tasks: [life-sciences]
+architecture: transformer
+access: open-weights
+license: { id: NVIDIA-Open-Model-License, commercial: yes, note: Code is Apache-2.0; weights are under the NVIDIA Open Model License and marked ready for commercial use. }
+io: { in: [text], out: [structured, embedding] }
+params: { total: 4.85 }
+contextTokens: 2048
+weightsSizeGB: 19.4
+hardware:
+  platforms: [cuda]
+  minVramGB: 40
+  note: FP32 checkpoint; the weights alone take 19.4 GB, so Nvidia recommends a 40 GB card or larger. Tested on A100.
+variants:
+  - { name: 5B, params: 4.85, weights: https://huggingface.co/nvidia/CodonFM-Encodon-5B-v1 }
+  - { name: 5B-CDWT, params: 4.85, weights: https://huggingface.co/nvidia/CodonFM-Encodon-5B-CDWT-v1 }
+  - { name: Encodon 1B, params: 0.911, weights: https://huggingface.co/nvidia/NV-CodonFM-Encodon-1B-v1 }
+  - { name: Encodon 600M, params: 0.609, weights: https://huggingface.co/nvidia/NV-CodonFM-Encodon-600M-v1 }
+  - { name: Encodon 80M, params: 0.077, weights: https://huggingface.co/nvidia/NV-CodonFM-Encodon-80M-v1 }
+links:
+  repo: https://github.com/NVIDIA-BioNeMo/CodonFM
+  weights: https://huggingface.co/nvidia/CodonFM-Encodon-5B-v1
+  homepage: https://developer.nvidia.com/blog/boost-protein-expression-and-predict-variant-effects-with-codonfm-5b
+strengths:
+  - Sees synonymous codon changes that protein language models cannot represent
+  - Commercial use allowed
+  - Smaller family members (80M to 1B) for fine-tuning
+limitations:
+  - "Protein-coding sequence only: no UTRs, introns or non-coding RNA"
+  - Context capped at 2,046 codons; longer transcripts are truncated
+  - Predictions need experimental validation; not a clinical variant caller
+  - Needs a 40 GB GPU
+notes: contextTokens here means codons, not text tokens. The Hugging Face repos were created on 24 and 25 Nov 2026; the Nvidia blog post is dated 2 Dec 2026. No preprint for the 5B models was found.
+tags: [rna, mrna, codon-optimization, variant-effect, genomics, bionemo]
+lastChecked: 2026-12-11

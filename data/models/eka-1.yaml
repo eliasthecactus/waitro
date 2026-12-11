@@ -1,0 +1,40 @@
+id: eka-1
+name: EKA-1
+org: Soket AI Labs
+released: 2026-11-30
+dateSource: huggingface
+summary: Indian open-weights model for math, code and reasoning. Hybrid Mamba-2, MoE and attention design with 26.3B total and 3.6B active parameters, 64K context, Apache-2.0.
+description: |
+  Developed under Project EKA with funding from the IndiaAI Mission. The RASLNet architecture has 52 layers that
+  interleave 23 Mamba-2 layers, 23 latent MoE layers and 6 multi-latent attention layers, so most layers keep a
+  fixed-size state and speed holds up as context grows. A 256K-vocabulary Unigram tokenizer was chosen from more
+  than 200 candidates to split Indic words along morpheme boundaries. Trained on 8.93T tokens in total
+  (pretraining, mid-training and SFT) from a 13T-token corpus covering 39 natural and 100 programming languages.
+  No reinforcement learning stage yet; Soket plans it for the next release.
+tasks: [reasoning, coding, chat]
+architecture: hybrid
+access: open-weights
+license: { id: Apache-2.0, commercial: yes }
+io: { in: [text], out: [text, code] }
+params: { total: 26.3, active: 3.6 }
+contextTokens: 65536
+hardware:
+  platforms: [cuda]
+  note: "Transformers, or vLLM with extra steps until native support is merged. GGUF builds need a llama.cpp build with the eka architecture, which upstream does not have yet."
+variants:
+  - { name: EKA-1-GGUF, weights: https://huggingface.co/soketlabs/EKA-1-GGUF, note: "BF16, Q8_0 and Q5_K_M." }
+links:
+  weights: https://huggingface.co/soketlabs/EKA-1
+  homepage: https://soket.ai/project-eka
+  paper: https://soket.ai/reports/eka-1-technical-report.pdf
+strengths:
+  - Tokenizer built for Indian languages
+  - Mostly state-space layers, so long contexts stay cheap
+  - Trained from scratch, Apache-2.0
+limitations:
+  - SFT only; the card compares it against models that had RL
+  - 64K context
+  - Runtime support is early (no upstream vLLM or llama.cpp yet)
+  - Text only
+tags: [india, indic, mamba, moe, hybrid]
+lastChecked: 2026-12-11

@@ -1,0 +1,42 @@
+id: lumine-2
+name: Lumine 2
+org: Lumine Research
+released: 2026-12-02
+dateSource: huggingface
+summary: Open game-playing agent built on Qwen3.5-9B. Watches the screen, uses keyboard and mouse in real time and has finished full AAA main storylines on one RTX 5090.
+description: |
+  Sees 720p screenshots at 5 Hz and presses keys at 30 Hz (136 ms per step on average), deciding per step whether
+  to think first or act directly. Keeps the last 24 seconds of frames plus up to 15 earlier reasoning episodes in
+  a 128K context managed by its SASH scheme, so it can play for tens of hours. The authors report it finished the
+  main story of Cyberpunk 2077 (23.7 h) and Marvel's Spider-Man 2 (about 23 h), the Mondstadt storyline of Genshin
+  Impact from a fresh account (14.3 h), and the Phantom Liberty expansion without training on it. It made hours of
+  progress in 35 games, 14 of them unseen. The dataset and code are released as well.
+tasks: [agents, image-understanding]
+architecture: transformer
+access: open-weights
+license: { id: Apache-2.0, commercial: yes }
+io: { in: [video, image, text], out: [text, structured] }
+params: { total: 9 }
+contextTokens: 128000
+hardware:
+  platforms: [cuda]
+  note: "Peaks at 14.1 GB VRAM while sharing one RTX 5090 D v2 with the game, per the card. Needs the project's inference server."
+variants:
+  - { name: Lumine2, params: 9, weights: https://huggingface.co/LumineResearch/Lumine2, note: "The model from the report. Usually thinks in Chinese." }
+  - { name: Lumine2-EN, params: 9, weights: https://huggingface.co/LumineResearch/Lumine2-EN, note: "More English in training; thinks in English with an English prompt and HUD. Less thoroughly evaluated." }
+links:
+  weights: https://huggingface.co/LumineResearch/Lumine2
+  repo: https://github.com/LumineResearch/Lumine2
+  paper: https://arxiv.org/abs/2612.02332
+  homepage: https://www.lumine2-ai.org/
+strengths:
+  - Real-time control on one consumer GPU next to the game
+  - Plays for tens of hours with long-term memory
+  - Works on games it was not trained on
+limitations:
+  - A game agent, not a general assistant
+  - The main model thinks in Chinese even with an English UI
+  - Results are the authors' own playthroughs
+  - Needs a high-end GPU shared with the game
+tags: [game-agent, real-time, computer-use, qwen-based]
+lastChecked: 2026-12-11

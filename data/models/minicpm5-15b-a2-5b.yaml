@@ -1,0 +1,45 @@
+id: minicpm5-15b-a2-5b
+name: MiniCPM5-15B-A2.5B
+org: OpenBMB
+released: 2026-11-18
+dateSource: huggingface
+summary: Sparse MoE for on-device agents with 15B total and 2.5B active parameters and 512K context. Runs on a phone at 30-52 tokens/s and works with common coding-agent harnesses.
+description: |
+  The MoE member of the MiniCPM5 series (28 layers, 27 of them MoE). OpenBMB reports 52 tokens/s on an iPhone 18
+  Pro Max without memory limits and 30 tokens/s with about 3 GB of memory, helped by prefetch-routing training
+  that predicts which experts to load. It is compatible with Codex, Claude Code, DeepSeek Harness and WorkBuddy.
+  OpenBMB says it beats Qwen3.6-35B-A3B overall at less than half the size, scores 11 on the AA Index (first
+  under 20B), and earned an official gold certification at the 2026 Chinese Mathematical Olympiad finals (123 of
+  126). Hybrid thinking. GGUF, GPTQ, LiteRT and DSpark builds are published.
+tasks: [on-device-llm, agents, coding, reasoning]
+architecture: moe-transformer
+access: open-weights
+license: { id: Apache-2.0, commercial: yes }
+io: { in: [text], out: [text, code] }
+params: { total: 15, active: 2.5 }
+contextTokens: 524288
+hardware:
+  platforms: [cuda, apple-silicon, cpu]
+  note: "About 3 GB memory at 30 tokens/s on an iPhone 18 Pro Max with expert prefetching, per OpenBMB. Official GGUF, GPTQ and LiteRT builds."
+variants:
+  - { name: MiniCPM5-15B-A2.5B-LiteRT, weights: https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-LiteRT }
+  - { name: MiniCPM5-15B-A2.5B-GPTQ, weights: https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-GPTQ }
+  - { name: MiniCPM5-15B-A2.5B-DSpark-GGUF, weights: https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B-DSpark-GGUF }
+links:
+  weights: https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B
+  repo: https://github.com/OpenBMB/MiniCPM
+  demo: https://huggingface.co/spaces/openbmb/MiniCPM5-15B-A2.5B-Demo
+benchmarks:
+  - { name: AA Intelligence Index, score: 11, selfReported: true, source: https://huggingface.co/openbmb/MiniCPM5-15B-A2.5B }
+strengths:
+  - Agent-capable model that fits phone memory
+  - 512K context
+  - Strong math for its size (vendor claims)
+  - Apache-2.0
+limitations:
+  - Text only
+  - Most scores are OpenBMB's internal runs, shown as charts
+  - Nanbeige4.3-3B reports higher agentic coding scores at a fifth of the size
+  - Phone speeds depend on the expert-prefetch runtime
+tags: [openbmb, minicpm, moe, on-device, agents]
+lastChecked: 2026-12-11

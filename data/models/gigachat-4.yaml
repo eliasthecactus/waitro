@@ -1,0 +1,46 @@
+id: gigachat-4
+name: GigaChat 4
+org: Sber (GigaChat)
+released: 2026-11-20
+dateSource: huggingface
+summary: Sber's open-weights family under MIT. A 708B MoE (41B active) flagship and a 37B (4B active) compact model, both with 1M context and switchable reasoning.
+description: |
+  Hybrid models that interleave Gated DeltaNet and DeepSeek Sparse Attention layers 3:1 on an MoE backbone. Unlike
+  GigaChat 3.5, one checkpoint covers instant and reasoning modes, selectable per request. The context was grown
+  from 32K to 128K to 1M tokens during training. Speculative decoding works with a recurrent MTP drafter or a
+  separate DFlash2 drafter. Covers multilingual chat, agent tasks, tool calling, structured output, math, coding
+  and long-document QA. Base models and intermediate checkpoints are published too, with a technical report.
+tasks: [chat, coding, agents, reasoning]
+architecture: moe-transformer
+access: open-weights
+license: { id: MIT, commercial: yes }
+io: { in: [text], out: [text, code] }
+params: { total: 708, active: 41 }
+contextTokens: 1048576
+hardware:
+  platforms: [cuda, cpu]
+  note: "FP8, BF16 and GGUF builds for both sizes; SGLang cookbook available. The 708B needs a multi-GPU server; the 37B-A4B GGUF runs locally."
+variants:
+  - { name: GigaChat4-708B-A41B, params: 708, weights: https://huggingface.co/ai-sage/GigaChat4-708B-A41B, note: "Flagship, FP8. 256 routed experts, 8 active plus 1 shared." }
+  - { name: GigaChat4-37B-A4B, params: 37, weights: https://huggingface.co/ai-sage/GigaChat4-37B-A4B, note: "Compact model. 32 layers, 192 routed experts." }
+  - { name: GigaChat4-37B-A4B-GGUF, weights: https://huggingface.co/ai-sage/GigaChat4-37B-A4B-GGUF }
+links:
+  weights: https://huggingface.co/ai-sage/GigaChat4-708B-A41B
+  repo: https://github.com/salute-developers/gigachat4
+  paper: https://github.com/salute-developers/gigachat4/blob/main/GigaChat_4.pdf
+  homepage: https://giga.chat/blog/en
+benchmarks:
+  - { name: SWE-bench Verified, score: 80.89, unit: "%", setting: "708B, 7-hour timeout", selfReported: true, source: https://huggingface.co/ai-sage/GigaChat4-708B-A41B }
+  - { name: SWE-bench Multilingual, score: 77.00, unit: "%", setting: "708B, 7-hour timeout", selfReported: true, source: https://huggingface.co/ai-sage/GigaChat4-708B-A41B }
+  - { name: Terminal-Bench 2.1, score: 69.66, unit: "%", setting: "708B, 7-hour timeout", selfReported: true, source: https://huggingface.co/ai-sage/GigaChat4-708B-A41B }
+  - { name: DeepSWE, score: 35.40, unit: "%", setting: "708B, 7-hour timeout", selfReported: true, source: https://huggingface.co/ai-sage/GigaChat4-708B-A41B }
+strengths:
+  - MIT licence, with base models and checkpoints released
+  - 1M context at both sizes
+  - Strong Russian-language option
+limitations:
+  - "On Sber's own table it trails GLM-5.3 and DeepSeek V4.1 Flash on DeepSWE (35.4 vs 67.3 and 74.3) and Terminal-Bench 2.1"
+  - Text only
+  - The flagship is very large to self-host
+tags: [sber, gigachat, russian, moe, long-context]
+lastChecked: 2026-12-11

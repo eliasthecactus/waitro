@@ -17,11 +17,8 @@ io:
   out:
     - text
 pricing:
-  inputPerM: 92
-  outputPerM: 930
-  perImage: 9300
-  perSecond: 930
-  perMinute: 930
+  inputPerM: 1.25
+  outputPerM: 10
   note: gemini-2.5-pro 1.25/10 (deprecated, reroutes to Gemini 3.8 Flash on 2026-12-01)
   source: https://aistudio.google.com/docs/pricing
 hardware:
@@ -31,7 +28,7 @@ links:
   pricing: https://aistudio.google.com/docs/pricing
 limitations:
   - API only
-  - Deprecated and rerouted to Gemini 3.8 Flash on 2026-12-01
+  - Deprecated; since 2026-12-01 requests to gemini-2.5-pro are rerouted to Gemini 3.8 Flash and billed at its prices
 betterOptions:
   - id: gemini-4-argon
     why: A newer version in the same model line.
@@ -40,4 +37,4 @@ betterOptions:
 notes: Few details verified yet.
 tags:
   - google
-lastChecked: 2026-11-19
+lastChecked: 2026-12-11

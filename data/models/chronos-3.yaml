@@ -1,0 +1,51 @@
+id: chronos-3
+name: Chronos-3
+org: Amazon
+released: 2026-12-04
+dateSource: vendor
+summary: Apache-2.0 zero-shot forecasting models in five sizes (25M to 1.5B) for univariate, multivariate and covariate forecasts, optionally steered by a text description.
+description: |
+  Encoder-only transformer that forecasts 103 quantiles for many future steps at once, with group attention across
+  related series and covariates. Compared with Chronos-2 the context grows from 8,192 to 32,768 steps, an extra head
+  forecasts the sum, maximum or minimum over the horizon, and forecasts can be steered with text: an LLM (Claude on
+  Amazon Bedrock in the examples) translates a description of upcoming events into statements the model reads through
+  a Qwen3-Embedding-0.6B encoder. Training data ends on 2025-01-15. The weights appeared on Hugging Face from
+  27 to 30 Nov 2026; Amazon Science announced the release on 4 Dec 2026.
+tasks: [forecasting]
+architecture: transformer
+access: open-weights
+license: { id: Apache-2.0, commercial: yes }
+io: { in: [timeseries, text], out: [timeseries] }
+params: { total: 1.5 }
+contextTokens: 32768
+weightsSizeGB: 3.02
+hardware:
+  platforms: [cuda, cpu]
+  note: Tiny (25M), mini (46M) and small (156M) are meant for CPUs; base (473M) and large (1.5B) need a GPU.
+variants:
+  - { name: tiny, params: 0.025, weights: https://huggingface.co/amazon/chronos-3-tiny }
+  - { name: mini, params: 0.046, weights: https://huggingface.co/amazon/chronos-3-mini }
+  - { name: small, params: 0.156, weights: https://huggingface.co/amazon/chronos-3-small }
+  - { name: base, params: 0.473, weights: https://huggingface.co/amazon/chronos-3-base }
+  - { name: large, params: 1.5, weights: https://huggingface.co/amazon/chronos-3-large }
+links:
+  repo: https://github.com/amazon-science/chronos-forecasting
+  weights: https://huggingface.co/amazon/chronos-3-base
+  homepage: https://www.amazon.science/blog/introducing-chronos-3-steering-forecasts-with-natural-language
+benchmarks:
+  - { name: fev-bench probabilistic skill (SQL), score: 53.5, unit: "%", setting: "chronos-3-large, zero-shot, vs Seasonal Naive; Chronos-2 scores 47.3", selfReported: true, source: https://huggingface.co/amazon/chronos-3-base }
+  - { name: GIFT-Eval probabilistic skill (WQL), score: 56.9, unit: "%", setting: "chronos-3-large, vs Seasonal Naive; Chronos-2 scores 51.5", selfReported: true, source: https://huggingface.co/amazon/chronos-3-base }
+  - { name: TIME probabilistic skill (WQL), score: 48.5, unit: "%", setting: "chronos-3-large, zero-shot, vs Seasonal Naive; Chronos-2 scores 44.4", selfReported: true, source: https://huggingface.co/amazon/chronos-3-base }
+strengths:
+  - Commercial-friendly licence
+  - Even the 25M model beats Chronos-2 on all three benchmarks (Amazon's numbers)
+  - "Covariates, multivariate series and aggregate forecasts (sum, max, min) without training"
+  - Text steering without sending the series through a full LLM forecast
+limitations:
+  - Fine-tuning is not supported yet ("coming soon")
+  - Text steering needs a separate LLM call; the bundled translator uses Amazon Bedrock
+  - "On GIFT-Eval it counts as pretrained, not zero-shot: train splits of a few datasets were in the training data"
+  - Base and large need a GPU
+notes: contextTokens here means time steps, not text tokens. params.total and weightsSizeGB are for the large model.
+tags: [timeseries, forecasting, zero-shot, covariates]
+lastChecked: 2026-12-11

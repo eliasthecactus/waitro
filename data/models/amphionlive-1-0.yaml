@@ -1,0 +1,42 @@
+id: amphionlive-1-0
+name: AmphionLive 1.0
+org: Amphion
+released: 2026-11-28
+dateSource: huggingface
+summary: Open full-duplex voice models from 0.6B to 9B that listen in 80 ms frames while speaking, call tools and hand longer work to coding agents such as Claude Code or Codex CLI.
+description: |
+  Each Thinker starts from a public text LLM (Qwen3 or, for the 9B, MiMo-V2.6-Distill-Qwen-9B) and becomes
+  full-duplex in three light stages: projector alignment, ASR training and LoRA fine-tuning. A shared 2.2B Talker
+  turns the Thinker's text into streaming speech. The models were trained on EmiliaDuplex, 55.8k hours of
+  two-channel dialogue in ten languages, which is released too. The harness connects the voice model to Claude Code,
+  Codex CLI, Pi and DeepSeek Harness: you keep talking while the agent works, can change or cancel the task, and
+  hear a short summary at the end. Serving runs on the project's batched server or SGLang-Omni, or offline on an
+  Apple Silicon Mac.
+tasks: [chat, agents, text-to-speech]
+architecture: transformer
+access: open-weights
+license: { id: Apache-2.0, commercial: yes, note: "AmphionLive's weights are Apache-2.0; the MiMo backbone and chat template of the 9B keep their MIT terms." }
+io: { in: [audio, text], out: [audio, text] }
+params: { total: 9 }
+hardware: { platforms: [cuda, apple-silicon], note: "The complete 9B server peaked at 28.4 GiB on an A100 80 GB. MLX 4-bit bundle for Macs; FP8 Thinker for SGLang-Omni." }
+variants:
+  - { name: AmphionLive-1.0-9B, params: 9, weights: https://huggingface.co/AmphionLive/AmphionLive-1.0-9B, note: Suited to tool use and coding-agent delegation }
+  - { name: AmphionLive-1.0-4B, weights: https://huggingface.co/AmphionLive/AmphionLive-1.0-4B }
+  - { name: AmphionLive-1.0-1.7B, weights: https://huggingface.co/AmphionLive/AmphionLive-1.0-1.7B }
+  - { name: AmphionLive-1.0-0.6B, weights: https://huggingface.co/AmphionLive/AmphionLive-1.0-0.6B }
+  - { name: Shared Talker, params: 2.2, weights: https://huggingface.co/AmphionLive/AmphionLive-1.0-Talker, note: Streaming speech synthesis used by all sizes }
+links:
+  repo: https://github.com/AmphionTeam/AmphionLive
+  weights: https://huggingface.co/AmphionLive/AmphionLive-1.0-9B
+  paper: https://arxiv.org/abs/2612.13684
+strengths:
+  - Four sizes, down to 0.6B
+  - Models, training data and agent harness are all open
+  - Voice front end for coding agents you already use
+  - Runs offline on a Mac
+limitations:
+  - New; no independent benchmarks
+  - Needs a separate streaming encoder and the Talker next to the Thinker
+  - Longer tasks depend on a backend agent
+tags: [full-duplex, speech-to-speech, voice-agent, coding-agents]
+lastChecked: 2026-12-11

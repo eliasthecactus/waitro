@@ -8,7 +8,7 @@ surfaces: [cli, desktop, ide, web, chat, cloud]
 os: [macos, linux, windows]
 openSource: false
 license: Proprietary
-version: v1.15.0
+version: v1.31.0
 models: Native models from Anthropic (Claude Fable, Opus, Sonnet, Haiku), OpenAI (GPT-6.x, GPT-5.x), Google (Gemini 4), xAI (Grok) and open-weight labs (GLM, Kimi, Qwen, DeepSeek, MiniMax, Nemotron, Mistral), or your own keys and local models.
 modelIds: [claude-fable-5-2, claude-opus-5-5, claude-sonnet-5-5, claude-haiku-5-5, gpt-6-2-astra, gpt-6-2-sol, gpt-6-1-terra, gpt-6-luna, gemini-4-neon, gemini-4-hydrogen, gemini-4-carbon, gemini-4-argon, grok-4-6, glm-5-3, kimi-k3-1-pro, qwen3-8-max, deepseek-v4-pro, deepseek-v4-1-flash, minimax-m3, mistral-large-4, nemotron-3-ultra]
 providers: [openrouter]
@@ -34,6 +34,6 @@ links:
   homepage: https://factory.com
   docs: https://docs.factory.com
   pricing: https://factory.com/pricing
-notes: "Factory moved from factory.ai to factory.com; install URLs still use app.factory.ai. version is the shared CLI and desktop release (v1.15.0, 19 Nov 2026). First public release date not confirmed (Droids were fully released with the Series B on 25 Sep 2025 but existed before), so released is omitted. Whether a mobile app exists was not checked."
+notes: "Factory moved from factory.ai to factory.com; install URLs still use app.factory.ai. version is the shared CLI and desktop release (v1.31.0, 10 Dec 2026). First public release date not confirmed (Droids were fully released with the Series B on 25 Sep 2025 but existed before), so released is omitted. Whether a mobile app exists was not checked."
 tags: [terminal, desktop, multi-model]
-lastChecked: 2026-11-19
+lastChecked: 2026-12-11

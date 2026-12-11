@@ -1,0 +1,41 @@
+id: flung-8b
+name: FLUNG 8B
+org: Black Forest Labs
+released: 2026-12-04
+dateSource: huggingface
+summary: Black Forest Labs' first language model, a 7.9B flow transformer that drafts 128 tokens as noise and refines them in parallel. Research release, non-commercial.
+description: |
+  Brings the flow models behind FLUX to text. Instead of one token at a time, FLUNG refines a block of 128 tokens
+  in parallel and decodes 4.8 tokens per forward pass with the default sampler, or 6.5 at 32 steps with early
+  stop, within 2 points of full 64-step denoising on the card's benchmarks. Trained from scratch with variational
+  flow matching on about 1T tokens of open-source data, then SFT, guidance and step distillation, and preference
+  tuning (DPO, GRPO). Released with the paper "Towards Training Your Language Flow Model from Scratch". BFL says
+  it is competitive with open discrete-diffusion language models, not with autoregressive ones.
+tasks: [chat, coding, reasoning]
+architecture: diffusion
+access: open-weights
+license: { id: CC-BY-NC-4.0, commercial: no, note: "Research artifact; not intended for commercial use or production. Tokenizer files are Qwen3's, Apache-2.0." }
+io: { in: [text], out: [text, code] }
+params: { total: 9.0 }
+hardware: { platforms: [cuda], note: "Runs on a single GPU with torch and transformers (tested with 4.57.6), per the card." }
+links:
+  weights: https://huggingface.co/black-forest-labs/flung-8b
+  paper: https://arxiv.org/abs/2612.06003
+benchmarks:
+  - { name: GSM8K, score: 87.9, unit: "%", setting: "64 steps + early stop (default), mean of 3 seeds", selfReported: true, source: https://huggingface.co/black-forest-labs/flung-8b }
+  - { name: MATH, score: 50.5, unit: "%", setting: "64 steps + early stop (default)", selfReported: true, source: https://huggingface.co/black-forest-labs/flung-8b }
+  - { name: HumanEval, score: 70.7, unit: "%", setting: "64 steps + early stop (default)", selfReported: true, source: https://huggingface.co/black-forest-labs/flung-8b }
+  - { name: MBPP, score: 56.5, unit: "%", setting: "64 steps + early stop (default)", selfReported: true, source: https://huggingface.co/black-forest-labs/flung-8b }
+  - { name: IFEval, score: 76.0, unit: "%", setting: "64 steps + early stop (default)", selfReported: true, source: https://huggingface.co/black-forest-labs/flung-8b }
+strengths:
+  - Parallel decoding, several tokens per forward pass
+  - Trained only on open-source data, with the recipe in the paper
+  - A working non-autoregressive chat model at 8B scale
+limitations:
+  - Non-commercial licence
+  - Well behind autoregressive models of the same size on these benchmarks
+  - Mostly English; other languages not evaluated
+  - Research artifact, not for production
+notes: 7.9B parameters without embeddings, 9.0B with.
+tags: [bfl, flow-matching, diffusion-lm, research]
+lastChecked: 2026-12-11

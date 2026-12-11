@@ -1,0 +1,37 @@
+id: sico-gui
+name: Sico-GUI
+org: Microsoft
+released: 2026-12-04
+dateSource: huggingface
+summary: MIT-licensed Android GUI agents in four sizes (0.8B to 9B), fine-tuned from Qwen3.5. They read a screenshot and emit the next tap, type or scroll action.
+description: |
+  Sico-GUI comes from Microsoft's Sico project on data-model co-evolution: the model's own runs on Android emulators
+  produce the tasks and training data for the next round. Each model is a LoRA fine-tune of the matching Qwen3.5 size over
+  seven rounds. Input is the task, the current screenshot and summaries of previous steps; output is a short reasoning
+  block, a step summary and one JSON action with coordinates on a 0 to 1000 grid. The 9B model reaches 61.5% on
+  AndroidWorld against 45.4% for its Qwen3.5-9B base. Results use vLLM 0.24.0, and the models expect the system prompt
+  from the Sico-GUI harness, which also handles ADB and the step loop.
+tasks: [agents, image-understanding]
+architecture: transformer
+access: open-weights
+license: { id: MIT, commercial: yes }
+io: { in: [image, text], out: [text, structured] }
+params: { total: 9 }
+contextTokens: 262144
+hardware: { platforms: [cuda], note: "The 9B model needs a GPU that fits a 9B model in bf16; the smaller sizes need less. Served with vLLM." }
+variants:
+  - { name: Sico-GUI-0.8B, params: 0.8, weights: https://huggingface.co/microsoft/Sico-GUI-0.8B, note: 29.0% on AndroidWorld }
+  - { name: Sico-GUI-2B, params: 2, weights: https://huggingface.co/microsoft/Sico-GUI-2B, note: 41.1% on AndroidWorld }
+  - { name: Sico-GUI-4B, params: 4, weights: https://huggingface.co/microsoft/Sico-GUI-4B, note: 54.3% on AndroidWorld }
+  - { name: Sico-GUI-9B, params: 9, weights: https://huggingface.co/microsoft/Sico-GUI-9B, note: 61.5% on AndroidWorld }
+links:
+  weights: https://huggingface.co/microsoft/Sico-GUI-9B
+  repo: https://github.com/microsoft/Sico
+  paper: https://github.com/microsoft/Sico/blob/main/docs/papers/sico-gui.pdf
+benchmarks:
+  - { name: AndroidWorld, score: 61.5, unit: "%", setting: "9B, task success over 116 tasks, mean of three runs", selfReported: true, source: https://huggingface.co/microsoft/Sico-GUI-9B }
+  - { name: AndroidWorld, score: 54.3, unit: "%", setting: "4B, mean of three runs", selfReported: true, source: https://huggingface.co/microsoft/Sico-GUI-9B }
+strengths: [MIT licence, "Four sizes down to 0.8B for on-device use", "16 to 29 points better than the Qwen3.5 base models on AndroidWorld", Harness and training method are published]
+limitations: [Android only; not for desktop or web, "Evaluated on AndroidWorld only, not on real devices or other apps", "Run-to-run variance on multi-step tasks is not small", "Can misread the screen or report a task as done when it is not", "Needs the harness's system prompt to work well", "Microsoft advises against unsupervised use on devices with real accounts or payment methods"]
+tags: [microsoft, gui-agent, android, computer-use, qwen]
+lastChecked: 2026-12-11

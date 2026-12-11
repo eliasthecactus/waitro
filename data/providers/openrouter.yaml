@@ -3,7 +3,7 @@ name: OpenRouter
 org: OpenRouter
 hq: USA
 kind: router
-summary: One OpenAI-compatible API and one credit balance for 600+ models from 80+ providers, with automatic routing and fallbacks. Prices match provider list prices.
+summary: One OpenAI-compatible API and one credit balance for 700+ models from 100+ providers, with automatic routing and fallbacks. Prices match provider list prices.
 description: |
   You buy credits once and call any model through the same API. For each request OpenRouter picks a provider by price, speed, latency, error rate and tool-calling quality, and falls back to the next one if a provider fails. You can pin or exclude providers, sort by price or speed, or require zero data retention per request.
 
@@ -20,7 +20,7 @@ plans:
   - { name: Enterprise, note: "Contract, SSO, SLA, lower fees" }
 api: [openai, openai-responses]
 baseUrl: https://openrouter.ai/api/v1
-modelCount: 600
+modelCount: 700
 privacy: Prompts and completions are not logged by default (opt in for a 1% discount). Zero data retention can be enforced per account or per request. OpenRouter does not train on your data.
 worksWith: [hermes-agent, cline, aider, goose, opencode]
 strengths: [Every major model behind one key, Automatic fallbacks when a provider is down, No markup on token prices, Free models to try things]
@@ -30,4 +30,4 @@ links:
   docs: https://openrouter.ai/docs/faq
   pricing: https://openrouter.ai/pricing
 tags: [router, byok]
-lastChecked: 2026-11-12
+lastChecked: 2026-12-11

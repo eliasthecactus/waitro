@@ -31,7 +31,7 @@ strengths:
 limitations:
   - API only
   - Deprecated in the provided listing
-  - Scheduled reroute to Gemini 3.5 Flash-Lite on 2026-12-01
+  - Since 2026-12-01 requests to gemini-2.5-flash are rerouted to Gemini 3.5 Flash-Lite and billed at its prices
 betterOptions:
   - id: gemini-3-8-flash
     why: A newer version in the same model line.
@@ -40,4 +40,4 @@ betterOptions:
 notes: Few details verified yet.
 tags:
   - google
-lastChecked: 2026-11-08
+lastChecked: 2026-12-11

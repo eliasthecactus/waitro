@@ -1,0 +1,41 @@
+id: innata-0
+name: Innata-0
+org: BAAI
+released: 2026-11-26
+dateSource: huggingface
+summary: Open 16B world action model for robot manipulation with three towers for understanding, video prediction and action, plus an action-conditioned world model.
+description: |
+  Innata-0-WAM is a tri-tower mixture-of-transformers that takes three camera views, the robot state and a task
+  instruction and predicts a chunk of 16 actions at 20 Hz (RoboCasa365 checkpoint). Innata-0-ACWM (about 15.75B)
+  predicts video from a first observation and a sequence of robot actions. The paper pairs the model with an agent
+  that handles memory, verification and recovery on long tasks. Checkpoints are released for RoboCasa365 and
+  RoboDojo, plus an understanding tower.
+tasks: [agents, video-generation]
+architecture: hybrid
+access: open-weights
+license: { id: Apache-2.0, commercial: yes, note: "Weights are Apache-2.0. The inference code, the Wan2.2 VAE and datasets have their own terms." }
+io: { in: [image, text, structured], out: [structured, video] }
+params: { total: 16.18 }
+hardware: { platforms: [cuda], note: Linux with a CUDA 13 GPU. The Wan2.2 VAE is downloaded separately. }
+variants:
+  - { name: WAM RoboCasa365, params: 16.18, weights: https://huggingface.co/BAAI/Innata-0-WAM-RoboCasa365 }
+  - { name: WAM RoboDojo, weights: https://huggingface.co/BAAI/Innata-0-WAM-RoboDojo }
+  - { name: ACWM, params: 15.75, weights: https://huggingface.co/BAAI/Innata-0-ACWM }
+  - { name: Understanding, weights: https://huggingface.co/BAAI/Innata-0-Understanding }
+links:
+  repo: https://github.com/baai-eai/innata-framework-inference
+  weights: https://huggingface.co/BAAI/Innata-0-WAM-RoboCasa365
+  paper: https://arxiv.org/abs/2611.30254
+  homepage: https://baai-eai.github.io/innata-0/
+benchmarks:
+  - { name: WorldArena 2.0 Track 1, score: 67.63, setting: "Innata-0-ACWM, from the technical report; not yet reproduced with the released checkpoint", selfReported: true, source: https://huggingface.co/BAAI/Innata-0-ACWM }
+strengths:
+  - Policy and world model released with open weights
+  - Predicts video and actions in one system
+limitations:
+  - "Research checkpoints tied to specific simulators (RoboCasa365, RoboDojo) and their action formats"
+  - Full closed-loop evaluation of the released checkpoints is not finished, per the model cards
+  - The agent part of the paper is not part of the weight release
+notes: The technical report is dated 23 Nov 2026; the Hugging Face repos were created on 26 Nov 2026.
+tags: [world-action-model, world-model, robotics, manipulation, embodied]
+lastChecked: 2026-12-11

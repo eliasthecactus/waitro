@@ -1,5 +1,5 @@
 task: video-generation
-updated: 2026-11-08
+updated: 2026-12-11
 picks:
   - id: wan-2-2
     label: "Most permissive"
@@ -13,3 +13,6 @@ picks:
   - id: minimax-h3
     label: "Video with sound"
     why: "Native speech and audio; licence excludes the EU, UK, South Korea and USA."
+  - id: sana-video-2-5
+    label: "Sound and Apache-2.0"
+    why: "5 to 15 s clips with stereo audio, 4- or 8-step version; a 16B model that needs a large GPU."

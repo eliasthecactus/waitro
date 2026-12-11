@@ -1,0 +1,33 @@
+id: direct3d-v3
+name: Direct3D-V3
+org: Nanjing University / DreamTech
+released: 2026-11-19
+dateSource: huggingface
+summary: Image-to-3D mesh generator that runs diffusion directly on SDF voxel grids, with no VAE. 512, 1024 and 1536 resolution models, MIT licence. Geometry only.
+description: |
+  Direct3D-V3 models raw SDF voxel grids with latent-free diffusion transformers, removing the VAE bottleneck of
+  latent 3D pipelines. Accepted to ACM Transactions on Graphics (SIGGRAPH Asia 2026). The released model conditions
+  on features from four DINOv3 layers and, according to the authors, gives finer surface detail than the version
+  evaluated in the paper. Three shape transformers are provided, one per resolution. Comfy-Org publishes repackaged
+  fp16 and INT8 files for ComfyUI.
+tasks: [3d-generation]
+architecture: diffusion
+access: open-weights
+license: { id: MIT, commercial: yes, note: "Model is MIT; the DINOv3 image encoder it uses has its own licence." }
+io: { in: [image], out: [3d] }
+weightsSizeGB: 15.3
+hardware: { platforms: [cuda], note: "VRAM needs not stated on the model card. Each resolution model is about 5 GB (2.5 GB fp16, 1.35 GB INT8 in the ComfyUI repack)." }
+variants:
+  - { name: 512 / 1024 / 1536, weights: https://huggingface.co/wushuang98/Direct3D-V3, note: "One shape transformer per resolution." }
+  - { name: ComfyUI repack, weights: https://huggingface.co/Comfy-Org/Direct3D-v3, note: "fp16 and INT8 single files." }
+links:
+  weights: https://huggingface.co/wushuang98/Direct3D-V3
+  paper: https://arxiv.org/abs/2611.26511
+  homepage: https://dreamtechai.github.io/Direct3D-V3
+strengths: [Fine surface detail without a VAE, MIT licence, Native ComfyUI files]
+limitations:
+  - Shape only; no texture or PBR materials
+  - Released model differs from the one evaluated in the paper, so paper numbers do not map one-to-one
+  - Hardware requirements not documented
+tags: [image-to-3d, mesh, sdf, comfyui]
+lastChecked: 2026-12-11

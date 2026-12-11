@@ -1,0 +1,41 @@
+id: sage-med-preview
+name: Sage-Med Preview
+org: Shanghai AI Laboratory
+released: 2026-11-27
+dateSource: huggingface
+summary: Open 35B (3B active) medical vision-language model built on Intern-S2-Preview for medical image questions, report drafting and visual grounding across 40+ modalities.
+description: |
+  Mixture-of-experts model trained with a staged curriculum (medical pretraining, supervised fine-tuning, adaptive
+  reinforcement learning) on data curated from 322.7 million candidate records. The authors evaluate 238 clinical
+  tasks on 74 benchmarks, including private sets from 14 hospitals. It leads their table on image-heavy tasks such
+  as OmniMedVQA and SLAKE, while GPT-6.2 Sol stays ahead on text-heavy sets such as MMLU-Pro-Med and SuperGPQA-Med.
+tasks: [medical, image-understanding]
+architecture: moe-transformer
+access: open-weights
+license: { id: Unspecified, commercial: unknown, note: The model card states no licence. }
+io: { in: [text, image], out: [text, structured] }
+params: { total: 35, active: 3 }
+contextTokens: 32768
+hardware:
+  platforms: [cuda]
+  note: Tested by the authors with vLLM on one NVIDIA H200 in BF16 with a 32,768-token context.
+links:
+  weights: https://huggingface.co/internlm/Sage-Med-Preview
+  paper: https://arxiv.org/abs/2611.34575
+benchmarks:
+  - { name: Average over 31 public medical multimodal benchmarks, score: 58.26, setting: "Hulu-Med-235B-A22B 50.99, GPT-5.4 52.78", selfReported: true, source: https://huggingface.co/internlm/Sage-Med-Preview }
+  - { name: OmniMedVQA, score: 95.54, unit: "%", setting: "GPT-6.2 Sol 82.56", selfReported: true, source: https://huggingface.co/internlm/Sage-Med-Preview }
+  - { name: MIMIC-CXR report generation (ROUGE-L), score: 33.37, setting: "GPT-6.2 Sol 30.31", selfReported: true, source: https://huggingface.co/internlm/Sage-Med-Preview }
+  - { name: MMLU-Pro-Med, score: 80.07, unit: "%", setting: "GPT-6.2 Sol 84.35", selfReported: true, source: https://huggingface.co/internlm/Sage-Med-Preview }
+strengths:
+  - Strong medical image understanding with only 3B active parameters
+  - "Report generation and visual grounding (boxes) in one model"
+  - Open weights you can run on-premises
+limitations:
+  - No licence stated, so commercial use is unclear
+  - Preview release; behind GPT-6.2 Sol on text-heavy medical exams
+  - Research model, not a medical device; outputs need professional review
+  - All scores are the authors' own, partly on private benchmarks
+notes: contextTokens is the context the authors tested with, not a stated maximum.
+tags: [health, radiology, medical-vqa, report-generation, grounding]
+lastChecked: 2026-12-11

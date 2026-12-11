@@ -1,0 +1,38 @@
+id: flux-3-1-video
+name: FLUX 3.1 Video
+org: Black Forest Labs
+released: 2026-12-09
+dateSource: vendor
+summary: BFL's hosted video model. 5-20 s clips at 24 fps from HD to 4K, always with synchronised audio; text, start frame or up to 8 image, video and audio references. Fast and quality modes.
+description: |
+  One API model (flux-3.1-video) for text-to-video, image-to-video, video editing and multi-reference generation.
+  Clips run 5 to 20 seconds at 24 fps in four resolution tiers (hd 1280x704 up to uhd 3840x2176) and eight aspect
+  ratios, as MP4 with audio. A request takes either one start frame or 1 to 8 references (images, video clips of
+  which the first 20 s are used, audio). Editing can change clothing, replace characters or reframe without
+  regenerating. BFL says text- and image-to-video are faster than in FLUX 3 Video with better quality. Compared with
+  FLUX 3 Video the API drops keyframes, start_video, draft and the audio switch.
+tasks: [video-generation]
+access: api
+license: { id: Proprietary, commercial: yes }
+io: { in: [text, image, video, audio], out: [video, audio] }
+pricing: { perSecond: 0.1, note: "Fast mode, text or image to video, per second: HD 0.10, FHD 0.20, QHD 0.26, UHD 0.39 USD. Quality mode: 0.12 / 0.22 / 0.28 / 0.41. Reference-to-video costs 0.01 to 0.03 more. Billed per started second. A 50% launch discount runs until 23.12.2026.", source: https://bfl.ai/pricing }
+hardware: { platforms: [api] }
+links:
+  homepage: https://bfl.ai/blog/flux-3-1-video
+  docs: https://docs.bfl.ai/flux_3_1/flux31_video_overview
+  pricing: https://bfl.ai/pricing
+benchmarks:
+  - { name: Design Arena Multimodal to Video Elo, score: 1400, setting: "Rank 1 on 09.12.2026, as cited by BFL", selfReported: true, source: https://bfl.ai/blog/flux-3-1-video }
+  - { name: Design Arena Multi-Image to Video Elo, score: 1338, setting: "Rank 1 on 09.12.2026, as cited by BFL; 28.1 s per 5 s 720p clip from two reference images", selfReported: true, source: https://bfl.ai/blog/flux-3-1-video }
+strengths:
+  - Up to 4K output with audio in every clip
+  - Mixed image, video and audio references in one request
+  - Video editing without regenerating the whole clip
+  - Cheaper than FLUX 3 Video at HD and FHD
+limitations:
+  - API only; no open weights announced
+  - BFL says very long videos, prompts with many references and some cinematic or action-heavy scenes are harder
+  - No keyframe or last-frame control in the 3.1 API
+  - Arena figures are cited by BFL; very new (Dec 2026)
+tags: [bfl, flux, text-to-video, image-to-video, video-editing, audio-video]
+lastChecked: 2026-12-11

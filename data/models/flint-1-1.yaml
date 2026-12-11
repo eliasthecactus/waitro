@@ -1,0 +1,43 @@
+id: flint-1-1
+name: Flint 1.1
+org: Recursive
+released: 2026-12-02
+dateSource: huggingface
+summary: Apache-2.0 MoE coding-agent model from Recursive, 39.8B total and about 2.5B active parameters, 262k context. Runs on a single H200 or B300 GPU.
+description: |
+  Flint 1.1 is a new post-training of the same pretrained base as Flint (October 2026). It is a decoder-only
+  mixture-of-experts transformer with 49 layers, 256 routed experts per MoE layer (6 active plus one shared) and a mix of
+  sliding-window and full-attention layers. It takes text only, always reasons and supports OpenAI-style tool calls.
+  Recursive says it improves agentic coding and tool use over Flint, keeps unexecutable tool calls at or below 0.4% across
+  six coding-agent harnesses (Pi, mini-swe-agent, Claude Code, Cline, Codex) and loses only 1.2 points of solve rate under
+  4-bit NVFP4 quantisation. The repository ships a BF16 checkpoint of about 80 GB with an SGLang serving kit; NVFP4 and
+  int4 builds are separate repositories. Transformers modelling code is not included yet.
+tasks: [coding, agents]
+architecture: moe-transformer
+access: open-weights
+license: { id: Apache-2.0, commercial: yes, note: "Recursive notes that its hosted API has separate terms from the weight licence." }
+io: { in: [text], out: [text, code] }
+params: { total: 39.8, active: 2.5 }
+contextTokens: 262144
+weightsSizeGB: 80
+hardware: { platforms: [cuda], note: "One NVIDIA B300 or H200 per replica with the included SGLang kit. Quantised variants for NVIDIA and Apple Silicon runtimes are published separately." }
+variants:
+  - { name: BF16, weights: https://huggingface.co/RecursiveSI/flint-v1.1 }
+  - { name: NVFP4, weights: https://huggingface.co/RecursiveSI/flint-v1.1-nvfp4 }
+  - { name: int4, weights: https://huggingface.co/RecursiveSI/flint-v1.1-int4 }
+links:
+  weights: https://huggingface.co/RecursiveSI/flint-v1.1
+  repo: https://github.com/recursive-oss/rec
+  docs: https://docs.recursive.com/getting-started
+benchmarks:
+  - { name: Terminal-Bench 2.1, score: 64.5, unit: "%", setting: "Terminus 2, mean pass@1 over 5 attempts", selfReported: true, source: https://huggingface.co/RecursiveSI/flint-v1.1 }
+  - { name: SWE-bench Pro v2, score: 91.5, unit: "%", setting: "mini-swe-agent, mean pass@1 over 5 attempts", selfReported: true, source: https://huggingface.co/RecursiveSI/flint-v1.1 }
+  - { name: SWE-bench Verified, score: 76.6, unit: "%", setting: "mini-swe-agent, mean pass@1 over 5 attempts", selfReported: true, source: https://huggingface.co/RecursiveSI/flint-v1.1 }
+  - { name: MCP-Atlas, score: 66.8, unit: "%", setting: "pass@0.75 on a filtered 407-task subset", selfReported: true, source: https://huggingface.co/RecursiveSI/flint-v1.1 }
+  - { name: WideSearch, score: 66.6, unit: "%", setting: Item F1, selfReported: true, source: https://huggingface.co/RecursiveSI/flint-v1.1 }
+  - { name: IFEval, score: 96.2, unit: "%", selfReported: true, source: https://huggingface.co/RecursiveSI/flint-v1.1 }
+strengths: [Apache-2.0, Only about 2.5B active parameters per token, "Very few broken tool calls across six coding-agent harnesses, per Recursive", "Holds up under 4-bit quantisation (92.0% to 90.8% solve rate, per Recursive)", 262k context]
+limitations: [Text only, "Needs the bundled SGLang kit; no Transformers modelling code yet", "All scores are Recursive's own; the MCP-Atlas figure uses a filtered subset", "Long reasoning can use up the output budget before an answer is complete", "Context is shared between prompt and output, and accuracy is not guaranteed to be uniform across it"]
+notes: "The original Flint (RecursiveSI/flint, October 2026) is not in the catalog. Release date is the Hugging Face repository date."
+tags: [recursive, flint, moe, coding, agents]
+lastChecked: 2026-12-11

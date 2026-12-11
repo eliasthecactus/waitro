@@ -1,0 +1,43 @@
+id: medgemma-2
+name: MedGemma 2
+org: Google
+released: 2026-12-01
+dateSource: huggingface
+summary: Gemma 4-based open medical models (26B MoE and on-device E4B) that read medical images, text and FHIR records and add tool calling for clinical agents.
+description: |
+  MedGemma 2 follows MedGemma 1 and 1.5. The 26B mixture-of-experts model activates about 4B parameters per token;
+  E4B is an "effective 4B" model that also takes audio and runs offline on phones through LiteRT-LM. New in this
+  version: native tool calling with reasoning, SQL and FHIR query generation, Python code for clinical score
+  calculations, and answers grounded in sources with citations. Google reports gains over plain Gemma 4 on
+  MedAgentBench, AgentEHR and MedCalc-Bench-Verified. The Hugging Face repos were created on 1 Dec 2026; the Google
+  Research post is dated 3 Dec 2026.
+tasks: [medical, agents, image-understanding]
+architecture: moe-transformer
+access: open-weights
+license: { id: HAI-DEF, commercial: limited, note: "Health AI Developer Foundations terms and prohibited use policy. Gated on Hugging Face. Not for direct clinical use without your own validation." }
+io: { in: [text, image, audio, structured], out: [text, code, structured] }
+params: { total: 26, active: 4 }
+hardware:
+  platforms: [cuda, apple-silicon, cpu]
+  minVramGB: 5
+  note: "Google's numbers: 26B MoE in bfloat16 needs about 58 GB (one 80 GB GPU); E4B in bfloat16 about 18 GB (24 GB GPU or Mac); E4B 4/8-bit LiteRT-LM about 4 to 5 GB on phones and desktops."
+variants:
+  - { name: 26B A4B, params: 26, weights: https://huggingface.co/google/medgemma-2-26B-A4B-it }
+  - { name: E4B, weights: https://huggingface.co/google/medgemma-2-E4B-it }
+  - { name: E4B LiteRT-LM, weights: https://huggingface.co/litert-community/medgemma-2-e4b-it-litert-lm }
+links:
+  weights: https://huggingface.co/google/medgemma-2-26B-A4B-it
+  homepage: https://research.google/blog/introducing-medgemma-2-our-most-capable-open-model-for-health-ai-developers/
+  docs: https://developers.google.com/health-ai-developer-foundations/terms
+strengths:
+  - Tool calling, FHIR and SQL queries and clinical calculations in an open medical model
+  - E4B runs fully offline on a phone or laptop
+  - Open weights you can run on-premises
+limitations:
+  - Not a medical device; not for direct diagnosis or treatment decisions
+  - Gated licence with a prohibited use policy
+  - "Published gains are relative to Gemma 4 and are Google's own numbers; no comparison with MedGemma 1.5 or 27B given"
+  - Audio input only on E4B (the 26B model needs MedASR in front)
+notes: Only E4B takes audio natively. Context window is not stated in the announcement. Also in Google Cloud Model Garden.
+tags: [health, radiology, gemma, fhir, tool-use, on-device]
+lastChecked: 2026-12-11

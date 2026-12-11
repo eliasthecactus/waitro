@@ -4,19 +4,24 @@ org: Hansheng Chen (LakonLab)
 released: 2026-11-10
 dateSource: vendor
 summary: Fastest MiniMax H3 variant. Makes video with audio in 2 or 4 steps and outputs pixels directly, skipping the VAE decoder. 5 s of 768p video in 3.8 s on a B200.
-description: pi-H3 is a piFlow distillation of MiniMax H3 whose last denoising step predicts pixels (DWD), so no video VAE decode is needed. With FP8 it is 2.4x to 2.7x faster than Sol-H3 at 2 steps for 5 to 15 s clips, and the authors report better motion, texture and audio than other few-step H3 models. Hugging Face demo live; weights and inference code are due in LakonLab with ComfyUI support via ComfyUI-piFlow.
+description: pi-H3 is a piFlow distillation of MiniMax H3 whose last denoising step predicts pixels (DWD), so no video VAE decode is needed. With FP8 it is 2.4x to 2.7x faster than Sol-H3 at 2 steps for 5 to 15 s clips, and the authors report better motion, texture and audio than other few-step H3 models. The 1.0 adapters were released on Hugging Face on 21.11.2026 with LakonLab inference code and ComfyUI-piFlow nodes. pi-H3 1.5 (02.12.2026) retrains them so image-to-video drifts less from the input image and flickers slightly less. All adapters take text, first-frame and last-frame conditioning.
 tasks: [video-generation]
 architecture: diffusion
 access: open-weights
-license: { id: MiniMax-H3-Community, commercial: limited, note: Expected to inherit the MiniMax H3 licence; LakonLab code is Apache-2.0. }
-io: { in: [text], out: [video, audio] }
+license: { id: MiniMax-H3-Community, commercial: limited, note: "Adapters are under the MiniMax H3 Community License (not licensed in the EU, UK, South Korea or the USA); LakonLab code is Apache-2.0." }
+io: { in: [text, image], out: [video, audio] }
 hardware: { platforms: [cuda], note: "Timed on B200 and H100 80GB with FP8 or MXFP8." }
+variants:
+  - { name: pi-H3 1.5 DWD (2 or 4 steps), weights: https://huggingface.co/Lakonik/pi-H3, note: "Recommended; INT8 ConvRot files for ComfyUI." }
+  - { name: pi-H3 1.5 with VAE decoder (2 or 4 steps), weights: https://huggingface.co/Lakonik/pi-H3 }
 links:
+  weights: https://huggingface.co/Lakonik/pi-H3
+  paper: https://arxiv.org/abs/2611.22287
   homepage: https://hanshengchen.com/blog/pi-h3/
   repo: https://github.com/Lakonik/LakonLab
   demo: https://huggingface.co/spaces/Lakonik/pi-H3
 strengths: [Faster than real time for 5 and 10 s clips on a B200, No VAE decoder, Stereo audio included]
-limitations: ["Weights not out yet (announced for 2026-11-16 to 22)", Training code later in November]
+limitations: [Adapters need the MiniMax H3 base model and inherit its territory restrictions, "No reference-image (Ref2VA) conditioning; text, first frame and last frame only", "Speed figures are for B200 and H100 GPUs"]
 notes: Research project done partly during an internship at Luma AI.
 tags: [minimax-h3, distillation, few-step]
-lastChecked: 2026-11-19
+lastChecked: 2026-12-11

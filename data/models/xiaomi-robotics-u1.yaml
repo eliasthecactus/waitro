@@ -1,0 +1,44 @@
+id: xiaomi-robotics-u1
+name: Xiaomi-Robotics-U1
+org: Xiaomi
+released: 2026-12-02
+dateSource: github
+summary: 34B autoregressive model that generates and edits a robot's head and wrist camera views together, used to multiply demonstrations for training robot policies.
+description: |
+  U1 produces images by next-token prediction over visual tokens, without diffusion. It generates the three views of
+  a scene from the robot's end-effector state and a scene description, and applies five kinds of instruction-guided
+  edits (transfer, replace, add, remove, move) consistently across all views while leaving the robot unchanged.
+  ScanAR decoding generates the tokens of a row in parallel to cut latency. Training an XR-1 policy on demonstrations
+  edited by U1 raised average out-of-distribution success on five bimanual tasks from 11.1% to 82.2% in Xiaomi's
+  tests. Successor to Xiaomi-Robotics-U0; builds on Emu3.5 and Qwen3.
+tasks: [image-editing, image-generation]
+architecture: transformer
+access: open-weights
+license: { id: Apache-2.0, commercial: yes, note: Model and vision tokenizer derive from other projects; see the NOTICE file in the repo. }
+io: { in: [text, image, structured], out: [image] }
+params: { total: 34 }
+weightsSizeGB: 68
+hardware:
+  platforms: [cuda]
+  minVramGB: 96
+  note: "About 68 GB in bf16; Xiaomi recommends one GPU with 96 GB or more, or two GPUs. One 512x512 image takes 57 s with raster decoding on an H20; ScanAR is faster."
+variants:
+  - { name: AR, params: 34, weights: https://huggingface.co/XiaomiRobotics/Xiaomi-Robotics-U1 }
+  - { name: ScanAR, params: 34, weights: https://huggingface.co/XiaomiRobotics/Xiaomi-Robotics-U1-ScanAR }
+links:
+  repo: https://github.com/XiaomiRobotics/Xiaomi-Robotics-U1
+  weights: https://huggingface.co/XiaomiRobotics/Xiaomi-Robotics-U1
+  paper: https://arxiv.org/abs/2612.01730
+  homepage: https://robotics.xiaomi.com/xiaomi-robotics-u1.html
+benchmarks:
+  - { name: Out-of-distribution success of XR-1 policy trained on U1-edited data, score: 82.2, unit: "%", setting: "average over five bimanual tasks, 3 trials per scenario; 11.1% without edited data", selfReported: true, source: https://huggingface.co/XiaomiRobotics/Xiaomi-Robotics-U1 }
+strengths:
+  - Keeps edits consistent across head and wrist cameras
+  - "Apache-2.0 with training, inference and serving code"
+  - Measured gain for real-robot policies from edited demonstrations
+limitations:
+  - Needs about 96 GB of GPU memory and is slow per image
+  - A data-generation tool for robot learning, not a robot policy
+  - Real-robot results cover five tasks with three trials per scenario
+tags: [robotics, embodied, data-augmentation, multi-view, autoregressive]
+lastChecked: 2026-12-11

@@ -3,7 +3,7 @@ name: Synthetic
 org: Synthetic Lab
 hq: San Francisco, USA
 kind: subscription
-summary: Subscription for open coding models (Kimi, GLM, DeepSeek, Qwen) with a weekly credit limit that refills a little every few hours, plus usage-based API pricing.
+summary: Subscription for open coding models (Kimi, GLM, DeepSeek, Qwen, Inkling) with a weekly credit limit that refills a little every few hours, plus usage-based API pricing.
 description: |
   Plans give a weekly credit allowance with no 5-hour or monthly cap; 2% of it refills every 202 minutes, so a full week refills from zero in seven days. Subscribers also get discounted rates on every model, one usage reset a month and beta features like Fast mode (twice as fast, twice the credit) and Infinite mode (slow, does not count against limits).
 billing:
@@ -13,15 +13,17 @@ plans:
   - { name: Go, price: 9, period: month }
   - { name: Standard, price: 30, period: month, note: Larger limits }
   - { name: Big, price: 90, period: month, note: "Higher priority, Fast and Infinite modes" }
+  - { name: Bigger, price: 300, period: month, note: Highest token limit }
 api: [openai]
 models:
-  - { id: kimi-k3-1-pro, name: Kimi K3.1 Pro, inputPerM: 2, outputPerM: 10, cachedInputPerM: 0.2, note: "Subscribers: $1 / $7" }
-  - { name: Kimi K3, inputPerM: 3, outputPerM: 15, cachedInputPerM: 0.45, note: "Subscribers: $1.50 / $7.50" }
-  - { id: glm-5-3, name: GLM 5.3, inputPerM: 1.4, outputPerM: 4.4, cachedInputPerM: 0.26, note: "Subscribers: $0.40 / $2.20" }
-  - { id: glm-5-3-flash, name: GLM 5.3 Flash, inputPerM: 0.15, outputPerM: 0.5, cachedInputPerM: 0.04 }
-  - { id: deepseek-v4-1-flash, name: DeepSeek V4.1 Flash, inputPerM: 0.6, outputPerM: 1.2, cachedInputPerM: 0.03, note: "Subscribers: $0.06 / $0.30" }
-  - { id: qwen3-8-27b, name: Qwen3.8 27B, inputPerM: 0.45, outputPerM: 2.2, cachedInputPerM: 0.09 }
-  - { id: gpt-oss-120b, name: gpt-oss-120b, inputPerM: 0.1, outputPerM: 0.1, cachedInputPerM: 0.02 }
+  - { id: kimi-k3-1-pro, name: Kimi K3.1 Pro, inputPerM: 2, outputPerM: 10, cachedInputPerM: 0.2, note: "Subscribers: $0.75 / $6" }
+  - { id: glm-5-3, name: GLM 5.3 (beta), inputPerM: 1.4, outputPerM: 4.4, cachedInputPerM: 0.26, note: "Subscribers: $0.40 / $2.20" }
+  - { id: glm-5-3-flash, name: GLM 5.3 Flash, inputPerM: 0.15, outputPerM: 0.5, cachedInputPerM: 0.04, note: "Subscribers: $0.10 / $0.25" }
+  - { id: deepseek-v4-1-flash, name: DeepSeek V4.1 Flash 1017, inputPerM: 0.6, outputPerM: 1.2, cachedInputPerM: 0.03, note: "Subscribers: $0.06 / $0.30" }
+  - { id: qwen3-8-27b, name: Qwen3.8 27B, inputPerM: 0.45, outputPerM: 2.2, cachedInputPerM: 0.09, note: "Subscribers: $0.23 / $1.10" }
+  - { id: inkling-2-mini, name: Inkling 2 Mini (beta), inputPerM: 0.08, outputPerM: 0.4, cachedInputPerM: 0.02, note: "Subscribers: $0.02 / $0.15" }
+  - { id: amazon-ergo, name: Amazon Ergo (beta), inputPerM: 1, outputPerM: 3, cachedInputPerM: 0.03, note: "Subscribers: $0.50 / $2.20" }
+  - { id: gpt-oss-120b, name: gpt-oss-120b, inputPerM: 0.1, outputPerM: 0.1, cachedInputPerM: 0.02, note: "Subscribers: $0.01 / $0.05" }
 pricesSource: https://synthetic.new/pricing/models
 privacy: API prompts and completions are not stored without consent and never used for training; partners must not store them either. Processed in the US.
 strengths: [No 5-hour limit, Big subscriber discounts, Strict no-storage policy for API use]
@@ -29,5 +31,6 @@ limitations: [Exact credit amounts per plan are not published, Open models only]
 links:
   homepage: https://synthetic.new
   pricing: https://synthetic.new/pricing
+notes: "Kimi K3 is no longer on the model price list (checked 2026-12-11); Inkling 2 Mini and Amazon Ergo were added as beta models. Infinite mode currently works only with DeepSeek V4.1 Flash."
 tags: [coding-plan, open-models, privacy]
-lastChecked: 2026-11-12
+lastChecked: 2026-12-11

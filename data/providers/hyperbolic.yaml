@@ -3,17 +3,17 @@ name: Hyperbolic
 org: Hyperbolic Labs
 hq: USA
 kind: inference
-summary: GPU cloud with a per-token inference API for about a dozen open models (GLM, Kimi, DeepSeek, MiniMax, Qwen, Nemotron), OpenAI-compatible.
+summary: GPU cloud with a per-token inference API for ten open models (GLM, Kimi, DeepSeek, MiniMax, Nemotron, Step, MiMo, Hy4), OpenAI-compatible.
 description: |
-  Hyperbolic rents GPUs by the hour and relaunched per-token inference as Hyperbolic Inference in October 2026. To call it you need a verified phone number (free tier), a Pro plan (any one-time deposit of $5 or more, no subscription) or an organization, plus a positive credit balance.
+  Hyperbolic rents GPUs by the hour and relaunched per-token inference as Hyperbolic Inference in October 2026. To call it you need a Pro plan (any one-time deposit of $5 or more, no subscription) or an organization, plus a positive credit balance. Personal accounts on the free tier cannot use inference.
 
-  Each key gets 300 requests a minute. Requests time out after 300 seconds, or 600 seconds for GLM 5.3 Flash and Qwen3.8 27B.
+  Each account gets 600 requests a minute, shared by all its keys. Requests time out after 600 seconds.
 billing:
-  types: [prepaid, free]
-  freeTier: $1 credit after verifying a phone number
+  types: [prepaid]
+  freeTier: None for inference; free personal accounts must upgrade to Pro first
   note: Pro is a one-time deposit of $5 or more, not a subscription.
 plans:
-  - { name: Free, price: 0, note: "Verified phone number, $1 credit" }
+  - { name: Free, price: 0, note: No inference access }
   - { name: Pro, price: 5, period: once, note: "Minimum one-time deposit, no subscription" }
 api: [openai]
 baseUrl: https://api.hyperbolic.ai/inference/v1
@@ -25,14 +25,16 @@ models:
   - { id: deepseek-v4-1-flash, name: DeepSeek V4.1 Flash, inputPerM: 0.3, outputPerM: 1.2, cachedInputPerM: 0.006 }
   - { name: DeepSeek V4 Flash 0731, inputPerM: 0.06, outputPerM: 0.18, cachedInputPerM: 0.015 }
   - { id: nemotron-3-ultra, name: Nemotron 3 Ultra 550B, inputPerM: 0.5, outputPerM: 2.2, cachedInputPerM: 0.1 }
-  - { id: qwen3-8-27b, name: Qwen3.8 27B, inputPerM: 0.2, outputPerM: 2, cachedInputPerM: 0.02 }
+  - { name: Step 5 Preview, inputPerM: 1, outputPerM: 2.7, cachedInputPerM: 0.1 }
+  - { id: mimo-v2-6-flash, name: MiMo V2.6 Flash, inputPerM: 0.14, outputPerM: 0.28, cachedInputPerM: 0.0028 }
+  - { id: hy4-preview, name: Hy4 Preview, inputPerM: 0.834, outputPerM: 2.501, cachedInputPerM: 0.042 }
 pricesSource: https://www.hyperbolic.ai/docs/inference/overview
 privacy: The privacy FAQ says inference input is used only to complete the request and is not stored or retained afterward. No retention window or training statement in the API docs.
-strengths: [Low price on DeepSeek V4 Flash 0731, Small free credit to try it, GPUs by the hour from the same account]
-limitations: [Short model list, Phone verification or deposit required before any call, No coding agent guides]
+strengths: [Low price on DeepSeek V4 Flash 0731, GPUs by the hour from the same account]
+limitations: [Short model list, Deposit of at least $5 required before any call, No coding agent guides]
 links:
   homepage: https://www.hyperbolic.ai
   docs: https://www.hyperbolic.ai/docs/inference/overview
-notes: Prices are as of 2026-10-21 per the docs. The old serverless API was retired in September 2026. No coding agent integrations are documented, so worksWith is empty; any tool with a custom OpenAI base URL should work but is untested.
+notes: The docs still say prices are as of 2026-10-21, but on 2026-12-11 the list had gained Step 5 Preview, MiMo V2.6 Flash and Hy4 Preview and lost Qwen3.8 27B; the free tier and rate limit wording also changed. The old serverless API was retired in September 2026. No coding agent integrations are documented, so worksWith is empty; any tool with a custom OpenAI base URL should work but is untested.
 tags: [open-models, gpu-cloud]
-lastChecked: 2026-11-19
+lastChecked: 2026-12-11

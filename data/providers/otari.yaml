@@ -1,0 +1,37 @@
+id: otari
+name: Otari
+org: Mozilla AI
+kind: router
+summary: Open-source AI gateway from Mozilla AI, hosted on otari.ai or self-hosted. Go ($10) and Pro ($40) plans give 3x their price in open-model usage for coding agents.
+description: |
+  Otari puts models from many providers behind one OpenAI- and Anthropic-compatible API with keys, budgets, guardrails and usage tracking. On otari.ai you pay each model's list price from a prepaid balance; top-ups carry a 4.5% service fee, and requests on your own provider keys are free. The gateway itself is Apache-2.0 and can be self-hosted at no charge.
+
+  Otari Go and Otari Pro opened to everyone on 9 Dec 2026 (invite-only before). They are personal plans with a monthly allowance for the open-weight models otari.ai serves ($30 on Go, $120 on Pro) plus allowances of web searches, web fetches and code runs. Closed models (Claude, GPT, Gemini, Grok) are always paid from the balance. The router picks a provider by price, health and latency and keeps a session on that provider so prompt caching works.
+billing:
+  types: [prepaid, subscription]
+  fee: 4.5% service fee plus VAT on each top-up; none on plan usage
+  freeTier: One-time $2 credit for a new organization
+  note: Unused plan allowance does not carry over. After the allowance, Pay as you go bills the balance if you turn it on.
+plans:
+  - { name: Otari Go, price: 10, period: month, note: "$30 of open-model usage, up to 3 concurrent requests" }
+  - { name: Otari Pro, price: 40, period: month, note: "$120 of open-model usage, up to 10 concurrent requests" }
+api: [openai, anthropic]
+baseUrl: https://api.otari.ai/api
+models:
+  - { id: glm-5-4, name: GLM 5.4, note: Covered by Go and Pro }
+  - { id: glm-5-3, name: GLM 5.3, note: Covered by Go and Pro }
+  - { id: deepseek-v4-pro, name: DeepSeek V4 Pro, note: Covered by Go and Pro }
+  - { name: Kimi K3, note: Covered by Go and Pro }
+  - { id: amazon-ergo, name: Amazon Ergo, note: Covered by Go and Pro }
+privacy: "Otari lists the providers it routes to (Amazon Bedrock, Fireworks AI, Mistral AI, Nebius, OVH Cloud, Together AI, DeepInfra, TokenHub) as zero retention with no training; operational metadata may still be kept. Otari's own handling of prompts was not checked beyond that page."
+worksWith: [claude-code, codex, opencode, hermes-agent]
+strengths: [Gateway is open source (Apache-2.0) and self-hostable, Plans give three times their price in usage, Session-pinned routing keeps prompt caches warm, EU region available]
+limitations: [Plans are personal; a Teams plan is announced without a price, Plans do not cover closed models, Fee on every top-up, Per-model prices were not read]
+links:
+  homepage: https://otari.ai
+  docs: https://docs.otari.ai
+  repo: https://github.com/mozilla-ai/otari
+  pricing: https://otari.ai/subscriptions
+notes: "Plans were announced on 2026-11-06 as invite-only early access and opened to all on 2026-12-09 (blog.mozilla.ai/otari-subscriptions-are-now-open-to-all). Plan rules are from docs.otari.ai/guides/organize/billing. The base URL shown is the one Claude Code uses (ANTHROPIC_BASE_URL); EU accounts use https://eu.api.otari.ai/api. Setup guides also exist for Pi and Junie. Model names are those named in Mozilla AI's two blog posts; the full list is on otari.ai."
+tags: [router, coding-plan, open-source, byok]
+lastChecked: 2026-12-11

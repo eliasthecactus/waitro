@@ -10,7 +10,7 @@ openSource: false
 license: Proprietary
 released: 2025-11-18
 dateSource: vendor
-version: v2.33.0
+version: v2.39.0
 models: Gemini models plus Claude Sonnet and Opus and GPT-OSS-120b. Paid Google AI plans get the Gemini 4 models and Claude 5.5; the free plan gets Gemini 3.8 Flash and GPT-OSS-120b.
 modelIds: [gemini-4-neon, gemini-4-carbon, gemini-4-argon, gemini-4-hydrogen, gemini-3-8-flash, claude-opus-5-5, claude-sonnet-5-5, gpt-oss-120b]
 pricing:
@@ -33,6 +33,6 @@ links:
   homepage: https://antigravity.google
   docs: https://antigravity.google/docs
   pricing: https://antigravity.google/pricing
-notes: "version is the desktop app (v2.33.0, 17 Nov 2026); the CLI is at v1.5.12 (19 Nov 2026). released is the original Antigravity IDE launch. The Antigravity pricing page does not show Pro and Ultra prices; Pro ($19.99 a month or $199.99 a year) and Ultra ($99.99 a month) are from the US Google AI plans page (one.google.com/intl/en_us/about/google-ai-plans), and the $200 top Ultra tier is from Google's I/O 2026 blog. Claude Sonnet 4.6 and Opus 4.6 left the free plan on 18 Nov 2026."
+notes: "version is the desktop app (v2.39.0, 8 Dec 2026); the CLI is at v1.5.16. Since v2.39.0 personal Google accounts can use their own Gemini API key. released is the original Antigravity IDE launch. The Antigravity pricing page does not show Pro and Ultra prices; Pro ($19.99 a month or $199.99 a year) and Ultra ($99.99 a month) are from the US Google AI plans page (one.google.com/intl/en_us/about/google-ai-plans), and the $200 top Ultra tier is from Google's I/O 2026 blog. Claude Sonnet 4.6 and Opus 4.6 left the free plan on 18 Nov 2026."
 tags: [google, gemini, terminal, desktop]
-lastChecked: 2026-11-19
+lastChecked: 2026-12-11

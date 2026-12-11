@@ -27,9 +27,10 @@ install:
 features: [Subagents, MCP servers, Hooks, Skills, CLAUDE.md and auto memory, Background agents, Scheduled cloud routines, Headless mode for scripts (claude -p), Agent SDK]
 strengths: [Strong agentic coding with the newest Claude models, "Same agent in terminal, IDE, desktop, web and phone", "Large extension system (MCP, hooks, skills, plugins)"]
 limitations: [Claude models only, Needs a paid plan or API credit]
+notes: "CLI is at 2.1.345 (10 Dec 2026). Opus 5.5 is the default on all plans; Fable 5.2 must be picked with /model fable. Claude Tag in Slack became generally available for Team and Enterprise with 2.1.345. Enterprise is $20 a seat billed yearly (20 seats minimum) plus usage at API rates."
 links:
   homepage: https://claude.com/product/claude-code
   docs: https://code.claude.com/docs/en/overview
   pricing: https://claude.com/pricing
 tags: [anthropic, claude, terminal]
-lastChecked: 2026-11-12
+lastChecked: 2026-12-11

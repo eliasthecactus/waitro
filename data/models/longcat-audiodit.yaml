@@ -34,6 +34,10 @@ strengths:
 limitations:
   - Inference examples target CUDA GPUs with half-precision VAE execution
   - Diffusion sampling requires setting latent frame duration and step count manually
+betterOptions:
+  - id: longcat-audiodit2
+    why: Reward fine-tuning lowers errors (ZH-Hard CER 5.01% against 6.18%) and 2-step distilled checkpoints run 7 to 20 times faster, per the model card.
+    aspects: [quality, speed]
 notes: Drafted from the model card; date, licence and size taken from Hugging Face/GitHub metadata.
 tags:
   - text-to-speech

@@ -21,5 +21,9 @@ links:
   weights: https://huggingface.co/google/medgemma-1.5-4b-it
 strengths: [Open weights you can run on-premises, Medical image understanding]
 limitations: [Not a medical device, Gated licence]
+betterOptions:
+  - id: medgemma-2
+    why: Newer generation on Gemma 4 with tool calling, FHIR and SQL queries, clinical calculations and an on-device E4B variant, per Google's announcement.
+    aspects: [quality, modalities]
 tags: [health, radiology, gemma]
 lastChecked: 2026-11-08

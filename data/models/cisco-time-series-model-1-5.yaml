@@ -1,0 +1,36 @@
+id: cisco-time-series-model-1-5
+name: Cisco Time Series Model 1.5
+org: Cisco (Splunk)
+released: 2026-11-24
+dateSource: huggingface
+summary: Apache-2.0 zero-shot forecasting model tuned for machine data such as observability and network metrics, with a focus on daily and weekly seasonality.
+description: |
+  CTSM 1.5 keeps the multiresolution context of CTSM 1.0: up to 4,096 observations at the original cadence plus up
+  to 512 coarse means that each cover 60 observations. New are running normalization and optional time-of-day and
+  day-of-week covariates. It ships with a FastAPI inference server for CPU or Nvidia GPUs. On Cisco's internal
+  observability benchmark it scores ahead of Toto 2.0 and Chronos-2.
+tasks: [forecasting]
+architecture: transformer
+access: open-weights
+license: { id: Apache-2.0, commercial: yes }
+io: { in: [timeseries], out: [timeseries] }
+contextTokens: 4096
+hardware: { platforms: [cuda, cpu] }
+links:
+  repo: https://github.com/splunk/cisco-time-series-model
+  weights: https://huggingface.co/cisco-ai/cisco-time-series-model-1.5
+  paper: https://arxiv.org/abs/2511.19841
+benchmarks:
+  - { name: O11y benchmark (MASE), score: 0.298, lowerIsBetter: true, setting: "Cisco internal, out-of-domain; Toto-2.0-313M 0.319, Chronos-2 0.403", selfReported: true, source: https://huggingface.co/cisco-ai/cisco-time-series-model-1.5 }
+  - { name: GIFT-Eval (MASE), score: 0.689, lowerIsBetter: true, setting: "standard protocol; Toto-2.0-313M 0.703", selfReported: true, source: https://huggingface.co/cisco-ai/cisco-time-series-model-1.5 }
+strengths:
+  - Built for metrics and observability data
+  - Long history through the coarse-resolution context
+  - Commercial-friendly licence and a ready inference server
+limitations:
+  - The only covariates are time-of-day and day-of-week features
+  - The main benchmark is internal to Cisco and cannot be reproduced
+  - Not compared with Chronos-3 or TimesFM 3.0 on the card
+notes: contextTokens means fine-resolution time steps. The linked paper is the CTSM 1.0 technical report; no separate 1.5 report was found. Parameter count for 1.5 is not stated (1.0 was 250M). Released one day before the 25 Nov to 11 Dec 2026 sweep window.
+tags: [timeseries, forecasting, observability, zero-shot]
+lastChecked: 2026-12-11

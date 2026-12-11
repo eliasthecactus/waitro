@@ -1,0 +1,30 @@
+id: claude-duet
+name: Claude Duet
+org: Anthropic
+kind: personal
+summary: Anthropic's proactive agent. It watches connected tools such as email and calendar and picks up tasks without being asked. Out of research preview since 10 Dec 2026.
+description: Duet checks the tools you connect, like your email and calendar, and starts work on its own instead of waiting for a prompt. It asks before important actions such as sending an email or making a purchase. The 10 December 2026 release dropped the waitlist and, per Anthropic, finishes more work, interrupts less and shows more of what it is doing. It runs in the Claude apps on iOS, Android, Mac and the web.
+surfaces: [web, desktop, mobile]
+os: [macos, ios, android]
+openSource: false
+license: Proprietary
+released: 2026-12-10
+dateSource: vendor
+models: Claude models; Anthropic does not say which ones Duet uses.
+pricing:
+  summary: Included in Claude Pro, Max, Ultra and Team. Not in the free plan.
+  plans:
+    - { name: Pro, price: 20, period: month, note: "$17 a month billed yearly" }
+    - { name: Max, price: 100, period: month }
+    - { name: Ultra, price: 200, period: month }
+    - { name: Team standard seat, price: 25, period: seat-month, note: "$20 billed yearly; Duet is switched on for Team plans on 17 Dec 2026 unless an owner opts out" }
+  source: https://claude.com/pricing
+features: [Starts tasks on its own from email and calendar, Asks before sending or buying, Scheduled tasks, Works with other Claude products]
+strengths: [Proactive instead of prompt-driven, Comes with Claude plans many people already pay for]
+limitations: ["Not available in the EEA, the UK or Switzerland", "Scheduled tasks do not always ask before acting", "New: out of research preview only since December 2026", Usage limits are not published]
+links:
+  homepage: https://claude.com/changelog/claude-duet-out-of-research-preview
+  pricing: https://claude.com/pricing
+notes: "released is the date Duet left research preview; the start of the research preview was not checked. No Windows app is named in the announcement."
+tags: [anthropic, claude, assistant, proactive]
+lastChecked: 2026-12-11

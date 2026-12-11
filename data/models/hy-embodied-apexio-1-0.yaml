@@ -1,0 +1,39 @@
+id: hy-embodied-apexio-1-0
+name: Hy-Embodied-Apexio 1.0
+org: Tencent
+released: 2026-11-27
+dateSource: huggingface
+summary: Tencent's open pre-trained robot action models (0.47B to 3.26B) on a shared 100-D whole-body action space, meant to be post-trained on your own robot's demonstrations.
+description: |
+  Each checkpoint is a "PerAction" core, a mixture-of-transformers with perception, action and prediction experts,
+  paired with a language module (HY-Embodied-0.5, RynnBrain 1.1 or a small UMT5). All pre-training robots share one
+  100-dimensional pose100 state and action space; you slice the checkpoint to your robot's body and post-train on
+  LeRobot v3 demonstrations. Action latency per tier is 7.8 ms (nano), 17.5 ms (s) and 28.1 ms (m) per the card.
+  A RoboTwin 2.0 post-trained checkpoint is included.
+tasks: [agents]
+architecture: hybrid
+access: open-weights
+license: { id: Apache-2.0, commercial: limited, note: Apache-2.0 plus the Tencent HY Community License for parts derived from HY-Embodied-0.5. The DINOv3 encoder it needs is gated by Meta. }
+io: { in: [image, text, structured], out: [structured] }
+params: { total: 3.26 }
+hardware: { platforms: [cuda] }
+variants:
+  - { name: nano (HY-Embodied-0.5), params: 0.47, weights: https://huggingface.co/tencent/Hy-Embodied-Apexio-1.0-nano-hy05 }
+  - { name: s (HY-Embodied-0.5), params: 1.46, weights: https://huggingface.co/tencent/Hy-Embodied-Apexio-1.0-s-hy05 }
+  - { name: m (HY-Embodied-0.5), params: 3.26, weights: https://huggingface.co/tencent/Hy-Embodied-Apexio-1.0-m-hy05 }
+  - { name: m RoboTwin (post-trained), params: 3.26, weights: https://huggingface.co/tencent/Hy-Embodied-Apexio-1.0-m-hy05-RoboTwin }
+links:
+  repo: https://github.com/Tencent-Hunyuan/Hy-Embodied-Apexio-1.0
+  weights: https://huggingface.co/tencent/Hy-Embodied-Apexio-1.0-m-hy05
+  paper: https://arxiv.org/abs/2612.13810
+strengths:
+  - One action space for many robot bodies
+  - Three sizes with low action latency
+  - Training code for post-training on your own robot
+limitations:
+  - Pre-trained cores need post-training before they control a robot
+  - Mixed licence (Apache-2.0 plus Tencent HY Community License)
+  - New release; no benchmark numbers were taken into this entry
+notes: Parameter counts are for the PerAction core without the language module (HY-Embodied-0.5 is 4B total, 2.2B active). The repos were created on 27 Nov 2026; the public announcement date was not verified.
+tags: [vla, robotics, whole-body, embodied, world-model]
+lastChecked: 2026-12-11

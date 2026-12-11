@@ -1,0 +1,41 @@
+id: universal-brain
+name: Universal Brain Model
+org: Meta
+released: 2026-12-02
+dateSource: huggingface
+summary: Meta's foundation model for human brain recordings, trained jointly on EEG, MEG, intracranial EEG, fMRI and fNIRS. A feature extractor for brain decoding research.
+description: |
+  A masked autoencoder pretrained on 113,000 hours of public recordings from five device types. 75% of the brain
+  tokens are masked and the model predicts them together with features of the stimulus the person saw or heard.
+  You use it frozen or fine-tuned to decode things like presented images, speech or movement from research
+  recordings. Four sizes are out (xtiny to base); the large model that tops the five NeuralBench device benchmarks
+  in the paper is announced as coming soon.
+tasks: [life-sciences, medical]
+architecture: transformer
+access: open-weights
+license: { id: CC-BY-NC-4.0, commercial: no }
+io: { in: [timeseries, structured], out: [embedding] }
+params: { total: 0.13 }
+hardware: { platforms: [cuda, cpu] }
+variants:
+  - { name: xtiny, params: 0.046, weights: https://huggingface.co/facebook/universal-brain-xtiny }
+  - { name: tiny, params: 0.05, weights: https://huggingface.co/facebook/universal-brain-tiny }
+  - { name: small, params: 0.066, weights: https://huggingface.co/facebook/universal-brain-small }
+  - { name: base, params: 0.13, weights: https://huggingface.co/facebook/universal-brain-base }
+links:
+  repo: https://github.com/facebookresearch/universal-brain
+  weights: https://huggingface.co/facebook/universal-brain-base
+  paper: https://github.com/facebookresearch/universal-brain/blob/main/paper/universal_brain_model.pdf
+  demo: https://aidemos.atmeta.com/universal-brain/
+strengths:
+  - One model for five recording devices
+  - Small enough to run on modest hardware
+  - Tutorials and a benchmark (NeuralBench) ship with it
+limitations:
+  - Non-commercial licence
+  - Released checkpoints were trained on a subset of the pretraining studies; the large model is not out yet
+  - "Research use only, not a diagnostic tool; performance varies widely across tasks and devices"
+  - Some pretraining datasets are also benchmark datasets (test data held out)
+notes: Parameter counts include the input projection (the base encoder alone is 85M).
+tags: [neuroscience, eeg, meg, fmri, brain-decoding]
+lastChecked: 2026-12-11

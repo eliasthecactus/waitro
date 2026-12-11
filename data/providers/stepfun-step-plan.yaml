@@ -1,0 +1,34 @@
+id: stepfun-step-plan
+name: StepFun Step Plan
+org: StepFun
+kind: subscription
+summary: StepFun subscription with a monthly credit pool for Step 5 and Step 3.7 Flash in Claude Code, OpenClaw, Trae and Cursor. From $9.99 a month, no 5-hour or weekly limits.
+description: |
+  Each tier has a monthly pool of credits (roughly 7 million credits per dollar) that can be spent at any time in the month; there are no hourly or per-request limits and the plan is exempt from the platform's RPM and TPM tiers. All tiers get the same models. Step 5 and Step 5 Preview cost twice the credits on weekdays 09:00 to 12:00 and 14:00 to 18:00 (UTC+8).
+
+  The plan has its own endpoints; calls to the normal API address are billed from the account balance instead. Booster packs add credits for 30 days ($6.99 for 400M, $9.99 for 1,600M).
+billing:
+  types: [subscription]
+  note: Monthly, quarterly or yearly. No refunds after payment; credits expire at the end of each month.
+plans:
+  - { name: Flash Plus, price: 9.99, period: month, note: "1,600M credits; $26.99 a quarter, $95.99 a year" }
+  - { name: Flash Pro, price: 29, period: month, note: "8,000M credits; $79 a quarter, $289 a year" }
+  - { name: Flash Max, price: 59, period: month, note: "20,000M credits; $159 a quarter, $589 a year" }
+api: [anthropic, openai]
+baseUrl: https://api.stepfun.ai/step_plan
+models:
+  - { id: step-5, name: Step 5, note: "Flagship agent model, double credits at peak hours" }
+  - { name: Step 5 Preview, note: Double credits at peak hours }
+  - { id: step-3-7-flash, name: Step 3.7 Flash }
+  - { name: Step 3.5 Flash }
+pricesSource: https://platform.stepfun.ai/docs/en/step-plan/overview
+privacy: Not stated in the Step Plan docs.
+worksWith: [claude-code, openclaw, cursor]
+strengths: [No 5-hour or weekly windows, Cheap entry tier, Anthropic endpoint for Claude Code]
+limitations: [Only StepFun models, Step 5 costs double at peak hours, No refunds, No data handling statement in the plan docs]
+links:
+  homepage: https://platform.stepfun.ai/docs/en/step-plan/overview
+  docs: https://platform.stepfun.ai/docs/en/step-plan/integrations/claude-code
+notes: "The OpenAI-compatible base is https://api.stepfun.ai/step_plan/v1. Tiers changed on 2026-11-24: Flash Mini closed to new buyers and Flash Max went from 40,000M to 20,000M credits; older subscriptions keep their terms. The plan itself predates the 25 Nov to 11 Dec 2026 window; its launch date was not found. Speech models (stepaudio-2.5-tts and asr) are also included."
+tags: [coding-plan, step]
+lastChecked: 2026-12-11

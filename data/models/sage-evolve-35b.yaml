@@ -1,0 +1,40 @@
+id: sage-evolve-35b
+name: Sage-Evolve-35B
+org: Shanghai AI Laboratory
+released: 2026-12-03
+dateSource: huggingface
+summary: 35B MoE (3B active) post-trained by an automated self-evolution loop in which research agents diagnose gaps, build data and retrain. MIT licence.
+description: |
+  Produced with Sage Evolve 1.0: autonomous research agents run a loop of diagnosis, planning, data construction,
+  training and validation against a hidden, changing task bank (Sage Atlas), so evaluation cannot be optimised
+  directly. The lab reports first place among comparable-size models on 10 of 14 benchmarks covering long
+  context, instruction following, coding, and translation, writing and review, with the largest gains in long
+  context and competitive programming over the Qwen3.5-35B models. A technical report is announced but not out.
+tasks: [chat, coding, reasoning]
+architecture: moe-transformer
+access: open-weights
+license: { id: MIT, commercial: yes }
+io: { in: [text], out: [text, code] }
+params: { total: 35, active: 3 }
+hardware: { platforms: [cuda], note: "The card gives no hardware requirements." }
+links:
+  weights: https://huggingface.co/internlm/Sage-Evolve-35B
+  repo: https://github.com/InternLM/Sage-Evolve
+  homepage: https://sage-evolve.github.io/
+benchmarks:
+  - { name: LongBench v2, score: 66.00, selfReported: true, source: https://huggingface.co/internlm/Sage-Evolve-35B }
+  - { name: RULER 256K, score: 97.21, selfReported: true, source: https://huggingface.co/internlm/Sage-Evolve-35B }
+  - { name: LiveCodeBench v6, score: 86.86, selfReported: true, source: https://huggingface.co/internlm/Sage-Evolve-35B }
+  - { name: LiveCodeBench Pro, score: 81.16, selfReported: true, source: https://huggingface.co/internlm/Sage-Evolve-35B }
+  - { name: AdvancedIF, score: 70.26, selfReported: true, source: https://huggingface.co/internlm/Sage-Evolve-35B }
+strengths:
+  - Long-context and competitive-programming gains at 35B scale
+  - MIT licence
+  - Interesting as a test of automated post-training
+limitations:
+  - "Behind Qwen3.6-35B-A3B and GLM-5.3-Flash on AdvancedIF (70.3 vs 73.2 and 73.3)"
+  - No agent or tool-use benchmarks in the card's table
+  - Technical report still missing; context length not stated in the part of the card checked
+  - Qwen4-35B-A3B, released the same day, is not in the comparison
+tags: [shlab, internlm, self-evolving, moe]
+lastChecked: 2026-12-11

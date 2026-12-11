@@ -1,5 +1,5 @@
 task: image-editing
-updated: 2026-11-08
+updated: 2026-12-11
 picks:
   - id: qwen-image-edit
     label: "Best for commercial use"
@@ -10,3 +10,6 @@ picks:
   - id: hidream-o1
     label: "High resolution"
     why: "Edits and personalisation up to 2K."
+  - id: ideogram-4-6-dev
+    label: "Precise step-by-step edits"
+    why: "Changes what you ask and keeps the rest, with several reference images and up to 4K. Commercial use only under 1M USD revenue."

@@ -1,0 +1,41 @@
+id: nemotron-labs-image-30b-a3b
+name: Nemotron-Labs-Image-30B-A3B
+org: NVIDIA
+released: 2026-11-24
+dateSource: huggingface
+summary: NVIDIA's 30B autoregressive image generator (3B active), the raster part of its Pixel as Code framework. Strong on text-heavy images; non-commercial and needs four H100s.
+description: |
+  An autoregressive image model initialised from Nemotron 3 Nano that writes discrete visual tokens. It ships with a
+  roughly 642M-parameter tokenizer (16x16 patches, a fixed codebook of 196,560 vectors). It is the raster component
+  of Nemotron-Labs-VisualCreation, an agentic framework that mixes generated images with SVG, HTML/CSS and plotting
+  code for webpages, slides, charts and figures. Generates at any resolution whose sides are multiples of 16, with
+  1024x1024 and similar sizes recommended. The first release covers only the image generator and tokenizer; the
+  harness and the VisionCode models are not included.
+tasks: [image-generation]
+architecture: moe-transformer
+access: open-weights
+license: { id: NVIDIA-OneWay-Noncommercial, commercial: no, note: "Licensed for non-commercial research and evaluation under the NVIDIA License." }
+io: { in: [text], out: [image] }
+params: { total: 30, active: 3 }
+weightsSizeGB: 133
+hardware: { platforms: [cuda], minVramGB: 80, note: "The reference vLLM example uses four NVIDIA H100 80 GB GPUs on Linux with CUDA 13.0." }
+links:
+  weights: https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B
+  paper: https://arxiv.org/abs/2611.31358
+benchmarks:
+  - { name: GenEval, score: 92.86, setting: "Best VisualCreation configuration in the paper; GPT Image 2 89.00, SenseNova-U1.5 92.00", selfReported: true, source: https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B }
+  - { name: LongTextBench, score: 97.98, setting: "Best VisualCreation configuration; GPT Image 2 96.00, Nano Banana Pro 97.60, SenseNova-U1.5 98.80", selfReported: true, source: https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B }
+  - { name: GenEval2 (Soft-TIFA GM), score: 65.43, setting: "Best VisualCreation configuration; GPT Image 2 81.00", selfReported: true, source: https://huggingface.co/nvidia/Nemotron-Labs-Image-30B-A3B }
+strengths:
+  - Accurate long text and business graphics (authors' numbers)
+  - Any-resolution generation
+  - Served with vLLM like a language model
+limitations:
+  - Non-commercial licence
+  - Very heavy to run (133 GB of weights, four 80 GB GPUs in the reference setup)
+  - Reported scores are for the full VisualCreation framework, whose harness is not released
+  - Behind GPT Image 2 on GenEval2 and Qwen-Image-Bench in NVIDIA's own table
+  - No image editing
+notes: The Hugging Face repository was created on 24.09.2026; the public release snapshot is dated 24.11.2026.
+tags: [autoregressive, text-rendering, nvidia, nemotron]
+lastChecked: 2026-12-11

@@ -1,5 +1,5 @@
 task: speech-to-text
-updated: 2026-11-29
+updated: 2026-12-11
 picks:
   - id: nemotron-3-5-transcribe
     label: "Most accurate for long recordings"
@@ -19,3 +19,6 @@ picks:
   - id: whisper-large-v3-turbo
     label: "Runs anywhere"
     why: "About 100 languages, runs on a Mac or phone, best tooling."
+  - id: cohere-transcribe-2
+    label: "Word timestamps built in"
+    why: "4.97% average WER on the Open ASR Leaderboard (Cohere's numbers), 14 languages, forced alignment, plus a 450M Nano. Apache-2.0."

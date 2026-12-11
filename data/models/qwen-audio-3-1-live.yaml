@@ -1,0 +1,39 @@
+id: qwen-audio-3-1-live
+name: Qwen-Audio-3.1-Live
+org: Qwen (Alibaba)
+released: 2026-11-23
+dateSource: vendor
+summary: Alibaba's full-duplex realtime voice model. It keeps talking while your app or a backend model works on a task and reports the result when it is ready. Billed per second.
+description: |
+  Listens and speaks at the same time over a WebSocket session in Alibaba Cloud Model Studio. In client mode your
+  application carries out the tasks; in responses mode Model Studio calls a backend model you configure. Function
+  calling works in both. System instructions and function configuration can use up to 65,536 tokens together. The
+  same family has qwen-audio-3.1-captioner (2026-11-23) for transcripts with speakers, timestamps, sounds and
+  music, and qwen-audio-3.1-understanding (2026-12-08) for speech recognition with speaker labels and general
+  audio understanding.
+tasks: [chat, agents, text-to-speech]
+architecture: other
+access: api
+license: { id: Proprietary, commercial: yes }
+io: { in: [audio, text], out: [audio, text] }
+pricing: { note: "Per second of session time: CNY 0.00333 in Beijing (about CNY 0.20 per minute), CNY 0.005177 in Singapore (about CNY 0.31 per minute). At least 3 seconds per connection; idle and muted time counts. Backend model tokens are billed separately.", source: https://help.aliyun.com/en/model-studio/qwen-audio-3-1-live }
+hardware: { platforms: [api] }
+variants:
+  - { name: qwen-audio-3.1-live, note: Full-duplex realtime voice }
+  - { name: qwen-audio-3.1-captioner, note: "Audio tagging and transcription with speakers, timestamps and sound events" }
+  - { name: qwen-audio-3.1-understanding, note: "Audio understanding and multi-speaker transcription, released 2026-12-08" }
+links:
+  docs: https://help.aliyun.com/en/model-studio/qwen-audio-3-1-live
+  homepage: https://help.aliyun.com/en/model-studio/newly-released-models
+strengths:
+  - Full duplex with task hand-off to a backend model
+  - Simple per-second billing
+  - Function calling in both modes
+limitations:
+  - API only
+  - Idle and muted time is billed
+  - At most 5 open WebSocket connections
+  - "The docs page lists no languages, voices, latency or benchmark numbers"
+  - Prices for the captioner and understanding models were not verified
+tags: [qwen, alibaba, voice, realtime, full-duplex]
+lastChecked: 2026-12-11

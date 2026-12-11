@@ -1,0 +1,47 @@
+id: sophon-realtime-v2
+name: Sophon-Realtime v2
+org: Adventists AI
+released: 2026-12-05
+dateSource: huggingface
+summary: Open 29B full-duplex voice model that starts speaking right away while a parallel thinking stream keeps reasoning and steers each sentence. Tools, vision and voice cloning on one GPU.
+description: |
+  One 27B model judges whether the user has finished, reasons from the audio and speaks; the speaker opens at once
+  but holds numbers and conclusions until the reasoning has reached them. Audio goes straight into the model
+  (DuplexJev v2.0), so it hears tone, stress, pauses and laughter. It calls tools through OpenAI Realtime function
+  calling and keeps talking while they run, has a Live mode compatible with OpenAI GPT-Live, accepts images or a
+  camera feed, and clones a voice from a 3 to 10 second clip. 14 languages are listed; English and Chinese are the
+  main ones. Works with LiveKit, Pipecat and SillyTavern.
+tasks: [chat, agents, text-to-speech, voice-cloning]
+architecture: transformer
+access: open-weights
+license: { id: Apache-2.0, commercial: yes }
+io: { in: [audio, text, image], out: [audio, text] }
+params: { total: 29 }
+hardware: { platforms: [cuda, apple-silicon], minVramGB: 32, note: "Full precision needs one 80 GB GPU (about 77 GB used); the 4-bit build fits 32 GB; the MLX build needs about 23 GB on a Mac and speaks sentence by sentence." }
+variants:
+  - { name: Full precision, weights: https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B }
+  - { name: 4-bit, weights: https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B-4bit }
+  - { name: MLX, weights: https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B-MLX }
+  - { name: GGUF, weights: https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B-GGUF }
+links:
+  weights: https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B
+  repo: https://github.com/adventists-ai/sophon-realtime
+  paper: https://arxiv.org/abs/2612.12517
+  demo: https://huggingface.co/spaces/adventists-ai/Sophon-Realtime-v2
+benchmarks:
+  - { name: Big Bench Audio, score: 97.1, unit: "%", setting: "Spoken answers, questions streamed in real time, judged by GPT-4.1", selfReported: true, source: https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B }
+  - { name: Full-Duplex-Bench v1.0, score: 98.2, setting: Mean of four tasks, selfReported: true, source: https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B }
+  - { name: Full-Duplex-Bench v3 tool calling Pass@1, score: 49, unit: "%", selfReported: true, source: https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B }
+  - { name: Paralinguistic understanding, score: 51.5, setting: 11 public datasets, selfReported: true, source: https://huggingface.co/adventists-ai/Sophon-Realtime-v2-29B }
+strengths:
+  - Reasons while it speaks instead of trading accuracy for speed
+  - Does not take over on back-channels such as "mm-hm" and stops for interruptions
+  - As fast as 0.25 s to the first word on one H100
+  - Drop-in for the OpenAI Realtime and GPT-Live protocols
+limitations:
+  - All benchmark numbers are the authors' own runs
+  - Sometimes says a filler while the reasoning finishes, and can start early on long questions with pauses
+  - English and Chinese are the main languages
+  - 29B needs a large GPU or a high-memory Mac
+tags: [full-duplex, speech-to-speech, openai-realtime, mlx]
+lastChecked: 2026-12-11

@@ -1,0 +1,48 @@
+id: nanbeige4-3-3b
+name: Nanbeige4.3-3B
+org: Nanbeige
+released: 2026-12-08
+dateSource: huggingface
+summary: 3B looped-transformer agent model distilled from Nanbeige4.3-33B. Beats other models up to 4B on all 41 of the vendor's benchmarks, with 512K context and Apache-2.0.
+description: |
+  Built on Nanbeige4.2-3B (3B non-embedding parameters, Looped Transformer). Between SFT and RL the team adds
+  on-policy distillation from the 33B teacher: token-level reverse-KL plus response-level reward weighting, on
+  turns where the teacher does well and the student does not. Covers coding, tool use, office work, deep research
+  and reasoning, and was tested in CodeBuddy Code, DeepSeek Harness and Claude Code. A non-thinking mode
+  (enable_thinking=False) is meant for fast local use. A technical report ships in the repo.
+tasks: [on-device-llm, agents, coding, reasoning]
+architecture: transformer
+access: open-weights
+license: { id: Apache-2.0, commercial: yes }
+io: { in: [text], out: [text, code] }
+params: { total: 3 }
+contextTokens: 524288
+hardware:
+  platforms: [cuda, cpu]
+  note: "Official FP8, INT8, INT4 and GGUF builds plus a DFlash2 draft model. The card gives no VRAM figure."
+variants:
+  - { name: Nanbeige4.3-3B-GGUF, weights: https://huggingface.co/Nanbeige/Nanbeige4.3-3B-GGUF }
+  - { name: Nanbeige4.3-3B-FP8, weights: https://huggingface.co/Nanbeige/Nanbeige4.3-3B-FP8 }
+  - { name: Nanbeige4.3-3B-INT4, weights: https://huggingface.co/Nanbeige/Nanbeige4.3-3B-INT4 }
+links:
+  weights: https://huggingface.co/Nanbeige/Nanbeige4.3-3B
+  paper: https://huggingface.co/Nanbeige/Nanbeige4.3-3B/blob/main/report.pdf
+  repo: https://github.com/Nanbeige/
+benchmarks:
+  - { name: Terminal-Bench 2.1, score: 68.57, selfReported: true, source: https://huggingface.co/Nanbeige/Nanbeige4.3-3B }
+  - { name: SWE-bench Pro, score: 67.85, selfReported: true, source: https://huggingface.co/Nanbeige/Nanbeige4.3-3B }
+  - { name: DeepSWE, score: 21.24, selfReported: true, source: https://huggingface.co/Nanbeige/Nanbeige4.3-3B }
+  - { name: Toolathlon-verified, score: 64.80, selfReported: true, source: https://huggingface.co/Nanbeige/Nanbeige4.3-3B }
+  - { name: GDPval, score: 71.37, selfReported: true, source: https://huggingface.co/Nanbeige/Nanbeige4.3-3B }
+strengths:
+  - Strong agentic coding and tool use for a 3B model (vendor numbers)
+  - 512K context
+  - Works across several agent harnesses
+  - Apache-2.0 with ready quantised builds
+limitations:
+  - Text only
+  - All results are the vendor's own
+  - "Hard long-horizon tasks stay low in absolute terms (DeepSWE 21.2, Terminal-Bench 4.1 12.2)"
+  - "MiniCPM5-15B-A2.5B is ahead on GDPval (74.5)"
+tags: [nanbeige, loop-transformer, small, local, agents]
+lastChecked: 2026-12-11

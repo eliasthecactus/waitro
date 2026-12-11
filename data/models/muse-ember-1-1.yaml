@@ -1,0 +1,38 @@
+id: muse-ember-1-1
+name: Muse Ember 1.1
+org: Meta
+released: 2026-12-08
+dateSource: vendor
+summary: Update of Meta's smallest Muse model for high-volume agent and subagent work. Better scores than 1.0, 30% cheaper tokens and no long-context surcharge. 1M context.
+description: |
+  Muse Ember 1.1 replaces Muse Ember 1.0 as Meta's cheap execution model, meant to run as a subagent under larger models
+  such as Muse Wonder. It takes text, image, audio and video input, has a 1M-token context and up to 512K output tokens.
+  Meta says a more efficient architecture makes long contexts much cheaper to serve, so the price no longer rises above
+  200K tokens, and that the cost per task is about half that of 1.0. It also reads long documents and fine visual detail
+  better. Available on the Meta Model API as muse-ember-1.1, in Muse Code, and through Google Cloud, Cloudflare, Oracle,
+  OpenRouter, Vercel and others. Weights are not released.
+tasks: [chat, coding, agents, image-understanding]
+architecture: transformer
+access: api
+license: { id: Proprietary, commercial: yes }
+io: { in: [text, image, audio, video], out: [text, code] }
+contextTokens: 1048576
+pricing: { inputPerM: 0.07, outputPerM: 0.35, cachedInputPerM: 0.002, note: "Same price at any prompt length. Free on the Meta Model API until 2026-12-15.", source: https://dev.meta.ai/models/muse-ember }
+hardware: { platforms: [api] }
+links:
+  homepage: https://research.meta.ai/blog/muse-ember-1.1
+  docs: https://dev.meta.ai/models/muse-ember
+  pricing: https://dev.meta.ai/models/muse-ember
+benchmarks:
+  - { name: Terminal-Bench 4.1-AA, score: 54.0, unit: "%", setting: max, selfReported: true, source: https://dev.meta.ai/models/muse-ember }
+  - { name: FrontierCode 2.0.1-AA, score: 29.7, unit: "%", setting: max, selfReported: true, source: https://dev.meta.ai/models/muse-ember }
+  - { name: AutomationBench-AA, score: 42.2, setting: max, selfReported: true, source: https://dev.meta.ai/models/muse-ember }
+  - { name: "Agents' Last Exam", score: 66.4, unit: "%", setting: max, selfReported: true, source: https://dev.meta.ai/models/muse-ember }
+  - { name: OSWorld 2.1, score: 75.7, unit: "%", setting: "max, partial credit", selfReported: true, source: https://dev.meta.ai/models/muse-ember }
+  - { name: OSWorld 2.1, score: 39.1, unit: "%", setting: "max, binary", selfReported: true, source: https://dev.meta.ai/models/muse-ember }
+  - { name: Artificial Analysis Index, score: 41, setting: max, selfReported: true, source: https://dev.meta.ai/models/muse-ember }
+  - { name: Vals Index, score: 61.7, setting: max, selfReported: true, source: https://dev.meta.ai/models/muse-ember }
+strengths: ["Cheaper than Muse Ember 1.0 (0.07 / 0.35 instead of 0.10 / 0.50) with higher scores on every benchmark Meta lists", No long-context surcharge on a 1M context, "Ahead of Claude Haiku 5.5 and GPT-6 Luna on most rows of Meta's table", "Text, image, audio and video input"]
+limitations: [API only, "Still behind Claude Haiku 5.5 on FrontierCode 2.0.1-AA (29.7 vs 34.9) in Meta's own table", "Meta compares only against Claude Haiku 5.5 and GPT-6 Luna", "Scores are at max reasoning effort, which costs more output tokens", "Meta's cost-per-task claim is its own estimate"]
+tags: [meta, muse, small, subagent]
+lastChecked: 2026-12-11

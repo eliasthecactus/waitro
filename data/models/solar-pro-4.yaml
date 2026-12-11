@@ -1,0 +1,36 @@
+id: solar-pro-4
+name: Solar Pro 4
+org: Upstage
+released: 2026-08-06
+dateSource: vendor
+summary: Upstage's flagship text model for agent work, with 512K context, 128K output and English, Korean and Japanese support. A cheaper "contributor" tier trades data for price.
+description: |
+  Released as solar-pro-4-260806 (alias solar-pro-4). Supports chat, reasoning, structured outputs and tool
+  calling. Parameters are undisclosed; training data cut-off February 2026. Since 23.11.2026 Upstage also offers
+  solar-pro-4-contributor: the same model at 70% off, in exchange for Upstage storing requests and responses and
+  using them for training and evaluation (needs approval by the organisation owner). Solar Pro 3 and Pro 2 were
+  retired on 30.10.2026.
+tasks: [agents, chat, reasoning]
+access: api
+license: { id: Proprietary, commercial: yes }
+io: { in: [text], out: [text, code] }
+contextTokens: 512000
+maxOutputTokens: 128000
+pricing: { inputPerM: 0.30, outputPerM: 1.20, cachedInputPerM: 0.06, note: "List price, excl. 10% VAT. Promotional price since 20.10.2026: 0.15 in / 0.60 out / 0.03 cached. Contributor mode: 0.09 in / 0.36 out / 0.018 cached.", source: https://www.upstage.ai/pricing }
+hardware: { platforms: [api] }
+variants:
+  - { name: Solar Pro 4 Contributor, note: "Same model, 70% cheaper; prompts and outputs are stored and used for training. Also on OpenRouter since 25.11.2026." }
+links:
+  docs: https://console.upstage.ai/docs/models/solar-pro-4
+  pricing: https://www.upstage.ai/pricing
+  homepage: https://console.upstage.ai/docs/models/history
+strengths:
+  - 512K context and 128K output
+  - Full Korean and Japanese support
+  - Low price, lower still in contributor mode
+limitations:
+  - Text only
+  - Parameters undisclosed and no benchmark numbers in the docs
+  - Contributor mode uses your data for training
+tags: [upstage, solar, korean]
+lastChecked: 2026-12-11

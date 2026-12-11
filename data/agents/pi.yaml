@@ -1,0 +1,32 @@
+id: pi
+name: Pi
+org: Earendil
+kind: coding
+summary: Minimal open-source terminal coding agent you extend yourself with TypeScript extensions, skills and packages. Works with 15+ providers.
+description: Pi is a small agent harness with a coding agent CLI on top. It runs as an interactive terminal UI, in print or JSON mode for scripts, over RPC, or embedded through its TypeScript SDK. Extensions are TypeScript modules that add tools, commands, key bindings and UI; skills, prompt templates and themes can be bundled as Pi packages from npm or git. Sessions are stored as a tree and can be exported to HTML. It leaves out sub-agents, plan mode and permission prompts on purpose and expects you to add them as extensions.
+surfaces: [cli]
+os: [macos, linux, windows]
+openSource: true
+license: MIT
+released: 2026-10-01
+dateSource: github
+version: v1.9.1
+models: 15+ providers with an API key or OAuth login, including Anthropic, OpenAI, Google, Azure, Bedrock, Mistral, Groq, Cerebras, xAI, Hugging Face, Kimi For Coding, MiniMax, NVIDIA, OpenRouter and Ollama. Switch models mid-session.
+pricing:
+  summary: Free; you pay your model provider.
+  free: true
+  source: https://pi.dev
+install:
+  - { label: "macOS, Linux", cmd: 'curl -fsSL https://pi.dev/install.sh | sh' }
+  - { label: "Windows PowerShell", cmd: 'powershell -c "irm https://pi.dev/install.ps1 | iex"' }
+  - { label: "npm (Node 22.19+)", cmd: 'npm install -g --ignore-scripts @earendil-works/pi-coding-agent' }
+features: [TypeScript extensions, "Skills, prompt templates and themes", Pi packages from npm or git, Tree-shaped sessions with HTML export, MCP and code mode, "Print, JSON and RPC modes", TypeScript SDK]
+strengths: [Small core that is easy to read and change, Any provider, Used as a harness by other tools]
+limitations: ["No built-in permission system: it runs with your user's rights", "No sub-agents, plan mode or background shell unless you add them as extensions", Terminal only]
+links:
+  repo: https://github.com/earendil-works/pi
+  homepage: https://pi.dev
+  docs: https://docs.pi.dev/latest
+notes: "released is the v1.0.0 GitHub release (1 Oct 2026); the repository dates from August 2025 and had 0.x releases before. version is the 10 Dec 2026 release. Radius memberships, a separate paid offer that extends Pi, are not covered here."
+tags: [terminal, byok, extensible]
+lastChecked: 2026-12-11

@@ -1,0 +1,49 @@
+id: vidu-s3
+name: Vidu S3
+org: Shengshu Technology
+released: 2026-12-07
+dateSource: huggingface
+summary: Open real-time video models from Shengshu. Avatar streams a talking, moving character you direct live; Editing restyles a camera feed or clip. 1080p, Pro (MoE) and Mini sizes.
+description: |
+  Two real-time models that also run offline. Avatar generates a continuous stream of a character with lip sync and
+  body movement from a portrait, driving audio and timed prompts; reference images can be added mid-session. Editing
+  transforms a live camera feed or recorded video with text and one or two reference images while following the
+  source motion. Each task has a Pro backbone (Avatar MoE 133B total / 24B active, Editing MoE 125B / 16B, W4A8
+  exports) and a Mini backbone (dense 19B and 12.8B, INT8), sharing a task refiner (13B and 6B). Uses a LightVAE
+  decoder, T5Gemma text encoder and the Wan video encoder. Both tasks are also offered as an API on the Vidu platform.
+  The technical report (arXiv, 03.12.2026) also describes code-driven gaming; the released checkpoints cover Avatar
+  and Editing.
+tasks: [video-generation]
+architecture: moe-transformer
+access: both
+license: { id: Vidu-S3-Community, commercial: limited, note: "Commercial use allowed, but not licensed in the EU, UK, USA or South Korea. Above USD 1M annual revenue from products built on it, separate written authorisation is required." }
+io: { in: [image, audio, text, video], out: [video] }
+params: { total: 133, active: 24 }
+hardware:
+  platforms: [cuda, api]
+  minVramGB: 32
+  note: "Linux multi-GPU server: 8 NVIDIA GPUs (32 GB or more each recommended) for the bundled real-time Studio configs, 4 GPUs for the offline CLI. 70-150 GB disk per selected model; the whole repository is about 820 GB."
+variants:
+  - { name: Avatar Pro, params: 133, weights: https://huggingface.co/GensPI/Vidu-S3, note: "MoE, 24B active, calibrated W4A8 export." }
+  - { name: Avatar Mini, params: 19, weights: https://huggingface.co/GensPI/Vidu-S3, note: "Dense, INT8." }
+  - { name: Editing Pro, params: 125, weights: https://huggingface.co/GensPI/Vidu-S3, note: "MoE, 16B active, calibrated W4A8 export." }
+  - { name: Editing Mini, params: 12.8, weights: https://huggingface.co/GensPI/Vidu-S3, note: "Dense, INT8." }
+links:
+  weights: https://huggingface.co/GensPI/Vidu-S3
+  repo: https://github.com/shengshu-ai/Vidu-S3
+  paper: https://arxiv.org/abs/2612.05429
+  homepage: https://www.vidu.com/vidu-stream/avatar
+  docs: https://platform.vidu.com/vidu-stream/doc/s2-avatar/realtime/quick-start
+strengths:
+  - Real-time 1080p streaming for both avatar and video editing
+  - Avatar can be directed by voice or text during the session
+  - Weights, inference code and a Studio app are public
+  - Mini backbones for smaller setups
+limitations:
+  - Needs 4 to 8 GPUs; not a single consumer card model
+  - Licence excludes the EU, UK, USA and South Korea
+  - Real-time Studio also needs a DashScope API key
+  - Very new (Dec 2026); no independent benchmarks yet
+notes: Weights first appeared on Hugging Face on 07.12.2026; the licence is dated 06.12.2026. API prices were not checked.
+tags: [real-time, avatar, lip-sync, video-editing, moe, vidu]
+lastChecked: 2026-12-11

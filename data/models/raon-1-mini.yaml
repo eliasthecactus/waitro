@@ -1,0 +1,47 @@
+id: raon-1-mini
+name: Raon-1 mini
+org: KRAFTON AI
+released: 2026-11-24
+dateSource: huggingface
+summary: Korean-focused open MoE trained from scratch by KRAFTON (28.8B total, 4.3B active). 256K context, six reasoning levels, tool calling, Apache-2.0.
+description: |
+  A hybrid MoE with 25 layers: 18 Raon Delta Attention layers (linear attention with separate erase and write
+  gates, fixed-size state) and 7 gated MLA layers, with 6 of 128 routed experts plus a shared one per token and no
+  positional encoding. Trained on Korean, English, Japanese, Chinese, Spanish, French and Thai. Reasoning effort
+  has six levels from none to max. Supports Hermes Agent, Pi and OpenCode, and ships a DFlash2 draft model plus
+  MXFP8 and NVFP4 builds. KRAFTON says it leads the compared MoE models (Qwen3.6-35B-A3B, Gemma 4 26B-A4B, Flint,
+  Inkling 2 Mini) on multi-turn chat and search benchmarks and reports results on the 2027 Korean CSAT.
+tasks: [chat, agents, reasoning, on-device-llm]
+architecture: moe-transformer
+access: open-weights
+license: { id: Apache-2.0, commercial: yes }
+io: { in: [text], out: [text, code] }
+params: { total: 28.8, active: 4.3 }
+contextTokens: 262144
+hardware:
+  platforms: [cuda, cpu]
+  minVramGB: 24
+  note: "A full 256K-token request fits in 24 GB VRAM with NVFP4 weights, per the card. GGUF build available."
+variants:
+  - { name: Raon-1-mini-gguf, weights: https://huggingface.co/KRAFTON/Raon-1-mini-gguf }
+links:
+  weights: https://huggingface.co/KRAFTON/Raon-1-mini
+  homepage: https://krafton.ai/en/
+  demo: https://raon-console.krafton.ai/playground/guest
+benchmarks:
+  - { name: AIME 2026, score: 96.7, unit: "%", selfReported: true, source: https://huggingface.co/KRAFTON/Raon-1-mini }
+  - { name: HMMT Feb 2026, score: 87.1, unit: "%", selfReported: true, source: https://huggingface.co/KRAFTON/Raon-1-mini }
+  - { name: GPQA Diamond, score: 86.0, unit: "%", selfReported: true, source: https://huggingface.co/KRAFTON/Raon-1-mini }
+  - { name: MultiChallenge, score: 64.9, selfReported: true, source: https://huggingface.co/KRAFTON/Raon-1-mini }
+  - { name: BrowseComp Plus, score: 55.9, selfReported: true, source: https://huggingface.co/KRAFTON/Raon-1-mini }
+strengths:
+  - Strong Korean conversation
+  - Fits one 24 GB GPU with full context
+  - Trained from scratch, Apache-2.0
+limitations:
+  - Text only
+  - Benchmark settings (reasoning effort, presence penalty) vary per benchmark
+  - Korean chat results rest partly on an internal, unpublished benchmark
+  - New architecture; runtime support may lag
+tags: [krafton, korean, moe, local]
+lastChecked: 2026-12-11

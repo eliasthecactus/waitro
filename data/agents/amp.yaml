@@ -27,7 +27,7 @@ install:
   - { label: "CLI (macOS, Linux, WSL)", cmd: 'curl -fsSL https://ampcode.com/install.sh | bash' }
   - { label: "CLI (Windows PowerShell)", cmd: 'irm https://ampcode.com/install.ps1 | iex' }
   - { label: "CLI (npm)", cmd: 'npm install -g @ampcode/cli' }
-features: [Orbs (cloud machine per thread), Self-hosted orbs and runners, Puck agent launcher, Shared threads, Spaces, Artifacts, Slack and GitLab integration, Execute mode for scripts]
+features: [Orbs (cloud machine per thread), Self-hosted orbs and runners, Puck agent launcher, Shared threads, Spaces, Artifacts, Slack and GitLab integration, Execute mode for scripts, Threads HTTP API, Web use in orbs, Apple Watch app]
 strengths: [Same agent on terminal desktop phone and web, Work continues in the cloud, No markup on model tokens]
 limitations: [Closed source, No model picker, "Plans and features change often (the manual says no backward compatibility)"]
 links:
@@ -36,4 +36,4 @@ links:
   pricing: https://ampcode.com/pricing
 notes: "The pricing page loads the Gigawatt price client side; $200 a month is from Amp's own podcast (Raising an Agent S2E1, 17 Jul 2026) and the 1,000 xxlarge orb hours from Thorsten Ball's post on X. The spin-out announcement names the company Amp Frontier Corporation. The CLI publishes build ids, not semantic versions, so no version is listed. GPT-5.6 has no matching model file here. The old npm name @sourcegraph/amp was replaced by @ampcode/cli."
 tags: [terminal, cloud-agents, mobile]
-lastChecked: 2026-11-19
+lastChecked: 2026-12-11

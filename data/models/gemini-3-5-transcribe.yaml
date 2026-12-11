@@ -27,6 +27,10 @@ links:
   pricing: https://aistudio.google.com/docs/pricing
 limitations:
   - API only
+betterOptions:
+  - id: gemini-transcribe-1
+    why: Drop-in replacement from Google with the same request schema, 37% cheaper, up to 8 hours of audio and 93 languages.
+    aspects: [quality, cost]
 notes: Few details verified yet.
 tags:
   - google

@@ -8,7 +8,7 @@ surfaces: [ide, cli, desktop, cloud, web, chat]
 os: [macos, linux, windows]
 openSource: true
 license: MIT
-version: v7.8.27
+version: v7.8.40
 models: 500+ models through Kilo Gateway at provider prices, your own keys for 30+ providers, a ChatGPT plan, or local models with Ollama and LM Studio. Auto Free routes to free models.
 providers: [openrouter, vercel-ai-gateway, groq, cerebras, fireworks-ai, nebius, chutes]
 pricing:
@@ -36,6 +36,6 @@ links:
   homepage: https://kilo.ai
   docs: https://kilo.ai/docs
   pricing: https://kilo.ai/pricing
-notes: "version is the latest GitHub release marked stable (2026-11-05); newer pre-release tags (v7.8.31) are already on the VS Code Marketplace, which Kilo uses as its main channel. JetBrains plugin has its own versions (7.1.12 stable). Kilo Pass bonus wording on the pricing page is inconsistent (up to 50% vs a 40% max). First public release date not verified."
+notes: "version is the latest GitHub release marked stable (2026-11-27); newer pre-release tags may already be on the VS Code Marketplace, which Kilo uses as its main channel. JetBrains plugin has its own versions (7.1.12 stable). Kilo Pass bonus wording on the pricing page is inconsistent (up to 50% vs a 40% max). First public release date not verified."
 tags: [vscode, jetbrains, byok, open-models]
-lastChecked: 2026-11-19
+lastChecked: 2026-12-11

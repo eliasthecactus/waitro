@@ -1,0 +1,38 @@
+id: cellgemma
+name: CellGemma
+org: Google DeepMind
+released: 2026-12-01
+dateSource: vendor
+summary: Open Gemma 4 E4B model that predicts which genes go up or down when a human cell gets a drug, cytokine or CRISPR edit. For virtual perturbation screens.
+description: |
+  CellGemma is not a chat model. The prompt describes a starting cell state (tumour sample, immune cell or cell line)
+  and a perturbation: a small molecule (with its structure), a cytokine, or one or more gene edits. The output is a
+  ranked list of genes that move up (+GENE) or down (-GENE) relative to the average response. Small decoders in the
+  repo turn that list into expression and log-fold-change vectors for ten datasets. The tokenizer has about 20,000
+  extra tokens, one per human protein-coding gene. Pretrained on more than 564 million cell states and fine-tuned on
+  10 public perturbation datasets. DeepMind used it to pick compounds that raise GPNMB on resistant thyroid cancer
+  cells, a result confirmed only in cell culture.
+tasks: [life-sciences]
+architecture: transformer
+access: open-weights
+license: { id: Apache-2.0, commercial: yes }
+io: { in: [text, structured], out: [structured] }
+params: { total: 8, active: 4.5 }
+contextTokens: 16000
+hardware: { platforms: [cuda, apple-silicon], note: "Same size as Gemma 4 E4B (8B with embeddings, 4.5B effective)." }
+links:
+  weights: https://huggingface.co/google/cellgemma-e4b
+  homepage: https://blog.google/innovation-and-ai/models-and-research/google-deepmind/cellgemma/
+  paper: https://storage.googleapis.com/deepmind-media/gemma/cellgemma-report.pdf
+  demo: https://huggingface.co/spaces/google/cellgemma
+strengths:
+  - Apache-2.0 and small enough for one GPU
+  - "Covers drugs, cytokines, single and combined gene edits in one model"
+  - Beats the population-average baseline on all 32 held-out splits of 10 benchmarks (DeepMind's numbers)
+limitations:
+  - Trained mostly on cancer cell lines and immune cells; other tissues are less covered
+  - Predictions are hypotheses that need lab validation; the cancer result is a cell-culture proof of concept
+  - Human genes only; output is a gene ranking and needs the bundled decoders for expression values
+notes: params.active is the effective parameter count of the E4B architecture, not a mixture-of-experts figure. The Hugging Face repo was created in September 2026 and made public with the 1 Dec 2026 announcement.
+tags: [single-cell, perturbation, drug-discovery, gemma, deepmind]
+lastChecked: 2026-12-11

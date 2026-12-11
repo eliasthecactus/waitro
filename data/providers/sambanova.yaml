@@ -30,6 +30,6 @@ links:
   homepage: https://sambanova.ai
   docs: https://docs.sambanova.ai
   pricing: https://cloud.sambanova.ai/plans/pricing
-notes: "Developer tier is 60 requests a minute and 12,000 a day for most models, capped at 20M tokens a day across all models. The rate limit page and the docs model list name older models (DeepSeek V3.1/V3.2, Llama 3.3 70B) and miss GLM 5.3; the models and prices here follow the pricing page, checked 2026-11-19. Base URL https://api.sambanova.ai/v1 is from the API keys and URLs page. Claude Code connects directly through the Anthropic-compatible Messages API with ANTHROPIC_BASE_URL=https://api.sambanova.ai (no /v1); server-side tools like web search do not work. A plugin can also hand coding tasks from Claude to a SambaNova model. SambaNova also has guides for Codex, Cursor, Aider, Kilo Code, Continue and OpenHands."
+notes: "Developer tier is 60 requests a minute and 12,000 a day for most models, capped at 20M tokens a day across all models. The rate limit page and the docs model list name older models (DeepSeek V3.1/V3.2, Llama 3.3 70B) and miss GLM 5.3; the models and prices here follow the pricing page, checked 2026-12-11. Base URL https://api.sambanova.ai/v1 is from the API keys and URLs page. Claude Code connects directly through the Anthropic-compatible Messages API with ANTHROPIC_BASE_URL=https://api.sambanova.ai (no /v1); server-side tools like web search do not work. A plugin can also hand coding tasks from Claude to a SambaNova model. SambaNova also has guides for Codex, Cursor, Aider, Kilo Code, Continue and OpenHands."
 tags: [fast, open-models]
-lastChecked: 2026-11-19
+lastChecked: 2026-12-11

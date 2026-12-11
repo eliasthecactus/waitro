@@ -1,0 +1,44 @@
+id: fish-transcribe-2
+name: Fish Audio Transcribe 2
+org: Fish Audio
+released: 2026-12-02
+dateSource: vendor
+summary: Fish Audio's speech-to-text models. Transcribe Stream 2 for voice agents with built-in turn detection, and Transcribe 2 Pro for recordings of up to 60 minutes with diarization and audio tags.
+description: |
+  transcribe-stream-2 takes 16-bit mono PCM at any common sample rate, including 8 kHz phone audio, over a
+  WebSocket. It has automatic, silence-based and manual turn detection with an early end-of-turn signal, can
+  transcribe only the primary speaker, accepts key terms that can change during the call and labels speakers at no
+  extra cost. transcribe-2-pro handles calls, meetings, podcasts and videos up to 60 minutes with diarization, up
+  to 128 key terms, written or spoken text format, a verbatim option and tags for emotions and sounds.
+  transcribe-1 is retired on 2026-12-31.
+tasks: [speech-to-text, diarization]
+architecture: other
+access: api
+license: { id: Proprietary, commercial: yes }
+io: { in: [audio], out: [text, structured] }
+pricing: { note: "Transcribe 2 Pro 0.16 USD per hour of audio, Transcribe Stream 2 0.26 USD per session hour. Launch prices until 2026-12-31: 0.06 and 0.12 USD. Diarization and key terms included.", source: https://docs.fish.audio/developer-guide/getting-started/changelog }
+hardware: { platforms: [api] }
+variants:
+  - { name: transcribe-stream-2, note: "Realtime, turn detection, 0.26 USD per session hour" }
+  - { name: transcribe-2-pro, note: "Recordings up to 60 minutes, 0.16 USD per hour" }
+links:
+  homepage: https://fish.audio/blog/fish-audio-transcribe-2/
+  docs: https://docs.fish.audio/developer-guide/models-pricing/models/transcribe-2
+  pricing: https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits
+benchmarks:
+  - { name: End-of-turn latency, score: 293, unit: ms, setting: "Stream 2, eager end of turn, EdAcc, median", lowerIsBetter: true, selfReported: true, source: https://fish.audio/blog/fish-audio-transcribe-2/ }
+  - { name: WER, score: 9.96, unit: "%", setting: "Stream 2, EdAcc accented English", lowerIsBetter: true, selfReported: true, source: https://fish.audio/blog/fish-audio-transcribe-2/ }
+  - { name: Error rate, score: 12.9, unit: "%", setting: "Transcribe 2 Pro, FLEURS, 39 languages, language detected", lowerIsBetter: true, selfReported: true, source: https://fish.audio/blog/fish-audio-transcribe-2/ }
+strengths:
+  - Turn detection built into the streaming model
+  - Good at spelled-out e-mail addresses and long numbers on phone audio
+  - Cheap, with diarization and key terms included
+  - Works on 8 kHz telephone audio
+limitations:
+  - API only
+  - "Stream 2 is better than Stream 1 in only 25 of 40 tested languages"
+  - Transcribe 2 Pro's 12.9% average on FLEURS is well behind the leading multilingual models
+  - Files limited to 60 minutes
+  - All comparisons were run by Fish Audio
+tags: [fish-audio, transcription, realtime, voice-agents]
+lastChecked: 2026-12-11

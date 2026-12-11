@@ -1,0 +1,35 @@
+id: magenta-realtime-3
+name: Magenta RealTime 3
+org: Google
+released: 2026-12-07
+dateSource: huggingface
+summary: Open music model that plays along with live audio. It listens to an input track and streams a synchronised bass, drums or other accompaniment in real time, steered by text or audio style prompts.
+description: |
+  Where Magenta RealTime 1 and 2 generate a music stream from style prompts, version 3 accompanies what it hears.
+  A 2.3B streaming encoder-decoder Transformer reads SpectroStream tokens of the input track and writes the
+  accompaniment in 40 ms frames of stereo 48 kHz audio. You choose the role (bass, drums, other, or combinations),
+  set the style with a text prompt or an audio example through MusicCoCa, and balance style, input-audio and role
+  guidance. It keeps up to 40 seconds of past input and 20 seconds of its own output in context. Trained on the
+  same roughly 71,000 hours of mostly instrumental stock music as version 2.
+tasks: [music-generation]
+architecture: transformer
+access: open-weights
+license: { id: CC-BY-4.0, commercial: yes, note: "Weights CC-BY-4.0, code Apache-2.0. Google's terms forbid output that infringes others' rights." }
+io: { in: [audio, text], out: [audio] }
+params: { total: 2.3 }
+links:
+  weights: https://huggingface.co/google/magenta-realtime-3
+  repo: https://github.com/magenta/magenta-realtime
+  homepage: https://magenta.withgoogle.com/magenta-realtime-3
+  docs: https://magenta.withgoogle.com/mrt3
+strengths:
+  - One of the first open models that accompanies live audio input in real time
+  - Role control for bass, drums and other parts
+  - Text or audio style prompts with separate guidance strengths
+  - Weights and code are open
+limitations:
+  - Mostly instrumental; vocals come out as non-lexical sounds
+  - Same genre coverage gaps as the earlier Magenta RealTime models
+  - No evaluation results yet; the technical report is still to come
+tags: [music-generation, real-time, accompaniment]
+lastChecked: 2026-12-11

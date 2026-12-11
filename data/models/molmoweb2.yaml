@@ -1,0 +1,46 @@
+id: molmoweb2
+name: MolmoWeb2
+org: Ai2
+released: 2026-11-30
+dateSource: huggingface
+summary: Fully open web-browsing agents (4B, 9B, 27B) that act from a screenshot. The 27B reaches 94.2% on WebVoyager, on par with far larger models per Ai2.
+description: |
+  Given a task in plain language, the agent looks at one screenshot of the current page and emits the next
+  browser action (click, type, scroll, visit URL) as a tool call until the task is done. Fine-tuned from Qwen3.5
+  with supervised learning on distilled browsing trajectories, then online reinforcement learning (GRPO) on live
+  websites. Ai2 releases models (including the stage 1 and stage 2 checkpoints), training data, the data pipeline,
+  training code and a report. Ai2 says it beats all earlier open web agents of similar size on WebVoyager,
+  Online-Mind2Web, DeepShop and Odysseys, and matches GLM-5.3-Flash and GPT-5.4.
+tasks: [agents, image-understanding]
+architecture: transformer
+access: open-weights
+license: { id: Apache-2.0, commercial: yes, note: "Ai2 states it is intended for research and educational use under its Responsible Use Guidelines." }
+io: { in: [image, text], out: [structured] }
+params: { total: 27 }
+contextTokens: 16384
+hardware: { platforms: [cuda], note: "Trained with sequences up to 16,384 tokens. The card gives no VRAM figure." }
+variants:
+  - { name: MolmoWeb2-27B, params: 27, weights: https://huggingface.co/allenai/molmoweb2_27B }
+  - { name: MolmoWeb2-9B, params: 9, weights: https://huggingface.co/allenai/molmoweb2_9B }
+  - { name: MolmoWeb2-4B, params: 4, weights: https://huggingface.co/allenai/molmoweb2_4B }
+links:
+  weights: https://huggingface.co/allenai/molmoweb2_27B
+  repo: https://github.com/allenai/molmoweb
+  paper: https://allenai.org/papers/molmoweb2
+  demo: https://molmoweb.allen.ai/
+benchmarks:
+  - { name: WebVoyager, score: 94.2, unit: "%", setting: "27B, 100-step budget", selfReported: true, source: https://huggingface.co/allenai/molmoweb2_9B }
+  - { name: Online-Mind2Web, score: 75.3, unit: "%", setting: "27B, WebJudge with GPT-6 Luna", selfReported: true, source: https://huggingface.co/allenai/molmoweb2_9B }
+  - { name: DeepShop, score: 68.4, unit: "%", setting: 27B, selfReported: true, source: https://huggingface.co/allenai/molmoweb2_9B }
+  - { name: WebTailBench2, score: 41.6, unit: "%", setting: "27B, outcome success", selfReported: true, source: https://huggingface.co/allenai/molmoweb2_9B }
+  - { name: Odysseys, score: 46.0, unit: "%", setting: "27B, perfect", selfReported: true, source: https://huggingface.co/allenai/molmoweb2_9B }
+strengths:
+  - Everything is open, including data and training code
+  - Three sizes, the smallest at 4B
+  - Works from screenshots only, no DOM access needed
+limitations:
+  - Web browsing only; not for open-ended coding or answering from its own knowledge
+  - Success is judged by an LLM on live websites, so scores shift over time
+  - Long multi-site tasks still fail more often than not (Odysseys 46%)
+tags: [ai2, web-agent, computer-use, open-data]
+lastChecked: 2026-12-11

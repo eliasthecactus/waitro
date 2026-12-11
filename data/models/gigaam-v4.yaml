@@ -1,0 +1,42 @@
+id: gigaam-v4
+name: GigaAM-v4
+org: SberDevices (ai-sage)
+released: 2026-11-26
+dateSource: huggingface
+summary: Small open speech recognition models with streaming. GigaAM-v4 (238M) for Russian and English, GigaAM Multilingual v2 (776M) for 21 languages including Kazakh, Uzbek and Georgian.
+description: |
+  Zapformer-based speech foundation models. GigaAM-v4 was pretrained on 7 million hours of unlabelled audio and
+  trained on 58,000 hours of labelled speech; it comes with RNN-T and CTC heads and an SSL base revision.
+  GigaAM Multilingual v2 was pretrained on 10 million hours and trained on 155,000 hours for 21 languages (Russian,
+  English, German, French, Spanish, Italian, Dutch, Polish, Portuguese, Romanian and eleven languages of the
+  Caucasus and Central Asia). Both give a raw and a formatted transcript from two heads on one encoder and run
+  full-context or streaming with 160, 320 or 640 ms chunks. ONNX export is included.
+tasks: [speech-to-text]
+architecture: transformer
+access: open-weights
+license: { id: MIT, commercial: yes }
+io: { in: [audio], out: [text] }
+params: { total: 0.24 }
+hardware: { platforms: [cuda, cpu, onnx], note: "Loads through transformers; exports to full-context or streaming ONNX graphs." }
+variants:
+  - { name: GigaAM-v4 RNN-T, params: 0.238, weights: https://huggingface.co/ai-sage/GigaAM-v4, note: "Russian and English; CTC and SSL revisions in the same repo" }
+  - { name: GigaAM Multilingual v2, params: 0.776, weights: https://huggingface.co/ai-sage/GigaAM-Multilingual-v2, note: 21 languages with automatic language mode }
+links:
+  weights: https://huggingface.co/ai-sage/GigaAM-v4
+  repo: https://github.com/salute-developers/GigaAM
+benchmarks:
+  - { name: WER, score: 5.99, unit: "%", setting: "GigaAM-v4 RNN-T, average of nine Russian test sets", lowerIsBetter: true, selfReported: true, source: https://huggingface.co/ai-sage/GigaAM-v4 }
+  - { name: WER, score: 7.28, unit: "%", setting: "GigaAM-v4 RNN-T, public Open ASR sets, English", lowerIsBetter: true, selfReported: true, source: https://huggingface.co/ai-sage/GigaAM-v4 }
+  - { name: WER, score: 3.96, unit: "%", setting: "Multilingual v2, average of 21 languages", lowerIsBetter: true, selfReported: true, source: https://huggingface.co/ai-sage/GigaAM-Multilingual-v2 }
+strengths:
+  - Strong Russian accuracy at 238M parameters, including call-centre and far-field audio
+  - Covers Central Asian and Caucasian languages where Whisper and Qwen3-ASR fail
+  - Streaming and full-context from the same weights
+  - MIT licence
+limitations:
+  - v4 handles Russian and English only
+  - English accuracy is behind the best open English models
+  - Five of the nine Russian test sets are the authors' in-house data
+  - No diarization or word timestamps documented
+tags: [russian, streaming, transcription, onnx]
+lastChecked: 2026-12-11

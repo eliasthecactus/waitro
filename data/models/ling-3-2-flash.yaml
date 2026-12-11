@@ -3,15 +3,16 @@ name: Ling 3.2 Flash
 org: Ant Group
 released: 2026-11-05
 dateSource: press
-summary: Ling 3.2 Flash is the latest-generation native multimodal model in Ant Group's open-sourced Ling series.
+summary: Ant Group's native multimodal MoE (560B total, 25B active) with text, image and video input and 1M context. Weights opened under MIT on 07.12.2026.
 tasks:
   - chat
   - reasoning
   - agents
-access: api
+access: both
 license:
-  id: Proprietary
+  id: MIT
   commercial: yes
+  note: Weights published on Hugging Face and ModelScope on 07.12.2026 under MIT.
 io:
   in:
     - text
@@ -19,18 +20,32 @@ io:
     - video
   out:
     - text
+params:
+  total: 560
+  active: 25
+contextTokens: 1048576
 hardware:
   platforms:
+    - cuda
     - api
+  note: "SGLang recipe for 1M context: 8x 141 GB-class GPUs (H20-3e / H200) or a 4-GPU Blackwell node (B300 / GB300), per the model card."
 links:
   homepage: https://developer.ant-ling.com/en/docs/models/ling/
+  weights: https://huggingface.co/inclusionAI/Ling-3.2-flash
+benchmarks:
+  - { name: DeepSWE, score: 72.1, unit: "%", selfReported: true, source: https://huggingface.co/inclusionAI/Ling-3.2-flash }
+  - { name: Terminal-Bench-Science 0.1, score: 19.1, unit: "%", selfReported: true, source: https://huggingface.co/inclusionAI/Ling-3.2-flash }
+  - { name: OmniDocBench 1.5, score: 92.1, selfReported: true, source: https://huggingface.co/inclusionAI/Ling-3.2-flash }
+  - { name: AA-Briefcase v1.1, score: 1534, unit: Elo, selfReported: true, source: https://huggingface.co/inclusionAI/Ling-3.2-flash }
+  - { name: AA Intelligence Index v5.0.2, score: 33, selfReported: true, source: https://huggingface.co/inclusionAI/Ling-3.2-flash }
 strengths:
   - Native multimodal understanding of image text and video
   - 1M context window for long documents and long video
   - MoE design with 560B total and 25B activated parameters balances capacity and inference efficiency
 limitations:
-  - API only
-notes: Summary from the official announcement page.
+  - Very large to self-host (8 high-memory GPUs for the 1M-context recipe)
+  - Benchmark numbers are the vendor's own
+notes: Summary from the official announcement page. Open weights, parameters and benchmarks added on 11.12.2026 from the Hugging Face model card.
 tags:
   - ant
-lastChecked: 2026-11-19
+lastChecked: 2026-12-11

@@ -1,5 +1,5 @@
 task: forecasting
-updated: 2026-11-08
+updated: 2026-12-11
 picks:
   - id: timestral
     label: "Best for most"
@@ -7,3 +7,6 @@ picks:
   - id: timesfm-3
     label: "Google's model"
     why: "Zero-shot forecasting; non-commercial."
+  - id: chronos-3
+    label: "Free for commercial use"
+    why: "Apache-2.0, five sizes from 25M to 1.5B, covariates and text steering; ahead of Chronos-2 on fev-bench and GIFT-Eval (Amazon's numbers)."

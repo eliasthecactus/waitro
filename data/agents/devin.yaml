@@ -34,4 +34,4 @@ links:
   pricing: https://devin.ai/pricing
 notes: "released is general availability; Devin was first shown on 2024-03-12 with early access only. Devin Bots launch date comes from press coverage (Fortune, 2026-11-17) and the Bots docs page; the docs do not say whether Bots are beta or GA. Included usage per plan is not given in numbers on the pricing page. No CLI version is published on a release page."
 tags: [cognition, cloud-agents, multi-agent]
-lastChecked: 2026-11-19
+lastChecked: 2026-12-11

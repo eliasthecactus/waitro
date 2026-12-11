@@ -1,0 +1,26 @@
+id: chatgpt-dots
+name: ChatGPT Dots
+org: OpenAI
+kind: personal
+summary: Always-on agents inside ChatGPT. Each Dot has its own cloud computer and keeps working between conversations; open to Plus since 2 Dec 2026.
+description: Dots are agents in ChatGPT that carry on working when you are not in the chat. Each one runs on its own cloud computer, which you can watch in an activity view. Launched on 29 September 2026 for Pro and Business users, built on GPT-6 Astra. On 2 December 2026 Dots opened to Plus users and to Pro users in the EEA, the UK and Switzerland, and gained sign-ins through saved passwords or 1Password with your consent. Since 8 December 2026 a Dot can have its own email address that you forward or cc messages to (Pro and Business).
+surfaces: [web, desktop, mobile, cloud]
+os: [macos, windows, ios, android]
+openSource: false
+license: Proprietary
+released: 2026-09-29
+dateSource: vendor
+models: OpenAI models; built on GPT-6 Astra at launch.
+modelIds: [gpt-6-astra]
+pricing:
+  summary: Included with ChatGPT Plus, Pro and Business for adults in supported regions. Enterprise is a preview that admins switch on.
+  source: https://help.openai.com/en/articles/6825453-chatgpt-release-notes
+features: [Own cloud computer per Dot, Keeps working between conversations, Activity view, Own email address per Dot, "Sign-ins with saved passwords or 1Password", Wallet for purchases (US only)]
+strengths: [No setup or hosting, Comes with ChatGPT plans many people already pay for]
+limitations: [OpenAI models only, "Adults only, in supported regions", "Limits per plan are not published in the release notes", Enterprise access is a preview and off by default]
+links:
+  homepage: https://chatgpt.com/dots
+  docs: https://help.openai.com/en/articles/6825453-chatgpt-release-notes
+notes: "All facts are from the ChatGPT release notes on help.openai.com; ChatGPT plan prices were not checked (openai.com blocks automated reads). Which model Dots use today was not checked. Desktop operating systems are those of the ChatGPT desktop app and were not confirmed for Dots specifically."
+tags: [openai, assistant, always-on]
+lastChecked: 2026-12-11

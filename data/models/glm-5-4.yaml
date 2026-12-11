@@ -3,7 +3,7 @@ name: GLM-5.4
 org: Z.ai (Zhipu)
 released: 2026-11-23
 dateSource: vendor
-summary: Z.ai's first Loop Transformer flagship for "generalized coding". Coding Plan and chat only for now; API and open weights are promised later.
+summary: Z.ai's first Loop Transformer flagship for "generalized coding". Now on the pay-per-token API at GLM-5.3 prices; open weights are still only promised.
 description: |
   Built by continued training of the 750B-scale GLM-5 base: 28 of its layers run twice per token, with per-token
   gates, a shared KV cache plus a sliding window for the second pass, and reused sparse-attention indices. Z.ai says
@@ -17,21 +17,25 @@ io: { in: [text, image, video], out: [text, code] }
 contextTokens: 1000000
 maxOutputTokens: 128000
 pricing:
-  note: "No pay-per-token API yet: Z.ai says the Model API follows after a security assessment. Available to all GLM Coding Plan subscribers (weekly quota 1.5x that of GLM-5.3), in ZCode and in Z.ai Chat."
-  source: https://docs.z.ai/guides/llm/glm-5.4
+  inputPerM: 1.4
+  outputPerM: 4.4
+  cachedInputPerM: 0.26
+  note: "Z.ai Model API price as listed on 11.12.2026, the same as GLM-5.3. Cache storage is free for a limited time. Also in the GLM Coding Plan (weekly quota 1.5x that of GLM-5.3), ZCode and Z.ai Chat."
+  source: https://docs.z.ai/guides/overview/pricing
 hardware: { platforms: [api] }
 links:
   homepage: https://z.ai/blog/glm-5.4
   docs: https://docs.z.ai/guides/llm/glm-5.4
-  pricing: https://z.ai/subscribe
+  pricing: https://docs.z.ai/guides/overview/pricing
   demo: https://chat.z.ai
 strengths:
   - Long-horizon coding beyond software (CAD, games, 3D, video via code), per Z.ai
   - 1M context and 128K output
   - Up to 200 tokens/s off-peak, 70-80 tokens/s at peak (Z.ai's numbers)
 limitations:
-  - No public API and no weights yet; only Coding Plan, ZCode and chat
+  - No open weights yet (no public Hugging Face repository on 11.12.2026)
   - No benchmark numbers in the announcement text
   - Z.ai notes it can get stuck in overly long "marathon thinking" loops
+notes: The pay-per-token API was added after launch; OpenRouter has listed z-ai/glm-5.4 since 02.12.2026. Z.ai's release-notes page had no dated entry for it when checked.
 tags: [glm, loop-transformer, coding]
-lastChecked: 2026-11-29
+lastChecked: 2026-12-11

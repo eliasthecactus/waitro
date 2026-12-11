@@ -26,5 +26,9 @@ benchmarks:
   - { name: Full-Duplex-Bench v3 tool calling Pass@1, score: 48, unit: "%", selfReported: true, source: https://github.com/adventists-ai/sophon-realtime }
 strengths: [Strongest open full-duplex model on VoiceBench (vendor claim), Hears emotion and sarcasm, Drop-in OpenAI Realtime compatibility, Runs offline on a Mac]
 limitations: ["Large: 32B per build", Self-run benchmarks]
+betterOptions:
+  - id: sophon-realtime-v2
+    why: "Same team's v2: 97.1 against 81.8 on Big Bench Audio, no longer takes over on back-channels (0% against 34.5%), and smaller at 29B. Authors' own numbers."
+    aspects: [quality]
 tags: [full-duplex, speech-to-speech, openai-realtime, mlx]
 lastChecked: 2026-11-15

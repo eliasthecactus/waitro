@@ -1,0 +1,22 @@
+id: rd-flow-64
+name: RD Flow 64
+org: Retro Diffusion
+released: 2026-11-24
+dateSource: huggingface
+summary: Tiny 271M text-to-image model that draws true 64x64 pixel art for sprites and game assets. Weights are non-commercial, but the images you make are yours.
+tasks: [image-generation]
+architecture: diffusion
+access: open-weights
+license: { id: RD-Flow-64-Model-License, commercial: limited, note: "The model, fine-tunes and anything built on it may not be sold or used commercially (no shipping it in games or paid services). Images you generate can be used commercially. Inference code is MIT." }
+io: { in: [text], out: [image] }
+params: { total: 0.271 }
+weightsSizeGB: 0.54
+hardware: { platforms: [cuda, apple-silicon, cpu], minVramGB: 2, note: "The drawing model fits on a 2 GB GPU with the prompt read on the CPU; 6.6 GB VRAM with everything on the GPU. Runs on an 8 GB Mac mini M2 (4 images in 25 s) or CPU only (67 s). The bundled prompt reader (part of Qwen3-VL-4B-Instruct, 3.1B) adds 6.2 GB on disk." }
+links:
+  weights: https://huggingface.co/Retro-Diffusion/rd-flow-64
+  repo: https://github.com/Retro-Diffusion/rd-flow-64
+  demo: https://retrodiffusion.ai/rd-flow#demo
+strengths: ["Real 64x64 RGBA output with an exact palette and binary transparency", "Runs on a 2 GB GPU or a laptop CPU", ComfyUI node pack included]
+limitations: [Model itself is non-commercial, Only 64x64 output, "The prompt reader (3.1B, 6.2 GB) is much larger than the generator"]
+tags: [pixel-art, sprites, game-assets, flow-matching]
+lastChecked: 2026-12-11

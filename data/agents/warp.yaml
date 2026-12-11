@@ -10,7 +10,7 @@ openSource: true
 license: AGPL-3.0 (UI framework crates MIT)
 released: 2022-04-05
 dateSource: vendor
-version: v0.2026.11.11.08.17
+version: v0.2026.12.02.08.21
 models: Frontier and open-weight models from Anthropic, OpenAI, Google, z.ai, Moonshot and DeepSeek, metered at API rates. Free and small teams can bring their own API keys or endpoint; Enterprise can route through AWS Bedrock or Google Vertex AI.
 modelIds: [claude-fable-5, claude-opus-5, gemini-3-1-pro]
 pricing:
@@ -37,6 +37,6 @@ links:
   homepage: https://www.warp.dev
   docs: https://docs.warp.dev
   pricing: https://www.warp.dev/pricing
-notes: "released is the public beta of the terminal (macOS only at first). version is the 12 Nov 2026 stable build from the docs changelog; GitHub releases stop at early June 2026. Warp's model list also names GLM 5.2, Kimi K3 and DeepSeek V4, which have no exact entry here. Warp Factories pricing (Start, Scale at $250 a month per team, Enterprise) is not listed in plans."
+notes: "released is the public beta of the terminal (macOS only at first). version is the 3 Dec 2026 build from the docs changelog; GitHub releases stop at early June 2026. Warp's model list also names GLM 5.2, Kimi K3 and DeepSeek V4, which have no exact entry here. Warp Factories pricing (Start at $0 plus $3.50 per agent hour, Scale at $250 a month per team plus $3.00 per agent hour, Enterprise) is not listed in plans."
 tags: [terminal, rust, open-source]
-lastChecked: 2026-11-19
+lastChecked: 2026-12-11

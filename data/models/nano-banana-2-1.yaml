@@ -31,6 +31,10 @@ links:
   pricing: https://aistudio.google.com/docs/pricing
 limitations:
   - API only
+betterOptions:
+  - id: nano-banana-3
+    why: Newer Google image model at the same per-image price; adds object-level editing, layers, transparent backgrounds and layered SVG output.
+    aspects: [quality, modalities]
 notes: Few details verified yet.
 tags:
   - google

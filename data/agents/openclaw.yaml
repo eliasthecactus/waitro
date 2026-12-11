@@ -8,7 +8,7 @@ surfaces: [chat, cli, desktop, web]
 os: [macos, linux, windows]
 openSource: true
 license: MIT
-version: v2026.11.3
+version: v2026.12.8
 models: Hosted and local model providers as plugins, including Claude, Codex and local models.
 pricing:
   summary: Free. No paid tier or hosted service; you pay your model provider.
@@ -27,4 +27,4 @@ links:
   homepage: https://openclaw.ai
   docs: https://docs.openclaw.ai
 tags: [assistant, messaging]
-lastChecked: 2026-11-12
+lastChecked: 2026-12-11

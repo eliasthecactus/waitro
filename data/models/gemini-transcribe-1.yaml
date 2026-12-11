@@ -1,0 +1,42 @@
+id: gemini-transcribe-1
+name: Gemini Transcribe 1
+org: Google
+released: 2026-12-10
+dateSource: vendor
+summary: Google's speech-to-text models. Transcribe 1 handles recordings up to 8 hours in 93 languages; Transcribe Live 1 streams over the Live API. Both replace the 3.5 Transcribe models at lower prices.
+description: |
+  gemini-transcribe-1 is a drop-in replacement for gemini-3.5-transcribe: same request schema, 37% cheaper. It takes
+  up to 8 hours of audio per request, detects the language and handles code-switching, returns word timestamps, and
+  labels up to 8 speakers on recordings of up to 15 minutes. A custom vocabulary holds up to 1,000 terms. A smart
+  transcription mode formats the text and applies spoken corrections. gemini-transcribe-live-1 replaces
+  gemini-3.5-transcribe-live for streaming: 88 languages, 8 kHz or 16 kHz PCM for telephony, interim and final
+  text, background-noise filtering and three voice-activity modes.
+tasks: [speech-to-text, diarization]
+architecture: other
+access: api
+license: { id: Proprietary, commercial: yes }
+io: { in: [audio], out: [text, structured] }
+contextTokens: 1048576
+maxOutputTokens: 262144
+pricing: { perMinute: 0.0032, inputPerM: 1.25, outputPerM: 7.5, note: "Transcribe 1: audio in 1.25, text out 7.50 USD per MTok, about 0.19 USD per hour. Transcribe Live 1: 2.50 and 15.00 per MTok, about 0.38 USD per hour. Free tier available.", source: https://aistudio.google.com/docs/pricing }
+hardware: { platforms: [api] }
+variants:
+  - { name: gemini-transcribe-1, note: "Recordings up to 8 hours, 93 languages, word timestamps, diarization" }
+  - { name: gemini-transcribe-live-1, note: "Streaming over the Live API, 88 languages, sessions up to 10 minutes" }
+links:
+  docs: https://aistudio.google.com/docs/models/gemini-transcribe-1
+  homepage: https://aistudio.google.com/docs/changelog
+  pricing: https://aistudio.google.com/docs/pricing
+strengths:
+  - Up to 8 hours of audio in one request
+  - 93 languages with automatic detection and code-switching
+  - "Custom vocabulary of 1,000 terms that works with timestamps and diarization"
+  - Cheaper than Gemini 3.5 Transcribe with no code change
+limitations:
+  - API only
+  - Diarization is limited to 15 minutes of audio and 8 speakers
+  - Smart transcription cannot be combined with diarization or timestamps
+  - The live model has no diarization or word timestamps and sessions end after 10 minutes
+  - No batch or flex pricing, and Google publishes no accuracy numbers on the model page
+tags: [google, transcription, realtime]
+lastChecked: 2026-12-11

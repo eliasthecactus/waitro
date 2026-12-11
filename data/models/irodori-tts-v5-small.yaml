@@ -1,0 +1,35 @@
+id: irodori-tts-v5-small
+name: Irodori-TTS v5 Small
+org: Aratako
+released: 2026-12-07
+dateSource: huggingface
+summary: Japanese text-to-speech with voice cloning, voice design from a text caption, style captions, inline tags and continuation of a recording. 1.19B, MIT, 48 kHz.
+description: |
+  A rectified-flow diffusion Transformer over continuous DACVAE latents. A voice caption or reference audio (up to
+  120 seconds combined) picks the speaker, a style caption sets emotion and pace for the whole utterance, and tags
+  in the text such as [soft breathy giggle] or <whisper>...</whisper> control delivery locally. It can also continue
+  an existing recording in the same voice. One generation covers up to 60 seconds. Output is watermarked with
+  SilentCipher.
+tasks: [text-to-speech, voice-cloning]
+architecture: diffusion
+access: open-weights
+license: { id: MIT, commercial: yes, note: "The card adds ethical restrictions: no impersonation without consent, no misleading synthetic speech." }
+io: { in: [text, audio], out: [audio] }
+params: { total: 1.19 }
+links:
+  weights: https://huggingface.co/Aratako/Irodori-TTS-v5-Small
+  repo: https://github.com/Aratako/Irodori-TTS
+  demo: https://huggingface.co/spaces/Aratako/Irodori-TTS-v5-Small-Demo
+strengths:
+  - Voice design, cloning, style captions and tags in one model
+  - Captions can be written in Japanese or English
+  - Up to 60 seconds per generation, longer with continuation
+  - MIT licence
+limitations:
+  - Japanese only in practice; English text is untested
+  - Cloning needs about 30 seconds of clean reference audio for good similarity
+  - Tag effects vary with context, and untagged text tends to be read flatly
+  - Uncommon names and readings can still be mispronounced
+  - No human listening study; voice design and tag control were not benchmarked
+tags: [japanese, tts, voice-design, voice-cloning]
+lastChecked: 2026-12-11

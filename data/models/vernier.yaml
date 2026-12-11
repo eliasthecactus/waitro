@@ -1,0 +1,41 @@
+id: vernier
+name: Vernier
+org: Ai2
+released: 2026-11-29
+dateSource: paper
+summary: Downscales NOAA's 3 km HRRR forecast to 100 m maps of temperature, dew point and wind for 1 to 48 hours ahead over the continental US, trained on weather-station data.
+description: |
+  A transformer (8 blocks, 129 to 142 million parameters) that corrects and downscales HRRR using terrain and
+  OlmoEarth land-surface embeddings, supervised only by sparse weather stations. Vernier-Det gives one forecast;
+  Vernier-Prob gives an ensemble for uncertainty. Six checkpoints are released together with the training data and
+  a fixed benchmark. The paper is dated 29 Nov 2026; the Hugging Face repo was created on 2 Dec 2026.
+tasks: [forecasting]
+architecture: transformer
+access: open-weights
+license: { id: OlmoEarth-Artifact-License, commercial: limited, note: "Intended for research and educational use under Ai2's Responsible Use Guidelines. Military, surveillance and extractive-industry uses are prohibited." }
+io: { in: [structured], out: [structured] }
+params: { total: 0.142 }
+weightsSizeGB: 6.6
+hardware:
+  platforms: [cuda, cpu]
+  minVramGB: 6
+  note: "One GPU for inference; about 6 GB for a 40 km region and about 128 GiB for a 1,000 km region. Also runs slowly on CPU. Needs 394 GB of terrain and land-surface layers."
+links:
+  repo: https://github.com/allenai/Vernier
+  weights: https://huggingface.co/allenai/vernier
+  paper: https://arxiv.org/abs/2611.39922
+benchmarks:
+  - { name: Wind speed error reduction vs HRRR, score: 59, unit: "%", setting: "Vernier-Prob ensemble mean, held-out stations, Jan to Sep 2026", selfReported: true, source: https://huggingface.co/allenai/vernier }
+  - { name: Temperature error reduction vs HRRR, score: 26, unit: "%", setting: "Vernier-Prob ensemble mean, held-out stations, Jan to Sep 2026", selfReported: true, source: https://huggingface.co/allenai/vernier }
+strengths:
+  - 100 m surface weather from a free public forecast
+  - Ensemble variant for uncertainty
+  - "Training data, benchmark and code released with the weights"
+limitations:
+  - Only the HRRR domain (continental US and nearby) and only HRRR as input
+  - Not for safety-critical or operational decisions without independent validation
+  - Strong winds are underestimated; larger errors at extremes and where stations are sparse
+  - Research-oriented licence
+notes: Input and output are gridded weather fields. params.total is the largest checkpoint; weightsSizeGB covers all six checkpoints.
+tags: [weather, downscaling, earth-science, wind, hrrr]
+lastChecked: 2026-12-11

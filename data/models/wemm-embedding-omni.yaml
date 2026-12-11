@@ -1,0 +1,44 @@
+id: wemm-embedding-omni
+name: WeMM-Embedding-Omni
+org: Tencent
+released: 2026-12-07
+dateSource: huggingface
+summary: Open omnimodal embedding family from WeChat (0.9B to 35B-A3B). Text, images, visual documents, audio and video share one vector space, with Matryoshka dimensions. Apache-2.0.
+description: |
+  Each model maps text, images, visual documents, audio and video into a shared vector space, can encode a video
+  together with its soundtrack and accepts inputs that interleave modalities. The embedding is the normalised
+  final hidden state of a dedicated embedding token. The 9B model gives 4,096 dimensions with Matryoshka sizes
+  down to 64. Works with Sentence Transformers 5.7 and Transformers 5.11 (trust_remote_code). FP8 and GGUF builds
+  exist for every size. A technical report is on arXiv.
+tasks: [embeddings]
+architecture: transformer
+access: open-weights
+license: { id: Apache-2.0, commercial: yes, note: "Third-party components keep their own licences." }
+io: { in: [text, image, video, audio], out: [embedding] }
+params: { total: 9 }
+hardware: { platforms: [cuda, cpu], note: "CUDA PyTorch stack with TorchVision and TorchAudio. GGUF and FP8 builds for all sizes." }
+variants:
+  - { name: WeMM-Embedding-Omni-0.9B, params: 0.9, weights: https://huggingface.co/tencent/WeMM-Embedding-Omni-0.9B }
+  - { name: WeMM-Embedding-Omni-3B, params: 3, weights: https://huggingface.co/tencent/WeMM-Embedding-Omni-3B }
+  - { name: WeMM-Embedding-Omni-5B, params: 5, weights: https://huggingface.co/tencent/WeMM-Embedding-Omni-5B }
+  - { name: WeMM-Embedding-Omni-9B, params: 9, weights: https://huggingface.co/tencent/WeMM-Embedding-Omni-9B }
+  - { name: WeMM-Embedding-Omni-35B-A3B, params: 35, weights: https://huggingface.co/tencent/WeMM-Embedding-Omni-35B-A3B, note: MoE with 3B active. }
+links:
+  weights: https://huggingface.co/tencent/WeMM-Embedding-Omni-9B
+  repo: https://github.com/Tencent/WeMM-Embedding
+  paper: https://arxiv.org/abs/2612.15097
+benchmarks:
+  - { name: MAEB, score: 67.0, setting: 9B, selfReported: true, source: https://huggingface.co/tencent/WeMM-Embedding-Omni-9B }
+  - { name: MVEB-TV, score: 67.5, setting: 9B, selfReported: true, source: https://huggingface.co/tencent/WeMM-Embedding-Omni-9B }
+  - { name: MIEB-lite, score: 72.9, setting: 9B, selfReported: true, source: https://huggingface.co/tencent/WeMM-Embedding-Omni-9B }
+  - { name: MMTEB retrieval, score: 75.8, setting: 9B, selfReported: true, source: https://huggingface.co/tencent/WeMM-Embedding-Omni-9B }
+strengths:
+  - One index for text, images, documents, audio and video
+  - Wide size range with quantised builds
+  - Matryoshka dimensions from 64 up
+limitations:
+  - Very new; only vendor benchmarks so far
+  - Needs trust_remote_code
+  - The larger sizes are heavy for an embedding model
+tags: [tencent, wechat, multimodal-embedding, mrl]
+lastChecked: 2026-12-11

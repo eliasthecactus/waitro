@@ -1,0 +1,38 @@
+id: blip-3d
+name: BLIP-3D
+org: University of Washington / Salesforce AI Research
+released: 2026-12-07
+dateSource: huggingface
+summary: One 3D generator for text, a single image or 2-4 unposed views. Outputs assets with full PBR materials; training recipe and data are open. Non-commercial weights.
+description: |
+  Three cascaded O-Voxel rectified-flow transformers (structure 64³, geometry 512³, PBR material 512³) conditioned on
+  frozen Qwen3-VL-2B and DINOv3 features with hashed view codes, so the same model accepts a text prompt, one image or
+  two to four images without camera poses. It can also retexture an existing mesh with PBR materials (base colour,
+  metallic, roughness, normal). The authors release the training recipe and the BLIP-3D-data dataset alongside the
+  weights. On their blip3d-test200 benchmark it beats TRELLIS.2 on geometry and material metrics.
+tasks: [3d-generation]
+architecture: diffusion
+access: open-weights
+license: { id: CC-BY-NC-4.0, commercial: no }
+io: { in: [text, image], out: [3d] }
+weightsSizeGB: 20.2
+hardware: { platforms: [cuda], note: "VRAM needs not stated on the model card. O-Voxel VAE decoders, Qwen3-VL-2B and DINOv3 are downloaded separately." }
+links:
+  weights: https://huggingface.co/weikaih/BLIP-3D
+  repo: https://github.com/SalesforceAIResearch/BLIP-3D
+  paper: https://arxiv.org/abs/2612.04855
+benchmarks:
+  - { name: Image-to-3D geometry F-score@0.01, score: 0.654, setting: "blip3d-test200; TRELLIS.2 0.624", selfReported: true, source: https://huggingface.co/weikaih/BLIP-3D }
+  - { name: Image-to-3D human preference, score: 60.0, unit: "%", setting: "blip3d-test200; best open baseline Hunyuan3D 2.1 21.6%", selfReported: true, source: https://huggingface.co/weikaih/BLIP-3D }
+  - { name: Text-to-3D human preference, score: 66.8, unit: "%", setting: "blip3d-test200; best open baseline 14.4%", selfReported: true, source: https://huggingface.co/weikaih/BLIP-3D }
+strengths:
+  - Text, single-image and multi-view input in one model
+  - Full PBR materials and mesh retexturing
+  - Open training recipe and dataset
+limitations:
+  - CC BY-NC 4.0, no commercial use
+  - Benchmark is the authors' own 200-item test set
+  - Hardware requirements not documented on the model card
+  - Very new (Dec 2026)
+tags: [text-to-3d, image-to-3d, multi-view, pbr, o-voxel]
+lastChecked: 2026-12-11

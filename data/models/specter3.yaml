@@ -1,0 +1,38 @@
+id: specter3
+name: SPECTER3
+org: Ai2
+released: 2026-12-04
+dateSource: huggingface
+summary: Embedding models for scientific papers and patents, successor to SPECTER2. Four sizes from 270M to 4B, including a late-interaction model. English only, Apache-2.0.
+description: |
+  Bi-encoders for retrieval in scientific research, trained on scientific and patent data from Semantic Scholar,
+  Asta logs and external datasets, with labels from a ranking model. Three dense models (small 270M, base 0.6B,
+  large 4B) give one vector per text with Matryoshka sizes; SPECTER3-late gives one 128-dim vector per token and
+  scores with MaxSim. The dense models were trained on inputs up to 4,096 tokens and read whole papers up to 32K
+  tokens; the late model handles up to 8,192. Each is fine-tuned from an existing embedding model
+  (harrier-oss-v1, Octen-Embedding-4B, pplx-embed-v2-late). Ai2 releases models, data, evaluation results and code.
+tasks: [embeddings]
+architecture: transformer
+access: open-weights
+license: { id: Apache-2.0, commercial: yes, note: "Ai2 states it is intended for research and educational use under its Responsible Use Guidelines." }
+io: { in: [text], out: [embedding] }
+params: { total: 4 }
+contextTokens: 32000
+hardware: { platforms: [cuda, cpu] }
+variants:
+  - { name: SPECTER3-small, params: 0.27, weights: https://huggingface.co/allenai/specter3-small, note: "640 dims (Matryoshka 512, 256)." }
+  - { name: SPECTER3-base, params: 0.6, weights: https://huggingface.co/allenai/specter3-base }
+  - { name: SPECTER3-large, params: 4, weights: https://huggingface.co/allenai/specter3-large, note: "2,560 dims (Matryoshka 1,024, 512, 256)." }
+  - { name: SPECTER3-late, params: 0.6, weights: https://huggingface.co/allenai/specter3-late, note: "Late interaction, one 128-dim vector per token, up to 8,192 tokens." }
+links:
+  weights: https://huggingface.co/allenai/specter3-base
+strengths:
+  - Built for scientific and patent search
+  - Reads full papers (up to 32K tokens)
+  - Dense and late-interaction options
+limitations:
+  - English only
+  - Tuned for science; not a general-purpose embedder
+  - Benchmark numbers not copied here (see the cards)
+tags: [ai2, scientific, retrieval, late-interaction]
+lastChecked: 2026-12-11

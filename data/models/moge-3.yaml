@@ -1,0 +1,31 @@
+id: moge-3
+name: MoGe-3
+org: Microsoft
+released: 2026-08-18
+dateSource: github
+summary: Monocular geometry from one image in one pass. Metric point map, metric depth, normals and camera FOV, with finer point-map detail than MoGe-2. Non-commercial weights.
+description: |
+  Third version of MoGe (paper title: Fine-Detail Monocular Geometry Estimation with Self-Guided Sparse Volumetric
+  Refinement). It predicts metric-scale point maps, depth maps, normal maps and the field of view from a single
+  open-domain image, and adds a sparse refinement step for fine-grained geometry. Works at flexible resolutions and
+  aspect ratios from 2:1 to 1:2; the true FOV can be supplied to improve accuracy. Two checkpoints: ViT-g (1.25B)
+  and ViT-L (370M). The official weights moved to the microsoft Hugging Face organisation on 11.12.2026.
+tasks: [depth-estimation]
+architecture: transformer
+access: open-weights
+license: { id: CC-BY-NC-SA-4.0, commercial: no, note: "Weights are CC BY-NC-SA 4.0 (non-commercial, share-alike). Code is MIT, DINOv2 modules Apache-2.0." }
+io: { in: [image], out: [depth, 3d] }
+params: { total: 1.25 }
+weightsSizeGB: 5
+hardware: { platforms: [cuda], note: "Linux or Windows with CUDA; macOS is not supported because MoGe-3 depends on FlexGEMM (Triton). VRAM needs not stated." }
+variants:
+  - { name: ViT-g, params: 1.25, weights: https://huggingface.co/microsoft/moge-3-vitg }
+  - { name: ViT-L, params: 0.37, weights: https://huggingface.co/microsoft/moge-3-vitl }
+links:
+  weights: https://huggingface.co/microsoft/moge-3-vitg
+  repo: https://github.com/microsoft/MoGe
+  homepage: https://microsoft.github.io/MoGe-3/
+strengths: ["Depth, point map, normals and FOV from one forward pass", Metric scale, Finer geometric detail than MoGe-2]
+limitations: [Non-commercial share-alike weights, No macOS support, Single image only; no multi-view or video consistency]
+tags: [monocular-depth, point-map, normals, metric-depth]
+lastChecked: 2026-12-11

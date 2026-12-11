@@ -25,5 +25,9 @@ links:
   pricing: https://www.alibabacloud.com/help/en/model-studio/wan3-0-video-prime
 strengths: [Many reference types in one call, Up to 30 s per clip, Native dialogue and sound, Video editing and extension in the same model]
 limitations: [API only, No published benchmarks, "Alibaba does not document how much faster Prime is for video"]
+betterOptions:
+  - id: happywan
+    why: Newer Alibaba video model with clips up to 45 s instead of 30 s at the same list price per second.
+    aspects: [quality]
 tags: [alibaba, wan, video]
 lastChecked: 2026-11-29

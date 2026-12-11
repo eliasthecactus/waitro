@@ -1,0 +1,37 @@
+id: bonsai-2-5-27b
+name: Ternary Bonsai 2.5 27B
+org: PrismML
+released: 2026-11-24
+dateSource: huggingface
+summary: Agent-focused update of PrismML's ternary Qwen3.8-27B. Still 5.93 GB at 1.76 bits per weight, now close to FP16 on tool calling and at 90% of it on agentic coding.
+description: |
+  Bonsai 2.5 keeps the ternary weight format and Qwen3.8-27B hybrid-attention architecture of Bonsai 2 and retargets the
+  model at long, tool-driven work. PrismML reports an average of 77.2 over five tool-calling benchmarks against 77.7 for
+  the FP16 model, and 90% of FP16 on agentic coding, up from 63% for Bonsai 2. New MTP variants add a draft head that
+  speeds up decoding 1.5 to 1.8 times on NVIDIA GPUs. It takes text and images (the vision tower is an optional mmproj
+  file), has a 262K context and reasoning efforts xhigh (default) or medium. It ships as GGUF for llama.cpp in three
+  packings (Q2_0 for stock llama.cpp, PTQ1_0 and PQ2_0 for PrismML's fork) and as an MLX export.
+tasks: [agents, coding, chat, on-device-llm, image-understanding]
+architecture: transformer
+access: open-weights
+license: { id: Apache-2.0, commercial: yes }
+io: { in: [text, image], out: [text, code] }
+params: { total: 27.36 }
+contextTokens: 262144
+weightsSizeGB: 5.93
+hardware: { platforms: [cuda, apple-silicon, cpu], note: "llama.cpp on CUDA, Metal and CPU, plus MLX. The smallest packing (PTQ1_0, 5.93 GB) needs PrismML's llama.cpp fork until it is merged upstream; Q2_0 runs on stock llama.cpp." }
+links:
+  weights: https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF
+  repo: https://github.com/PrismML-Eng/Bonsai-demo
+  paper: https://github.com/PrismML-Eng/Bonsai-demo/blob/main/bonsai-2-5-27b-whitepaper.pdf
+  homepage: https://prismml.com
+benchmarks:
+  - { name: SWE-bench Verified, score: 75.6, unit: "%", selfReported: true, source: https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF }
+  - { name: Terminal-Bench 2.1, score: 60.1, unit: "%", selfReported: true, source: https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF }
+  - { name: DeepSWE, score: 27.0, unit: "%", selfReported: true, source: https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF }
+  - { name: Tool-calling average, score: 77.2, setting: "mean of tau2-Bench, tau3-Bench, BFCL v3, BFCL v4 and AppWorld; FP16 scores 77.7", selfReported: true, source: https://huggingface.co/prism-ml/Ternary-Bonsai-2.5-27B-GGUF }
+strengths: ["About 9x smaller than the FP16 model (5.93 GB vs 53.8 GB)", "Tool calling on par with full precision, per PrismML", "Large gain over Bonsai 2 on agentic coding (SWE-bench Verified 60.8 to 75.6, DeepSWE 0 to 27.0)", Apache-2.0, Runs on stock llama.cpp in the Q2_0 packing, Optional MTP draft head for faster decoding]
+limitations: ["Still about 10% behind FP16 on agentic coding and 2 points behind on general benchmarks, per PrismML", The smallest and fastest packings need PrismML's llama.cpp fork, "All scores are PrismML's own", "A compressed version of Qwen3.8-27B, not a new base model"]
+notes: "Released a day before the 2026-11-25 window of this sweep; added because it was missing. Date is the Hugging Face repository date."
+tags: [prismml, bonsai, ternary, gguf, llama-cpp, agents, qwen]
+lastChecked: 2026-12-11

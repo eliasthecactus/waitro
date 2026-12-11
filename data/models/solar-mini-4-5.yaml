@@ -1,0 +1,37 @@
+id: solar-mini-4-5
+name: Solar Mini 4.5
+org: Upstage
+released: 2026-12-03
+dateSource: vendor
+summary: Upstage's compact agent model, a 34B MoE with 3B active, 512K context and 128K output, for English, Korean and Japanese. Very cheap API; replaces Solar Mini 4.
+description: |
+  Went from preview (23.11.2026) to general availability on 03.12.2026 as solar-mini-4-5-261203. Upstage calls it
+  a major step up in agentic performance over Solar Mini 4. Supports chat, reasoning (reasoning_effort, with
+  "minimal" or "none" to switch it off), structured outputs and tool calling. Training data cut-off August 2026.
+  The solar-mini-4 aliases now point to it and Solar Mini 4 is retired on 30.12.2026. Available on the Upstage
+  Console, OpenRouter and on-premises.
+tasks: [agents, chat, reasoning]
+architecture: moe-transformer
+access: api
+license: { id: Proprietary, commercial: yes }
+io: { in: [text], out: [text, code] }
+params: { total: 34, active: 3 }
+contextTokens: 512000
+maxOutputTokens: 128000
+pricing: { inputPerM: 0.10, outputPerM: 0.40, cachedInputPerM: 0.01, note: "List price, excl. 10% VAT. Promotion: 0.01 in / 0.04 out until 16.12.2026, then 0.05 in / 0.20 out with no end date stated.", source: https://www.upstage.ai/pricing }
+hardware: { platforms: [api] }
+links:
+  docs: https://console.upstage.ai/docs/models/solar-mini-4-5
+  pricing: https://www.upstage.ai/pricing
+  homepage: https://console.upstage.ai/docs/models/history
+strengths:
+  - Among the cheapest agent-capable API models
+  - 512K context and 128K output
+  - Full Korean and Japanese support
+  - Upstage says API data is not used for training
+limitations:
+  - Text only
+  - No benchmark numbers published in the docs
+  - No open weights
+tags: [upstage, solar, korean, moe]
+lastChecked: 2026-12-11

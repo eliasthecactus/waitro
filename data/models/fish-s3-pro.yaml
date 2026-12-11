@@ -1,0 +1,44 @@
+id: fish-s3-pro
+name: Fish Audio S3 Pro
+org: Fish Audio
+released: 2026-12-02
+dateSource: vendor
+summary: Fish Audio's main text-to-speech model for voice agents. 68 languages, instant voice cloning, inline direction tags and about 40 ms server-side time to first audio.
+description: |
+  S3 Pro shares its architecture with Drama 3 and replaces S2.1 Pro as the recommended model. Delivery is directed
+  with bracket tags such as [warm, reassuring] and paired tags such as <whisper>...</whisper>; one request can hold
+  a multi-speaker dialogue. Numbers, dates, symbols and e-mail addresses are read by sentence context in 11 core
+  languages. A latency setting chooses between low and balanced. s3-pro-free is the same model at no cost for
+  testing, with fair-use limits and without the low-latency setting. The old s1 model is retired on 2026-12-31 in
+  favour of s3-pro.
+tasks: [text-to-speech, voice-cloning]
+architecture: other
+access: api
+license: { id: Proprietary, commercial: yes }
+io: { in: [text, audio], out: [audio] }
+pricing: { note: "15.00 USD per million UTF-8 bytes (about 12 hours of English speech), same as S2.1 Pro. s3-pro-free is free with fair-use limits.", source: https://docs.fish.audio/developer-guide/getting-started/changelog }
+hardware: { platforms: [api] }
+variants:
+  - { name: s3-pro, note: Paid; latency guarantees and zero data retention only with an enterprise agreement }
+  - { name: s3-pro-free, note: "Free for testing and development, fair-use limits" }
+links:
+  homepage: https://fish.audio/blog/fish-audio-s3-pro/
+  docs: https://docs.fish.audio/developer-guide/models-pricing/models/s3-pro
+  pricing: https://docs.fish.audio/developer-guide/models-pricing/pricing-and-rate-limits
+benchmarks:
+  - { name: Artificial Analysis Pronunciation Robustness, score: 95.8, unit: "%", selfReported: true, source: https://fish.audio/blog/fish-audio-s3-pro/ }
+  - { name: Artificial Analysis Speech Arena Elo, score: 1342, setting: "After more than 1,000 votes, tied for ranks 1 to 4", selfReported: true, source: https://fish.audio/blog/fish-audio-s3-pro/ }
+  - { name: Time to first audio, score: 80, unit: ms, setting: "Low latency setting, measured from US West over the internet, median of 60 requests", lowerIsBetter: true, selfReported: true, source: https://fish.audio/blog/fish-audio-s3-pro/ }
+strengths:
+  - "Reads numbers, codes, e-mail addresses and names correctly more often than S2.1 Pro"
+  - Very low time to first audio
+  - 68 languages with instant voice cloning
+  - Free variant for development
+limitations:
+  - API only; no open weights
+  - Context-aware text normalisation covers 11 languages only
+  - Only 11 of the 68 languages are at the native tier
+  - Fish Audio still recommends Drama 3 for audiobooks and character voices
+  - Benchmarks are reported by Fish Audio
+tags: [fish-audio, tts, voice-agent, cloning]
+lastChecked: 2026-12-11

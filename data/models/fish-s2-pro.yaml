@@ -16,5 +16,9 @@ links:
   repo: https://github.com/fishaudio/fish-speech
 strengths: [Very natural, Emotion tags, Many languages]
 limitations: [Non-commercial weights]
+betterOptions:
+  - id: fish-s3-pro
+    why: "Fish Audio's recommended API model since 2026-12-02: better pronunciation of numbers, codes and names and lower latency. API only, so S2 Pro stays the choice for open weights."
+    aspects: [quality, speed]
 tags: [tts, cloning]
 lastChecked: 2026-11-08

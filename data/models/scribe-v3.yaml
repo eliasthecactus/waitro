@@ -21,6 +21,7 @@ hardware: { platforms: [api] }
 variants:
   - { name: Scribe v3, note: Recorded audio }
   - { name: Scribe v3 Live, note: "Realtime, streaming diarization and turn detection" }
+  - { name: Scribe v3 Live Medical, note: "scribe_v3_live_medical, tuned for drug names, dosages and diagnoses; in ElevenAgents since 2026-11-23 and realtime translation since 2026-12-07" }
 links:
   homepage: https://elevenlabs.io/blog/scribe-v3
   docs: https://elevenlabs.io/docs/eleven-api/guides/cookbooks/speech-to-text
@@ -30,4 +31,4 @@ benchmarks:
 strengths: [Over 100 languages, Diarization in realtime, "Keyterm prompting (up to 1,000 terms)", Data residency and zero-retention options]
 limitations: [API only, "Most comparisons are against ElevenLabs' own older models", "AssemblyAI reports lower diarization and code-switching error than Scribe v3 on its own tests"]
 tags: [elevenlabs, transcription, realtime]
-lastChecked: 2026-11-29
+lastChecked: 2026-12-11

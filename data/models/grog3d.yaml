@@ -1,0 +1,41 @@
+id: grog3d
+name: Grog3D
+org: Meta
+released: 2026-11-26
+dateSource: huggingface
+summary: Turns one or a few unposed photos of a scene into a complete, optionally textured mesh by grounding TRELLIS.2 in VGGT-Ω points. Research licence only.
+description: |
+  Grog3D conditions a voxel-based 3D generator (TRELLIS.2) on the points and cameras predicted by a feed-forward
+  reconstructor (VGGT-Ω) through a point-to-voxel encoder. Visible surfaces follow the reconstructed points and the
+  generator fills in what the cameras did not see. Three flow-matching transformers of 1.35B parameters each (sparse
+  structure, geometry, texture) sample in 12 Euler steps; the frozen TRELLIS.2 decoders extract a mesh (.ply) and,
+  optionally, a PBR-textured .glb. Trained only on synthetic data. The authors report the best F1 on SCRREAM,
+  ScanNet++ and Tanks & Temples for sparse multi-view reconstruction.
+tasks: [3d-generation]
+architecture: diffusion
+access: open-weights
+license: { id: FAIR-Noncommercial-Research, commercial: no, note: "Grog3D flows and the bundled VGGT-Ω are under the FAIR Noncommercial Research License; DINOv3 has its own licence, TRELLIS.2 parts are MIT." }
+io: { in: [image, video], out: [3d] }
+params: { total: 4.05 }
+weightsSizeGB: 24.8
+hardware:
+  platforms: [cuda]
+  minVramGB: 48
+  note: "Linux x86_64 with an NVIDIA GPU of at least 48 GB (tested on H100, per the repo)."
+links:
+  weights: https://huggingface.co/facebook/grog3d
+  repo: https://github.com/facebookresearch/grog3d
+  homepage: https://chinmay0301.github.io/grog3d/
+  demo: https://huggingface.co/spaces/facebook/grog3d
+strengths:
+  - Complete scene meshes from as few as one to four unposed views
+  - Fills unseen regions instead of leaving holes
+  - Optional PBR textures
+limitations:
+  - Non-commercial research licence
+  - Needs a 48 GB GPU
+  - Paper link was still a placeholder on the model card on 11.12.2026
+  - Very new (Nov 2026); results not independently reproduced
+notes: params.total is the three 1.35B flow models together; the bundled VGGT-Ω (1B) and DINOv3 encoders are extra.
+tags: [scene-reconstruction, sparse-view, mesh, trellis, vggt]
+lastChecked: 2026-12-11
