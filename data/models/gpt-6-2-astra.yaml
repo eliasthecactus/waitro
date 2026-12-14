@@ -20,6 +20,10 @@ links:
   pricing: https://developers.openai.com/api/docs/pricing
 strengths: ["Frontier capability for professional work, science and cyber", "OpenAI: 5.2 points above GPT-6 Astra (max) on Agents' Last Exam at xhigh, at under half the cost per task", "OpenAI: 22 points above GPT-6 Astra on ExploitBench Internal Port", "1.05M-token context with 128K output", "20% cheaper per token than GPT-6 Astra"]
 limitations: [API only, Expensive, "Tighter safeguards on higher-risk cyber help also block some legitimate vulnerability research", "Reasoning effort none is rejected"]
+betterOptions:
+  - id: gpt-6-3-astra
+    why: Same token prices, higher scores on OpenAI's coding and professional-work benchmarks, native audio and video input and 25% faster serving, per OpenAI.
+    aspects: [quality, speed, modalities]
 notes: "API ID gpt-6.2-astra. Knowledge cutoff 2026-05-18. OpenAI's benchmark charts are images, so only the relative claims from the launch post are listed. First OpenAI release to reach the High threshold for AI self-improvement. Launch post: https://community.openai.com/t/gpt-6-2-astra-and-sol-are-now-available/1417531"
 tags: [openai, frontier]
 lastChecked: 2026-11-19

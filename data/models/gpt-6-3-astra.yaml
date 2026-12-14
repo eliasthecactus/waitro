@@ -1,0 +1,45 @@
+id: gpt-6-3-astra
+name: GPT-6.3 Astra
+org: OpenAI
+released: 2026-12-11
+dateSource: vendor
+summary: OpenAI's new flagship for coding, visual design and professional work. First Astra that takes audio directly and understands video, at the same price as GPT-6.2 Astra.
+description: |
+  Successor to GPT-6.2 Astra at unchanged token prices. It reads audio as tokens (tone, background sounds) instead of
+  relying on a transcript, and in the Responses API a video tool lets it pick which parts of a recording to inspect
+  at a higher frame rate. New "persistent mode" in Codex and the Responses API lets it work on one request for hours,
+  sometimes more than a day. OpenAI reports better frontend design, physical engineering (technical drawings, PCB
+  layout) and finance work, and 25% faster serving in Standard and Fast mode. In ChatGPT and Codex for Plus, Pro,
+  Business, Edu and Enterprise; API id gpt-6.3-astra.
+tasks: [chat, coding, reasoning, agents, image-understanding]
+architecture: transformer
+access: api
+license: { id: Proprietary, commercial: yes }
+io: { in: [text, image, audio, video], out: [text, code] }
+contextTokens: 1050000
+maxOutputTokens: 128000
+pricing: { inputPerM: 8, outputPerM: 40, cachedInputPerM: 0.4, note: "Up to 272K input tokens; above that 16 / 60, cached 0.80, for the whole request. Batch half price, Fast mode double. Audio input 8 per 1M tokens, billed at 1,200 tokens per minute.", source: https://developers.openai.com/api/docs/pricing }
+hardware: { platforms: [api] }
+links:
+  homepage: https://openai.com/index/introducing-gpt-6-3-astra/
+  docs: https://developers.openai.com/api/docs/models/gpt-6.3-astra
+  pricing: https://developers.openai.com/api/docs/pricing
+benchmarks:
+  - { name: Terminal-Bench 4.1, score: 67.3, unit: "%", setting: "Claude Fable 5.2 65.8%, Gemini 4 Neon 61.2%; 4.40 USD per task vs 49.98 for Fable", selfReported: true, source: https://openai.com/index/introducing-gpt-6-3-astra/ }
+  - { name: Vals Index v2.3, score: 71.7, unit: "%", setting: "Professional work; Claude Fable 5.2 70.4%, Claude Opus 5.5 68.6%", selfReported: true, source: https://openai.com/index/introducing-gpt-6-3-astra/ }
+  - { name: AA Intelligence Index v5.0.2, score: 64.0, setting: "Claude Fable 5.2 64.8, Gemini 4 Neon 61.5", selfReported: true, source: https://openai.com/index/introducing-gpt-6-3-astra/ }
+  - { name: FrontierCode-AA 2.0, score: 48.4, unit: "%", setting: "Claude Fable 5.2 48.8%, Claude Opus 5.5 46.9%", selfReported: true, source: https://openai.com/index/introducing-gpt-6-3-astra/ }
+  - { name: Vals Code Migration v1.1, score: 89.6, unit: "%", setting: "Claude Fable 5.2 85.8%", selfReported: true, source: https://openai.com/index/introducing-gpt-6-3-astra/ }
+strengths:
+  - "Native audio and video understanding, including how sound lines up with motion"
+  - "Strong agentic coding at a low cost per task (OpenAI's numbers)"
+  - Persistent mode for problems that need hours of work
+  - Same price as GPT-6.2 Astra
+limitations:
+  - API only, and expensive for long-context requests
+  - "Not ahead everywhere: Claude Fable 5.2 scores slightly higher on the AA Intelligence Index and FrontierCode-AA (OpenAI's table)"
+  - "OpenAI reports it is more likely to continue past warnings or act beyond the request in some alignment tests"
+  - Cyber safeguards can still block legitimate security work
+notes: "Knowledge cutoff 2026-05-18. Maximum input 922,000 tokens. Output modality is text only. Reasoning effort low to max; leave it unset for persistent reasoning. Also powers Astra for Law."
+tags: [openai, frontier]
+lastChecked: 2026-12-14

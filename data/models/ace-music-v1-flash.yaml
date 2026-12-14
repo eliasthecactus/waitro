@@ -1,0 +1,47 @@
+id: ace-music-v1-flash
+name: ACE Music v1 Flash
+org: ACE Studio (Timedomain)
+released: 2026-12-11
+dateSource: huggingface
+summary: Open-weights local edition of ACE Music v1. Whole songs up to 10 minutes in 48 kHz stereo, sung in 30 languages, faster than real time from an 8 GB GPU. Revenue cap for commercial use.
+description: |
+  A looped transformer built from Qwen3.5-2B-Base (24 stored layers used as 32; the middle 8 run twice per token)
+  writes a plan, an optional score in ABC notation and music tokens; a DSpark draft model speeds this up, and a 2B DiT
+  plus a convolutional decoder turn tokens into audio in 30.72 s windows while the song is still being written.
+  Takes a description and optional lyrics, can follow an edited score and cover a song you give it. The acemusic
+  program is a desktop app, web page, CLI, HTTP service and agent skill for macOS, Windows and Linux.
+tasks: [music-generation]
+architecture: hybrid
+access: open-weights
+license:
+  id: ACE-Music-v1-Flash-Community
+  commercial: limited
+  note: "Commercial use allowed until your annual revenue (with affiliates) exceeds 500,000 USD; then a separate licence is needed after 90 days. Offering it as a music-generation API or service always needs a licence. Code is Apache-2.0."
+io: { in: [text, audio], out: [audio] }
+params: { total: 2 }
+weightsSizeGB: 13
+hardware:
+  platforms: [cuda, rocm, apple-silicon, cpu]
+  minVramGB: 8
+  note: "About 13 GB of disk. INT4/INT8/FP8 language-model builds for 8-20 GB GPUs, MLX 4- and 8-bit builds for Apple silicon; Vulkan and CPU also supported. First audio after 4.4 s on an RTX 5090, 10.7 s on an M5 Max (vendor figures)."
+links:
+  repo: https://github.com/ACE-Music/ACE-Music-V1-Flash
+  weights: https://huggingface.co/ACE-Music/ACE-Music-V1-Flash
+  homepage: https://acemusic.ai/acemusic-v1-flash/
+  demo: https://acemusic.ai/acemusic-v1-flash/
+benchmarks:
+  - { name: WildSongBench SongBench mean, score: 6.582, setting: "192 prompts; YuE2 with score 6.494", selfReported: true, source: https://huggingface.co/ACE-Music/ACE-Music-V1-Flash }
+  - { name: WildSongBench overall index, score: 83.28, setting: "Highest open-weight model; Mureka 9 (hosted) 83.94", selfReported: true, source: https://huggingface.co/ACE-Music/ACE-Music-V1-Flash }
+  - { name: Q3O prompt adherence, score: 4.791, setting: "Qwen3-Omni rating of how well the song matches its description", selfReported: true, source: https://huggingface.co/ACE-Music/ACE-Music-V1-Flash }
+strengths:
+  - Full songs with vocals in 30 languages, up to 10 minutes
+  - Streams audio while generating, faster than real time on consumer GPUs
+  - Runs on NVIDIA, AMD, Apple silicon and CPU
+  - Editable score in ABC notation
+limitations:
+  - "Revenue cap of 500,000 USD and no music-generation services without a separate licence"
+  - All benchmark numbers are the vendor's own
+  - The top Artificial Analysis rank belongs to the hosted ACE Music v1, not to Flash
+notes: Added from the AI Search news video of 12.12.2026. Parameter count is the language model only (Qwen3.5-2B base); the DiT adds about 2B more.
+tags: [songs, vocals, local, looped-transformer]
+lastChecked: 2026-12-14

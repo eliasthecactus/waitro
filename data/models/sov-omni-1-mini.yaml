@@ -1,0 +1,41 @@
+id: sov-omni-1-mini
+name: SOV-Omni-1-Mini
+org: Salesforce
+released: 2026-11-30
+dateSource: huggingface
+summary: Open 31B audio-native language model for voice agents. Hears speech directly without a transcript and answers with text or tool calls. Apache-2.0, English only.
+description: |
+  A Whisper large-v3-turbo encoder (with LoRA) and a small projector feed audio embeddings into Gemma 4 31B, whose
+  weights were frozen during audio training so its text behaviour is kept. Trained in simulated customer-service
+  environments for multi-step tasks, spelled-out identifiers and accented English. A companion reasoning router
+  decides per turn whether the model should think first. Output is text or tool calls, so a separate TTS model is
+  needed to speak. Runs in vLLM or Transformers.
+tasks: [agents, chat, speech-to-text]
+architecture: transformer
+access: open-weights
+license: { id: Apache-2.0, commercial: yes, note: "Built on Gemma 4 31B and Whisper large-v3-turbo." }
+io: { in: [audio, text], out: [text, structured] }
+params: { total: 31.4 }
+contextTokens: 32000
+weightsSizeGB: 62.8
+hardware: { platforms: [cuda], minVramGB: 80, note: "BF16 weights fit one 80 GB H100 or H200 with room for 32k context." }
+links:
+  weights: https://huggingface.co/salesforce-sovereign-intelligence/SOV-Omni-1-Mini
+  homepage: https://huggingface.co/blog/salesforce-sovereign-intelligence/sov-omni-1-mini
+benchmarks:
+  - { name: τ-Voice Pass^1, score: 72.9, unit: "%", setting: "Voice-agent task completion; first among open-weight models", selfReported: true, source: https://huggingface.co/salesforce-sovereign-intelligence/SOV-Omni-1-Mini }
+  - { name: Big Bench Audio, score: 97.0, unit: "%", setting: Reasoning over spoken questions, selfReported: true, source: https://huggingface.co/salesforce-sovereign-intelligence/SOV-Omni-1-Mini }
+  - { name: VoiceBench, score: 90.6, setting: Spoken instruction following and safety, selfReported: true, source: https://huggingface.co/salesforce-sovereign-intelligence/SOV-Omni-1-Mini }
+  - { name: Audio MultiChallenge, score: 59.69, setting: "Multi-turn conversation from audio, ± 4.13", selfReported: true, source: https://huggingface.co/salesforce-sovereign-intelligence/SOV-Omni-1-Mini }
+strengths:
+  - Tool calling straight from speech
+  - Handles spelled-out emails, IDs and corrections
+  - Apache-2.0 and self-hostable
+limitations:
+  - English only
+  - Needs an 80 GB GPU
+  - Text output only; pair it with a TTS model to speak
+  - 32k context limits long conversations
+notes: Added from the AI Search news video of 12.12.2026.
+tags: [salesforce, voice-agents, tool-calling, gemma]
+lastChecked: 2026-12-14

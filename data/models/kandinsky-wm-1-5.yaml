@@ -1,0 +1,35 @@
+id: kandinsky-wm-1-5
+name: Kandinsky WM 1.5
+org: Kandinsky Lab
+released: 2026-12-01
+dateSource: huggingface
+summary: Open world models for autonomous driving that generate synthetic dashcam video, with timed prompts, camera control, live steering and generation between two frames.
+description: |
+  Adapts the video backbone of Kandinsky 6.0 Video Lite (latent video diffusion transformer, HunyuanVideo VAE, Qwen
+  and CLIP text encoders) to road scenes, including manoeuvres and collisions in different weather and light.
+  Four checkpoints in one repository: Base AV (image-to-video and continuation with prompts per time window), UCPE
+  (calibrated camera trajectory), AR (autoregressive continuation in 16-frame windows, steerable from the keyboard)
+  and Multireference (first-to-last frame along a camera path). Short clips are about 5 s at 768x512 and 24 fps.
+  Meant for Physical AI research, such as rare-scenario data for driving systems.
+tasks: [video-generation]
+architecture: diffusion
+access: open-weights
+license: { id: MIT, commercial: unknown, note: "The GitHub repository is MIT (adapted video autoencoders Apache-2.0); the weights repo names no licence, so check before commercial use." }
+io: { in: [text, image, video], out: [video] }
+weightsSizeGB: 78
+hardware: { platforms: [cuda], note: "Linux x86-64 with CUDA 12.8. Each checkpoint is about 8 GB plus a large text encoder; the real-time keyboard demo uses eight H100s at 768x432." }
+links:
+  repo: https://github.com/kandinskylab/kandinsky-wm-1.5
+  weights: https://huggingface.co/kandinskylab/Kandinsky-WM-1.5-AV
+  paper: https://arxiv.org/abs/2610.05608
+strengths:
+  - "Driving-specific: collisions, overtakes and bad weather"
+  - Prompts per time window and explicit camera trajectories
+  - MIT-licensed code
+limitations:
+  - "Research tool: short clips at 768x512"
+  - Real-time driving needs eight H100s
+  - No published benchmark numbers on the model card
+notes: Added from the AI Search news video of 12.12.2026. The weights repo carries no licence field; the licence is stated in the GitHub repository.
+tags: [world-model, autonomous-driving, camera-control, kandinsky]
+lastChecked: 2026-12-14

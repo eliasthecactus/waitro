@@ -7,8 +7,8 @@ surfaces: [cli, ide, desktop, cloud]
 os: [macos, linux, windows]
 openSource: true
 license: Apache-2.0
-models: OpenAI models. Sign in with a ChatGPT plan, or use an API key (extra setup). Since CLI 0.171.0 (20.11.2026) GPT-6.2 Sol is the default and GPT-6.2 Astra is available.
-modelIds: [gpt-6-2-sol, gpt-6-2-astra]
+models: OpenAI models. Sign in with a ChatGPT plan, or use an API key (extra setup). Since CLI 0.171.0 (20.11.2026) GPT-6.2 Sol is the default and GPT-6.2 Astra is available. GPT-6.3 Astra rolls out from 11.12.2026, with an optional persistent mode for long tasks.
+modelIds: [gpt-6-2-sol, gpt-6-3-astra, gpt-6-2-astra]
 pricing:
   summary: Included with ChatGPT Plus, Pro, Business, Edu and Enterprise, or pay per token with an OpenAI API key.
   source: https://github.com/openai/codex
@@ -25,4 +25,4 @@ links:
   homepage: https://openai.com/codex
 notes: "ChatGPT plan prices and Codex limits not checked yet (openai.com blocked automated reads). CLI is at 0.177.1 (11 Dec 2026); since 0.174.0 (4 Dec 2026) the terminal can start and resume Cloud chats (codex --cloud), and 0.175.0 adds codex exec --cloud for scripts."
 tags: [openai, terminal]
-lastChecked: 2026-12-11
+lastChecked: 2026-12-14
