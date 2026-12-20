@@ -1,0 +1,28 @@
+id: pocora
+name: PoCoRA
+org: gvrm.dev (naruya)
+status: announced
+statusNote: "The project page marks the generator and 'Generate from an image' as coming soon and its GitHub link (naruya/PoCoRA) returned 404 on 20.12.2026; only the .gvrm loader and engine plugins are public."
+summary: Turns a single image or a Gaussian-splatting scan into a rigged 3D avatar in one small .gvrm file that loads in common engines and on phones.
+description: |
+  PoCoRA (Portable and Super Compatible Realistic Avatars) produces Gaussian-splat avatars in which every splat
+  follows an ordinary skeleton. Input is a single image or a 3D Gaussian splatting model, for example a one-lap
+  Scaniverse scan of a person in A-pose. The output is one .gvrm file of about 3 MB (glTF-based, SPZ-compressed
+  splats). The open gvrm loader has plugins for three.js, PlayCanvas, Unity, Unreal and Blender, and the page says
+  it runs on phones as old as a Pixel 3.
+tasks: [3d-generation]
+access: none
+license: { id: unknown, commercial: unknown, note: "No licence published for the generator. The project page says the sample avatars are free for any use except offensive or harmful use." }
+io: { in: [image, 3d], out: [3d] }
+links:
+  homepage: https://gvrm.dev/pocora
+  repo: https://github.com/naruya/gvrm
+strengths:
+  - Small avatar files that run in many engines
+  - Works from a phone scan or a single image
+limitations:
+  - Generator not released
+  - No paper or quantitative results
+notes: Added from the AI Search news video of 19.12.2026. The repo link is the public loader, not the generator.
+tags: [avatar, gaussian-splatting, rigging, gvrm]
+lastChecked: 2026-12-20

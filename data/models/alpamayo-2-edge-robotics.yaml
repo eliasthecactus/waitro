@@ -9,7 +9,7 @@ description: |
   (2.44B backbone plus a 0.2B action expert). Given the front-camera frames of the episode so far and a goal, it
   predicts eight waypoints (metres forward, metres left, yaw) that a separate motion controller executes. One
   checkpoint serves two embodiments, which differ in goal type, waypoint spacing and pose history.
-tasks: [agents, image-understanding]
+tasks: [image-understanding, robotics]
 architecture: transformer
 access: open-weights
 license: { id: NVIDIA-OneWay-Noncommercial, commercial: no, note: Weights are for non-commercial academic research only. The code is Apache-2.0. }

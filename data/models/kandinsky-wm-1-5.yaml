@@ -11,7 +11,7 @@ description: |
   (calibrated camera trajectory), AR (autoregressive continuation in 16-frame windows, steerable from the keyboard)
   and Multireference (first-to-last frame along a camera path). Short clips are about 5 s at 768x512 and 24 fps.
   Meant for Physical AI research, such as rare-scenario data for driving systems.
-tasks: [video-generation]
+tasks: [video-generation, world-models]
 architecture: diffusion
 access: open-weights
 license: { id: MIT, commercial: unknown, note: "The GitHub repository is MIT (adapted video autoencoders Apache-2.0); the weights repo names no licence, so check before commercial use." }

@@ -10,7 +10,7 @@ description: |
   predicts video from a first observation and a sequence of robot actions. The paper pairs the model with an agent
   that handles memory, verification and recovery on long tasks. Checkpoints are released for RoboCasa365 and
   RoboDojo, plus an understanding tower.
-tasks: [agents, video-generation]
+tasks: [video-generation, world-models, robotics]
 architecture: hybrid
 access: open-weights
 license: { id: Apache-2.0, commercial: yes, note: "Weights are Apache-2.0. The inference code, the Wan2.2 VAE and datasets have their own terms." }

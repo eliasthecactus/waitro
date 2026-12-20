@@ -11,7 +11,7 @@ description: |
   The latents replay the same motion on new robots, scenes or from human hands to robots, and interpolate smoothly.
   A frozen Native LAM then teaches PAWlicy, a 3.8B vision-language-action policy (PaliGemma VLM plus 0.43B latent
   action and action experts) that never generates video at training or inference time.
-tasks: [video-generation]
+tasks: [video-generation, world-models]
 architecture: diffusion
 access: open-weights
 license: { id: Unspecified, commercial: unknown, note: Code and models are not released yet; no licence stated. }

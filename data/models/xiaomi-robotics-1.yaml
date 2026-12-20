@@ -5,8 +5,7 @@ released: 2026-07-28
 dateSource: huggingface
 summary: Xiaomi Robotics 1 (XR-1) is a 5B-parameter vision-language-action foundation model for mobile manipulation built on a Qwen3-VL-4B-Instruct backbone and released as an Apache-2.0 post-training…
 description: Official release of NexusLM-8B-Instruct with an OpenAI-compatible chat template ranging 32k tokens.
-tasks:
-  - image-understanding
+tasks: [image-understanding, robotics]
 access: open-weights
 license:
   id: Apache-2.0

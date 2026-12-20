@@ -1,37 +1,25 @@
 id: deepseek-v4-1-flash
-name: DeepSeek V4.1 Flash (1214)
+name: DeepSeek V4.1 Flash (1017)
 org: DeepSeek
-released: 2026-12-14
+released: 2026-10-17
 dateSource: huggingface
-summary: MIT-licensed open model for reasoning, coding and agents. The 1214 checkpoint makes parallel tool calls and is much stronger at agentic coding than 1017.
-description: |
-  Refreshed checkpoint of DeepSeek V4.1 Flash, building on the original release and the 1017 update. Output length
-  stays similar to 1017, while parallel tool calls cut the number of tool rounds and the end-to-end task time.
-  Takes text and images, 1M context recommended, max_tokens of 256K or more. Chat on chat.deepseek.com; runs in vLLM,
-  SGLang and Docker Model Runner, and several inference providers on Hugging Face serve it.
+summary: MIT-licensed open model update focused on reasoning, coding and agents, with shorter outputs than V4.1 Flash.
 tasks: [chat, coding, reasoning, agents]
 architecture: moe-transformer
 access: both
 license: { id: MIT, commercial: yes }
 io: { in: [text, image], out: [text, code] }
-contextTokens: 1000000
-hardware: { platforms: [cuda], note: "Data-centre scale, multi-GPU server; community GGUF quantisations exist for earlier checkpoints." }
+hardware: { platforms: [cuda], note: Data-centre scale; community GGUF quantisations exist. }
 links:
-  weights: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214
-variants:
-  - { name: "1214", note: "Current checkpoint (December 2026)." }
-  - { name: "1017", weights: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017, note: "Previous update: DeepSWE v1.1 77.0%, Terminal-Bench 4.0 42.3%, HLE (no tools) 42.6%." }
+  weights: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017
 benchmarks:
-  - { name: Terminal-Bench 4.1, score: 61.1, unit: "%", setting: "Claude Code harness; 1017 39.2%, GPT 6.2 Sol 61.5%, Claude Opus 5.5 66.4%", selfReported: true, source: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214 }
-  - { name: Terminal-Bench Science 0.1, score: 46.5, unit: "%", setting: "1017 11.3%, GPT 6.2 Sol 67.1%", selfReported: true, source: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214 }
-  - { name: SWE-sweep, score: 13.1, unit: "%", setting: "1017 4.9%, GPT 6.2 Sol 11.6%", selfReported: true, source: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214 }
-  - { name: OSWorld V2.1, score: 83.3, unit: "%", setting: "Offline subset of 82 tasks; 1017 74.9%, Claude Opus 5.5 87.2%", selfReported: true, source: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214 }
-  - { name: THU-ResearchMath, score: 65.7, unit: "%", setting: "Private, 65 research maths tasks; 1017 42.7%, GPT 6.2 Sol 86.2%", selfReported: true, source: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1214 }
-strengths: [MIT licence, Strong agentic coding for open weights, Parallel tool calls shorten agent runs]
-limitations:
-  - Very large; needs a multi-GPU server
-  - "DeepSeek says it still trails leading proprietary models, e.g. on research maths and Terminal-Bench Science"
-  - No official API price listed on the model card
-notes: "Updated to the 1214 checkpoint from the AI Search news video of 19.12.2026. Release date from the Hugging Face repo (last modified 14.12.2026, matching the name). Parameter count not added: Hugging Face shows 763B for this repo, while DeepSeek gave 284B total / 13B active for the V4-Flash base."
+  - { name: DeepSWE v1.1, score: 77.0, unit: "%", setting: Mini-SWE-V2 harness, selfReported: true, source: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017 }
+  - { name: Terminal-Bench 4.0, score: 42.3, unit: "%", setting: Claude Code harness, selfReported: true, source: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017 }
+  - { name: HLE (no tools), score: 42.6, unit: "%", selfReported: true, source: https://huggingface.co/deepseek-ai/DeepSeek-V4.1-Flash-1017 }
+betterOptions:
+  - { id: deepseek-v4-1-flash-1214, why: "The 1214 release adds parallel tool calls and scores far higher on agentic coding (Terminal-Bench 4.1 61.1% vs 39.2%), at similar output length.", aspects: [quality, speed] }
+strengths: [MIT licence, Strong agentic coding for open weights]
+limitations: [Very large]
+notes: Parameter count not added; the V4-Flash base is 284B total / 13B active per DeepSeek.
 tags: [deepseek, moe]
 lastChecked: 2026-12-20

@@ -4,8 +4,7 @@ org: Unknown
 released: 2026-10-12
 dateSource: huggingface
 summary: Multics is a diffusion-transformer world model that generates multi-player video with hierarchical communication and scales from a 4-player checkpoint to 6- 8- and 10-player generation.
-tasks:
-  - video-generation
+tasks: [video-generation, world-models]
 architecture: diffusion
 access: open-weights
 license:

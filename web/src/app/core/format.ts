@@ -7,7 +7,7 @@ export function date(d: string | null | undefined, long = false): string {
   return long ? `${day} ${MONTHS[m - 1]} ${y}` : `${MONTHS[m - 1]} ${y}`;
 }
 
-const sz = (n: number) => (n >= 1000 ? `${+(n / 1000).toFixed(2)}T` : n >= 1 ? `${+n.toFixed(1)}B` : `${Math.round(n * 1000)}M`);
+const sz = (n: number) => (n >= 1000 ? `${+(n / 1000).toFixed(2)}T` : n >= 1 ? `${+n.toFixed(1)}B` : n >= 0.001 ? `${Math.round(n * 1000)}M` : `${Math.round(n * 1e6)}K`);
 export function params(p: Params | null | undefined, long = false): string {
   if (!p?.total) return '';
   if (!p.active) return sz(p.total);
@@ -47,8 +47,9 @@ const COMMERCIAL: Record<string, CommercialInfo> = {
 export const commercial = (l: License) => COMMERCIAL[l.commercial] ?? COMMERCIAL['unknown'];
 export const commercialOrder = (l: License) => ({ yes: 0, limited: 1, unknown: 2, no: 3 })[l.commercial] ?? 2;
 
-export const accessLabel = (a: Access) => ({ 'open-weights': 'Open weights', api: 'API', both: 'Open weights + API' })[a];
-export const accessShort = (a: Access) => ({ 'open-weights': 'Open', api: 'API', both: 'Open + API' })[a];
+export const accessLabel = (a: Access) => ({ 'open-weights': 'Open weights', api: 'API', both: 'Open weights + API', none: 'Not available' })[a];
+export const accessShort = (a: Access) => ({ 'open-weights': 'Open', api: 'API', both: 'Open + API', none: 'Not available' })[a];
+export const statusLabel = (s: string | null | undefined) => (s === 'announced' ? 'Announced' : s === 'restricted' ? 'Limited access' : '');
 
 export const PLATFORM_NAMES: Record<string, [string, string]> = {
   cuda: ['NVIDIA', 'NVIDIA GPU'],

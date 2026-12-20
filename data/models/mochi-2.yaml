@@ -1,0 +1,37 @@
+id: mochi-2
+name: Mochi 2
+org: Genmo
+released: 2026-12-14
+dateSource: vendor
+status: announced
+statusNote: "Announced with a technical report only; no weights, API or product, and Genmo names only research and deployment partners."
+summary: Genmo's 45B sparse MoE world model for robots. Predicts future video and robot state from actions and also outputs robot commands directly. Announced only.
+description: |
+  Causal video world model trained on video from more than 70 human and robot embodiments. Inputs are video, images,
+  proprioception, actions and language instructions. In simulation mode it predicts the resulting video and
+  proprioceptive state for an action trajectory; for control it decodes robot commands straight from backbone
+  features, and a value head estimates task progress. Genmo reports 1,194 ms p50 latency on one B200 (443 ms on
+  four) and real-robot runs on YAM and G1 robots. A 1.4B dense model appears only as a comparison.
+tasks: [world-models, robotics, video-generation]
+architecture: moe-transformer
+access: none
+license: { id: Proprietary, commercial: unknown, note: "No licence stated; weights not released." }
+io: { in: [text, image, video, timeseries], out: [video, timeseries] }
+params: { total: 45 }
+links:
+  homepage: https://www.genmo.ai/blog/mochi2
+  paper: https://www.genmo.ai/blog/mochi2/mochi2.pdf
+benchmarks:
+  - { name: WorldJudge Elo, score: 1154.2, setting: "Genmo's internal evaluation, rank 1 of 9; Seedance 2.0 1071.5", selfReported: true, source: https://www.genmo.ai/blog/mochi2 }
+  - { name: MolmoSpaces success, score: 59.6, unit: "%", setting: "Authors' own runs; ZoeInside-VLA 49.5, Cosmos3-Nano-Policy 39.0", selfReported: true, source: https://www.genmo.ai/blog/mochi2 }
+strengths:
+  - One model for video prediction, policy and progress estimation
+  - Trained across many human and robot embodiments
+limitations:
+  - "Not available: no weights, API or price"
+  - "Genmo: highly deformable and contact-sensitive objects remain less reliable"
+  - WorldJudge is internal; MolmoSpaces numbers are the authors' own runs
+  - "On video quality, Genmo's own comparison puts Seedance 2.0 ahead on instruction following and motion and Runway Gen-4.5 on visual quality"
+notes: Added from the AI Search news video of 19.12.2026. Mochi 1 (open weights) is not in the catalog.
+tags: [genmo, mochi, world-model, robotics]
+lastChecked: 2026-12-20

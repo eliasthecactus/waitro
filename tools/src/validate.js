@@ -34,6 +34,8 @@ function modelSchema(t) {
       tasks: { type: 'array', items: { type: 'string', enum: t.taskIds }, min: 1 },
       architecture: { type: 'string', enum: t.architectures },
       access: { type: 'string', enum: t.access },
+      status: { type: 'string', enum: t.statuses },
+      statusNote: str,
       license: {
         type: 'object', required: ['id', 'commercial'],
         props: { id: str, commercial: { type: 'string', enum: COMMERCIAL }, note: str },
@@ -207,6 +209,7 @@ export function taxonomyInfo(taxonomy) {
     io: taxonomy.io,
     architectures: taxonomy.architectures,
     access: taxonomy.access,
+    statuses: taxonomy.statuses || [],
     platforms: taxonomy.platforms,
   };
 }
@@ -226,13 +229,16 @@ export function validateCatalog({ taxonomy, models, rankings, agents = [], provi
     if (data.id && file !== `${data.id}.yaml`) errors.push(`${file}: file name must be ${data.id}.yaml`);
     if (byId.has(data.id)) errors.push(`${file}: duplicate id "${data.id}"`);
     byId.set(data.id, data);
-    if (data.access === 'api' && !data.pricing && !data.links?.pricing && !data.links?.homepage && !data.links?.docs) {
+    if (data.access === 'api' && !data.status && !data.pricing && !data.links?.pricing && !data.links?.homepage && !data.links?.docs) {
       errors.push(`${file}: API models need pricing or a pricing/homepage/docs link`);
     }
     const p = data.pricing;
     if (p && [p.inputPerM, p.perImage, p.perSecond, p.perMinute, p.perMChars, p.perMonth].every(v => v === undefined) && !p.note) {
       errors.push(`${file}: pricing needs at least one price or a note`);
     }
+    if (data.status && !data.statusNote) errors.push(`${file}: "status" needs a "statusNote"`);
+    if (data.statusNote && !data.status) errors.push(`${file}: "statusNote" needs a "status"`);
+    if (data.access === 'none' && !data.status) errors.push(`${file}: access "none" is only allowed with a "status"`);
     if (data.released && !data.dateSource) errors.push(`${file}: "released" needs a "dateSource"`);
     if (data.released && data.released > new Date(Date.now() + 86400_000).toISOString().slice(0, 10)) errors.push(`${file}: "released" is in the future`);
     if (data.params?.active && data.params?.total && data.params.active > data.params.total) {

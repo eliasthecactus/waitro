@@ -21,7 +21,7 @@ const catalog = loadCatalog(dataDir, { stats });
 
 const listFields = m => ({
   id: m.id, name: m.name, org: m.org, released: m.released || null, summary: m.summary, tasks: m.tasks, domains: m.domains,
-  architecture: m.architecture || null, access: m.access, license: m.license, io: m.io, params: m.params || null,
+  architecture: m.architecture || null, access: m.access, status: m.status || null, statusNote: m.statusNote || null, license: m.license, io: m.io, params: m.params || null,
   contextTokens: m.contextTokens || null, pricing: m.pricing || null, platforms: m.hardware?.platforms || [],
   minVramGB: m.hardware?.minVramGB || null, rankings: m.rankings, hasBetter: Boolean(m.betterOptions?.length),
   better: (m.betterOptions || []).map(o => ({ id: o.id, aspects: o.aspects || [] })),
@@ -30,7 +30,7 @@ const listFields = m => ({
 
 const brief = id => {
   const x = catalog.byId.get(id);
-  return { id, name: x.name, summary: x.summary, released: x.released || null, access: x.access };
+  return { id, name: x.name, summary: x.summary, released: x.released || null, access: x.access, status: x.status || null };
 };
 
 function detail(m) {

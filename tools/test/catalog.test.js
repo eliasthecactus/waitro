@@ -101,3 +101,17 @@ test('agent and provider files are validated', () => {
   assert.match(errors, /arnict\.yaml: unknown model "no-such-model"/);
   assert.match(errors, /"barter" is not one of/);
 });
+
+test('status needs a note, and access "none" needs a status', () => {
+  const raw = readCatalog(path.join(root, 'data'));
+  const m = raw.models.find(x => x.data.id === 'flashvsr').data;
+  m.status = 'announced';
+  const n = raw.models.find(x => x.data.id === 'relayvsr').data;
+  n.access = 'none';
+  const errors = validateCatalog(raw).join('\n');
+  assert.match(errors, /flashvsr\.yaml: "status" needs a "statusNote"/);
+  assert.match(errors, /relayvsr\.yaml: access "none" is only allowed with a "status"/);
+  const mochi = catalog.byId.get('mochi-2');
+  assert.equal(mochi.status, 'announced');
+  assert.match(catalog.digest, /id=mochi-2 \|.*status=announced/);
+});

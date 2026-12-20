@@ -5,10 +5,7 @@ released: 2026-08-26
 dateSource: huggingface
 summary: Isaac 0.5 is a 36B sparse mixture-of-experts foundation model for robot learning that unifies multimodal video understanding embodied reasoning spatial grounding task-progress estimation and robot…
 description: Isaac 0.5 is a 36-billion-parameter sparse mixture-of-experts vision-language-action foundation model for robot learning that reads images video language instructions robot state and previous actions and outputs text normalised coordinates task-state estimates or robot actions.
-tasks:
-  - image-understanding
-  - reasoning
-  - agents
+tasks: [image-understanding, reasoning, agents, world-models, robotics]
 architecture: moe-transformer
 access: open-weights
 license:

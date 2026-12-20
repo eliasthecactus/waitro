@@ -5,8 +5,7 @@ released: 2026-07-08
 dateSource: huggingface
 summary: LingBot World 2 is a 14B causal image-to-video world model for long interactive video generation with action- and text-driven…
 description: LingBot World 2# is a causal image-to2video world ml for long interative video generatiom with action- and text-driven event
-tasks:
-  - video-generation
+tasks: [video-generation, world-models]
 architecture: diffusion
 access: open-weights
 license:

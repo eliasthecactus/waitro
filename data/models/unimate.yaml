@@ -4,8 +4,7 @@ org: Unknown
 released: 2026-09-27
 dateSource: huggingface
 summary: UniMate is a text-conditioned flow-matching transformer that generates 60-frame skeletal motion for humanoids animals and rigged objects across diverse skeleton topologies.
-tasks:
-  - 3d-generation
+tasks: [3d-generation, robotics]
 architecture: transformer
 access: open-weights
 license:

@@ -12,7 +12,7 @@ description: |
   interactions. The released checkpoint is a Generated-History DMD LoRA for the Ref2VA weights of MiniMax-H3. The
   first frame can come from GPT Image through OpenRouter or from your own image. A closed-loop mode on four GPUs
   generated a 17-frame block in about 1.3 s in the authors' benchmark.
-tasks: [video-generation]
+tasks: [video-generation, world-models]
 architecture: diffusion
 access: open-weights
 license: { id: Apache-2.0, commercial: limited, note: "Code is Apache-2.0; the model card says the weights are distributed under their own terms without naming them. The required MiniMax-H3 base weights use the MiniMax-H3 Community licence, which excludes the EU, UK, South Korea and USA." }

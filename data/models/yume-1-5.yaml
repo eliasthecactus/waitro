@@ -4,8 +4,7 @@ org: YUME
 released: 2025-12-26
 dateSource: huggingface
 summary: Yume-1.5 is a 5.2B-parameter text-controlled interactive world generation model that produces long continuous videos from a single image or text prompt with real-time streaming acceleration.
-tasks:
-  - video-generation
+tasks: [video-generation, world-models]
 architecture: transformer
 access: open-weights
 license:

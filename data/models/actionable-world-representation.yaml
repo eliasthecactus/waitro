@@ -4,8 +4,7 @@ org: WorldString-IEI
 released: 2026-06-04
 dateSource: github
 summary: WorldString is a neural interactive digital twin that maps keypoint-based states to 3D point clouds for articulated and soft objects.
-tasks:
-  - 3d-generation
+tasks: [3d-generation, world-models]
 architecture: other
 access: open-weights
 license:

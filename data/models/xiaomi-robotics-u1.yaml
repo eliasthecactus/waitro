@@ -11,7 +11,7 @@ description: |
   ScanAR decoding generates the tokens of a row in parallel to cut latency. Training an XR-1 policy on demonstrations
   edited by U1 raised average out-of-distribution success on five bimanual tasks from 11.1% to 82.2% in Xiaomi's
   tests. Successor to Xiaomi-Robotics-U0; builds on Emu3.5 and Qwen3.
-tasks: [image-editing, image-generation]
+tasks: [image-editing, image-generation, robotics]
 architecture: transformer
 access: open-weights
 license: { id: Apache-2.0, commercial: yes, note: Model and vision tokenizer derive from other projects; see the NOTICE file in the repo. }

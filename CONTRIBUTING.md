@@ -14,9 +14,11 @@ Run `npm test` in `tools/` before opening a pull request. Unknown fields are err
 
 ## Fields
 
-Required: `id`, `name`, `org`, `summary` (max 200 characters), `tasks` (ids from `data/taxonomy.yaml`), `access` (`open-weights`, `api` or `both`), `license` (`id`, `commercial`: `yes`/`limited`/`no`/`unknown`, optional `note`), `io` (`in` and `out` data types, used for chaining), `links` (`repo`, `paper`, `weights`, `homepage`, `docs`, `pricing`, `demo`), `lastChecked`.
+Required: `id`, `name`, `org`, `summary` (max 200 characters), `tasks` (ids from `data/taxonomy.yaml`), `access` (`open-weights`, `api`, `both`, or `none` for a model with a `status`), `license` (`id`, `commercial`: `yes`/`limited`/`no`/`unknown`, optional `note`), `io` (`in` and `out` data types, used for chaining), `links` (`repo`, `paper`, `weights`, `homepage`, `docs`, `pricing`, `demo`), `lastChecked`.
 
 Optional: `released` + `dateSource`, `description`, `architecture`, `params` (`total`, `active`, in billions), `contextTokens`, `maxOutputTokens`, `scale`, `weightsSizeGB`, `pricing` (`inputPerM`, `outputPerM`, `cachedInputPerM`, `note`, `source`; required for API models), `hardware` (`platforms`, `minVramGB`, `note`), `variants`, `benchmarks`, `strengths`, `limitations`, `betterOptions`, `notes`, `tags`.
+
+Announced or restricted models: set `status: announced` (shown or published, but no weights, API or product yet) or `status: restricted` (partners, waitlist or selected customers only), plus a one-sentence `statusNote` saying what is missing or who can use it. They are hidden from the default model list and the AI search only suggests them when asked. Remove both fields once the model is generally available.
 
 ## Newer or better options
 

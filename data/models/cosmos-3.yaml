@@ -5,10 +5,7 @@ released: 2026-03-10
 dateSource: huggingface
 summary: Cosmos3-Nano is a 16B-parameter omnimodal transformer world model from NVIDIA that generates text, images, video, audio, and action outputs from multimodal inputs for Physical AI.
 description: Cosmos 3 is a collection of omnimodal world models capable of generating dynamic, high-quality video, image, audio, and action commands from combinations of text, image, video, and action trajectory inputs.
-tasks:
-  - video-generation
-  - image-generation
-  - image-understanding
+tasks: [video-generation, image-generation, image-understanding, world-models]
 architecture: moe-transformer
 access: open-weights
 license:

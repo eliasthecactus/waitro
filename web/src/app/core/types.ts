@@ -1,4 +1,5 @@
-export type Access = 'open-weights' | 'api' | 'both';
+export type Access = 'open-weights' | 'api' | 'both' | 'none';
+export type Status = 'announced' | 'restricted';
 export type Commercial = 'yes' | 'limited' | 'no' | 'unknown';
 
 export interface License { id: string; commercial: Commercial; note?: string }
@@ -22,6 +23,8 @@ export interface ModelSummary {
   domains: string[];
   architecture: string | null;
   access: Access;
+  status: Status | null;
+  statusNote: string | null;
   license: License;
   io: Io;
   params: Params | null;
@@ -36,7 +39,7 @@ export interface ModelSummary {
   tags: string[];
 }
 
-export interface Brief { id: string; name: string; summary: string; released: string | null; access: Access }
+export interface Brief { id: string; name: string; summary: string; released: string | null; access: Access; status?: Status | null }
 export interface BetterOption extends Brief { why: string; aspects?: string[] }
 export interface Benchmark { name: string; score: number; unit?: string; setting?: string; lowerIsBetter?: boolean; selfReported: boolean; source: string }
 export interface Variant { name: string; params?: number; weights?: string; note?: string }

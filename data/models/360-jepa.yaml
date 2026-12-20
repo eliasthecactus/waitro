@@ -1,0 +1,44 @@
+id: 360-jepa
+name: 360°-JEPA
+org: DeepCybo, Zhongguancun Academy and Wuhan University
+released: 2026-12-18
+dateSource: github
+summary: ViT-L panorama encoders adapted from DINOv3 by predicting how the same direction looks after rotating the camera. Dense features for 360° segmentation and depth.
+description: |
+  360°-JEPA adapts an image backbone to equirectangular panoramas. A masked student sees a rotated 256x512
+  panorama and predicts the representation that a momentum teacher computes for the same physical direction in the
+  upright 384x768 view; known camera rotations give the correspondence without depth. Three ViT-L/16 encoders were
+  trained with one pass over 85k unlabelled panoramas: 360-JEPA-P and 360-JEPA-C from DINOv3-L, and a C variant from
+  MTPano-140k. The output is a dense feature grid (16x32x1024) for downstream heads. On frozen DINOv3-L the authors
+  report +5.46 mIoU for rotated segmentation (P) and +10.94 points depth delta1 (C) on Stanford2D3D. The repo also
+  ships the 360RepBench benchmark with 14 tracks.
+tasks: [visual-encoders]
+architecture: transformer
+access: open-weights
+license: { id: DINOv3, commercial: limited, note: "Weights fall under the DINOv3 License (commercial use allowed, with use restrictions such as military uses); the MTPano variant also uses Apache-2.0 weights. Code is MIT." }
+io: { in: [image], out: [embedding] }
+weightsSizeGB: 1.2
+hardware: { platforms: [cuda], note: "Reference setup: Linux, PyTorch 2.7.1, CUDA 12.8; training on 1 to 8 GPUs. VRAM needs not stated." }
+variants:
+  - { name: 360-JEPA-P (DINOv3-L), weights: https://huggingface.co/Sofilyzia/360-JEPA }
+  - { name: 360-JEPA-C (DINOv3-L), weights: https://huggingface.co/Sofilyzia/360-JEPA }
+  - { name: 360-JEPA-C (MTPano-140k), weights: https://huggingface.co/Sofilyzia/360-JEPA }
+links:
+  weights: https://huggingface.co/Sofilyzia/360-JEPA
+  repo: https://github.com/DeepCybo-PhysAI/360-JEPA
+  paper: https://arxiv.org/abs/2612.22573
+  homepage: https://deepcybo-physai.github.io/360-JEPA/
+benchmarks:
+  - { name: Stanford2D3D rotated segmentation mIoU, score: 51.54, setting: "360-JEPA-P on frozen DINOv3-L; unadapted 46.08", selfReported: true, source: https://github.com/DeepCybo-PhysAI/360-JEPA }
+  - { name: Stanford2D3D depth delta1, score: 78.19, unit: "%", setting: "360-JEPA-C on frozen DINOv3-L; unadapted 67.25", selfReported: true, source: https://github.com/DeepCybo-PhysAI/360-JEPA }
+strengths:
+  - Features that stay stable when the panorama camera is tilted
+  - Drop-in ViT-L/16 backbone; no separate DINOv3 download for inference
+  - Training code and a 14-track benchmark included
+limitations:
+  - "Encoder only: segmentation or depth need a trained head"
+  - DINOv3 licence restrictions apply
+  - Results are the authors' own; very new (Dec 2026)
+notes: Added from the AI Search news video of 19.12.2026. Release date is the code and weights release in the README news (18.12.2026); the paper went to arXiv on 14.12.2026.
+tags: [panorama, 360-degree, self-supervised, jepa, dinov3, backbone]
+lastChecked: 2026-12-20

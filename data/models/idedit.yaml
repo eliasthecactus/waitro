@@ -1,0 +1,34 @@
+id: idedit
+name: IDEdit
+org: Adobe Research
+released: 2026-12-15
+dateSource: paper
+status: announced
+statusNote: "Paper only; the project page lists code as coming soon and no weights are mentioned."
+summary: Adobe and UNC post-training method for instruction-based video editing that keeps the source's content, structure and motion, applied to Kiwi-Edit. Paper only.
+description: |
+  A preservation score built from spatial masks, monocular depth and optical flow judges whether an edit keeps what
+  should stay unchanged. The score filters training pairs and serves as the reward in reinforcement fine-tuning of
+  the Kiwi-Edit video editor. With the same 200,000 training pairs, filtering raised Kiwi-Edit's FiVE-Bench accuracy
+  from 42.4% to 58.2%; as an RFT reward it cut structure distance from 85.48 to 43.57. Work by Adobe Research and the
+  University of North Carolina at Chapel Hill.
+tasks: [video-generation]
+architecture: diffusion
+access: none
+license: { id: unknown, commercial: unknown, note: "No licence stated; code not released." }
+io: { in: [text, video], out: [video] }
+links:
+  homepage: https://idedit-adobe.github.io/
+  paper: https://arxiv.org/abs/2612.25016
+benchmarks:
+  - { name: FiVE-Bench accuracy, score: 58.2, unit: "%", setting: "Kiwi-Edit with IDEdit data filtering, 200K pairs; 42.4 without", selfReported: true, source: https://arxiv.org/abs/2612.25016 }
+  - { name: Preservation failure detection AUROC, score: 0.835, setting: "About 2,000 edited videos; best among automatic metrics", selfReported: true, source: https://arxiv.org/abs/2612.25016 }
+strengths:
+  - Edits that keep structure and motion of the source video
+  - The score is usable as a metric, a data filter and an RL reward
+limitations:
+  - "Not available: code coming soon, no weights"
+  - Results shown on one base editor (Kiwi-Edit)
+notes: Added from the AI Search news video of 19.12.2026. Filed under video-generation because the catalog has no video-editing task; it edits video, not images.
+tags: [adobe, video-editing, research]
+lastChecked: 2026-12-20

@@ -5,8 +5,7 @@ released: 2026-10-02
 dateSource: github
 summary: A causal streaming video world model built on Code World Model and MiniMax-H3 that generates 0.71 s chunks from a start image and proxy with a 4-step distilled sampler.
 description: Streaming Code World Model implements a causal streaming version of Code World Model. It generates 0.71 s video chunks from a start image and proxy so far with no access to future chunks. Per the authors a chunk renders in 5.1 s on one H200 using a 4-step distilled model.
-tasks:
-  - video-generation
+tasks: [video-generation, world-models]
 architecture: diffusion
 access: open-weights
 license:

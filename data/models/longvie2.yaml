@@ -5,8 +5,7 @@ released: 2025-12-14
 dateSource: huggingface
 summary: LongVie2 is an autoregressive image-to-video world model built on the 14B Wan2.1-I2V-480P base that generates ultra-long videos from image inputs with depth and pointmap control signals.
 description: LongVie2 is an end-to-end autoregressive image-to-video world model built on the Wan2.1-I2V-14B-480P base that generates ultra-long videos controlled by depth and pointmap signals.
-tasks:
-  - video-generation
+tasks: [video-generation, world-models]
 architecture: diffusion
 access: open-weights
 license:

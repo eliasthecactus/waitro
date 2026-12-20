@@ -10,7 +10,7 @@ description: |
   100-dimensional pose100 state and action space; you slice the checkpoint to your robot's body and post-train on
   LeRobot v3 demonstrations. Action latency per tier is 7.8 ms (nano), 17.5 ms (s) and 28.1 ms (m) per the card.
   A RoboTwin 2.0 post-trained checkpoint is included.
-tasks: [agents]
+tasks: [robotics]
 architecture: hybrid
 access: open-weights
 license: { id: Apache-2.0, commercial: limited, note: Apache-2.0 plus the Tencent HY Community License for parts derived from HY-Embodied-0.5. The DINOv3 encoder it needs is gated by Meta. }

@@ -1,0 +1,41 @@
+id: inkling-interaction
+name: Inkling Interaction
+org: Thinking Machines Lab
+released: 2026-12-17
+dateSource: vendor
+status: restricted
+statusNote: "API is a preview for selected design partners with a public waitlist; the free US playground (adults, verified payment method) runs it with an Inkling 2 Small backend, up to 15 six-minute sessions a day."
+summary: Thinking Machines' real-time interaction model for full-duplex voice, video and screen-sharing conversations with tool calls. API limited to design partners for now.
+description: |
+  Builds on a May 2026 research preview and treats interactivity as part of the model rather than an outer pipeline.
+  Part of the Inkling 2 family (about 410B total, 11.6B active per the vendor), with encoder-free audio tokens at
+  10 Hz and a perception encoder for video. A fork mechanism runs agentic tasks in the background without stalling the
+  conversation; MCP tool calls work through the API only. It can run standalone or hand harder work to an Inkling 2
+  backend. Uses fixed reference voices, not voice cloning.
+tasks: [chat, agents, translation]
+architecture: moe-transformer
+access: api
+license: { id: Proprietary, commercial: unknown, note: "No weights or licence published; API terms not public yet." }
+io: { in: [audio, video, text], out: [audio, text] }
+pricing: { note: No API price published; the playground is free in the US., source: https://thinkingmachines.ai/news/inkling-interaction/ }
+hardware: { platforms: [api] }
+links:
+  homepage: https://thinkingmachines.ai/news/inkling-interaction/
+  demo: https://playground.thinkingmachines.ai/
+benchmarks:
+  - { name: Speech to Speech Index, score: 86.9, setting: "Standalone; 87.4 with Inkling 2 backend; Gemini 4 Live 86.6", selfReported: true, source: https://thinkingmachines.ai/news/inkling-interaction/ }
+  - { name: τ-Voice 2.0, score: 78.9, unit: "%", setting: "Standalone; 88.4% with Inkling 2 backend; GPT-Live-1 80.4%", selfReported: true, source: https://thinkingmachines.ai/news/inkling-interaction/ }
+  - { name: Big Bench Audio, score: 97.7, unit: "%", setting: "Standalone; 99.1% with backend", selfReported: true, source: https://thinkingmachines.ai/news/inkling-interaction/ }
+  - { name: InteractionBench, score: 48.9, setting: "Gemini 4 Live 31.3", selfReported: true, source: https://thinkingmachines.ai/news/inkling-interaction/ }
+strengths:
+  - Full-duplex voice with live video and screen sharing
+  - Background tool work without pausing the conversation
+  - Lowest delay of the tested models in live translation (mTEDx), per the vendor
+limitations:
+  - "Not generally available: API for design partners only, playground US only"
+  - "Slower first audio than Gemini 4 Live (0.55 s vs 0.41 s, Artificial Analysis)"
+  - "Tool calls often start only after the user stops talking; long chains of dependent calls are unreliable standalone"
+  - "Can hallucinate hard-to-read text instead of saying it cannot read it; playground video is 1 frame per second"
+notes: Added from the AI Search news video of 19.12.2026.
+tags: [thinking-machines, voice-agents, realtime, multimodal]
+lastChecked: 2026-12-20

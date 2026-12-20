@@ -5,8 +5,7 @@ released: 2026-06-16
 dateSource: huggingface
 summary: DreamX World is a 5.28B-parameter causal diffusion-transformer world model that generates long-horizon camera-controllable videos from an initial image a text prompt and keyboard-style action…
 description: DreamX World is a 5.28B-parameter causal diffusion-transformer world model that generates long-horizon camera-controllable videos from an initial image a text prompt and keyboard-style action commands.
-tasks:
-  - video-generation
+tasks: [video-generation, world-models]
 architecture: diffusion
 access: open-weights
 license:

@@ -1,0 +1,37 @@
+id: nedo
+name: NeDO (Neural Deformable Optimizer)
+org: Dalian University of Technology and NVIDIA
+released: 2026-12-04
+dateSource: paper
+summary: Learned iterative solver for cloth simulation (about 110K parameters). Penetration-free garments on moving bodies, faster than real time on one GPU. Apache-2.0.
+description: |
+  NeDO is a small neural network that iteratively minimises the implicit-Euler incremental potential, so classic
+  steps such as penetration truncation can be interleaved with the learned iterations. It is trained fully
+  unsupervised (the potential itself is the loss), without a teacher solver or simulation data, on 15 single-layer
+  garments and 56 motion sequences; training took under an hour on one RTX 4090 per the README. The authors report
+  that it generalises without retraining to multi-layer outfits, robotic manipulation and volumetric bodies,
+  reaches residuals two orders of magnitude lower than VBD in the same wall-clock time, and runs faster than real
+  time on a two-layer outfit with 45K triangles. It is being integrated into NVIDIA's Newton physics engine.
+tasks: [world-models]
+architecture: other
+access: open-weights
+license: { id: Apache-2.0, commercial: yes }
+io: { in: [3d], out: [3d] }
+params: { total: 0.00011 }
+hardware: { platforms: [cuda], note: "Tested on Linux with an NVIDIA GPU and CUDA 12; trained on a single RTX 4090." }
+links:
+  weights: https://github.com/zhojyu/nedo/tree/main/checkpoints
+  repo: https://github.com/zhojyu/nedo
+  paper: https://zhoujingyu.com/nedo.pdf
+  homepage: https://zhoujingyu.com/nedo/
+strengths:
+  - Zero intersections on the authors' test sequences
+  - Tiny model, trained in under an hour
+  - More iterations give more accuracy, up to convergence
+limitations:
+  - "Garment simulation focus; rigid bodies and articulations only experimental (in Newton)"
+  - Trained on 15 garments; more checkpoints promised but not yet released
+  - Results are the authors' own; very new (Dec 2026)
+notes: Added from the AI Search news video of 12.12.2026. Release date is the paper and video release in the README news.
+tags: [cloth-simulation, physics, neural-solver, newton, nvidia]
+lastChecked: 2026-12-20

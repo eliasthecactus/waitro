@@ -10,7 +10,7 @@ openSource: true
 license: MIT
 version: v0.2.3-alpha.4 (pre-release)
 models: DeepSeek API by default; custom model providers can be added as plugins.
-modelIds: [deepseek-v4-1-flash, deepseek-v4-pro]
+modelIds: [deepseek-v4-1-flash-1214, deepseek-v4-1-flash, deepseek-v4-pro]
 pricing:
   summary: Free software; you pay DeepSeek API usage.
   free: true

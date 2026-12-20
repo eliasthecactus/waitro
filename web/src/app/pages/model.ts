@@ -59,6 +59,17 @@ import { IconTile } from '../ui/icon-tile';
             </div>
           </header>
 
+          <!-- Status banner (announced or limited access) -->
+          @if (m.status) {
+            <section class="mt-10 flex gap-3 rounded-2xl border border-amber-500/30 bg-amber-500/8 p-5 text-sm sm:p-6">
+              <svg lucideClock [size]="18" class="mt-0.5 shrink-0 text-amber-700 dark:text-amber-400" />
+              <div>
+                <p class="font-semibold text-amber-800 dark:text-amber-300">{{ m.status === 'announced' ? 'Announced, not released yet' : 'Limited access' }}</p>
+                <p class="mt-1 leading-relaxed text-muted">{{ m.statusNote }}</p>
+              </div>
+            </section>
+          }
+
           <!-- Newer option banner -->
           @if (m.betterOptions.length) {
             <section class="relative mt-10 overflow-hidden rounded-2xl border border-cyan-500/30 bg-gradient-to-br from-cyan-500/10 via-surface to-indigo-500/10 p-5 sm:p-6">

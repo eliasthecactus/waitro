@@ -5,7 +5,7 @@ picks:
   - id: qwen3-coder-next
     label: "Best to run locally"
     why: "3B active parameters, Apache-2.0, built for coding agents."
-  - id: deepseek-v4-1-flash
+  - id: deepseek-v4-1-flash-1214
     label: "Strongest MIT-licensed open model"
     why: "61.1% on Terminal-Bench 4.1 with the 1214 checkpoint, up from 39.2% (self-reported)."
   - id: devstral-small-2

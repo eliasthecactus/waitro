@@ -5,8 +5,7 @@ released: 2026-09-16
 dateSource: huggingface
 summary: XGEN-JING (JING-Flash-v1) is an egocentric interactive experience model built on MiniMax-H3 that generates first-person video and audio from camera actions, reference images and observation history.
 description: JING takes keyboard-style movement and look/turn controls plus up to five ordered reference images (characters objects scenes) and a sequence of prompts, and produces joint first-person video and audio for navigation object interaction and dialogue. Actions are encoded as key slices (w/s/a/d for movement i/k for look and j/l for turn) with one control entry per repeated frame slice. The released JING-Flash-v1 transformer is a four-step bidirectional model that pairs with Diffusers-format MiniMax-H3 for the text encoder tokenizer processor video/audio VAEs and schedulers; weights are fetched automatically from Hugging Face on first use. A companion Prompt skills tool turns stories plus reference images into validated case JSON files for the demo.
-tasks:
-  - video-generation
+tasks: [video-generation, world-models]
 architecture: diffusion
 access: open-weights
 license:

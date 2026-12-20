@@ -4,8 +4,7 @@ org: WorldPlay project
 released: 2026-09-28
 dateSource: github
 summary: WorldPlay 2 is an open-weights interactive video world model built on Wan2.2 I2V-A14B that generates controllable video from an input image text prompts and movement or look actions.
-tasks:
-  - video-generation
+tasks: [video-generation, world-models]
 access: open-weights
 license:
   id: Unspecified

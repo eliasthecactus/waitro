@@ -4,10 +4,7 @@ org: Google DeepMind
 released: 2026-07-30
 dateSource: vendor
 summary: Gemini Robotics ER 2 is a Google DeepMind model for embodied reasoning and robotics applications.
-tasks:
-  - agents
-  - reasoning
-  - image-understanding
+tasks: [agents, reasoning, image-understanding, robotics]
 access: api
 license:
   id: Proprietary

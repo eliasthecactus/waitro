@@ -21,6 +21,8 @@ How to answer:
   can take its input from the original input or from an earlier step's output (see io=in->out). Example: speech-to-text
   then an LLM summary then text-to-speech.
   Only add pipelines that are genuinely needed; most single-task requests need none.
+- A model with status=announced is not available yet; status=restricted is only for partners or a waitlist.
+  Recommend those only when the person asks about them or nothing available fits, and say so clearly in caveats.
 - If a model has supersededBy, prefer the newer option unless the constraints favour the older one.
 - Curated top picks are editorial; use them as a tie-breaker, not as a rule.
 - If the catalog has nothing suitable, return no recommendations and explain the gap in "gaps".
@@ -144,6 +146,7 @@ export function keywordSearch(models: CoreModel[], taskNames: Map<string, string
     }
     // Models that match every term (especially through their task) beat models that match one term loudly.
     score += covered * covered * 3 + (inTask === terms.length ? 6 : 0);
+    if ((m as { status?: string }).status) score = Math.floor(score / 3);
     return { id: m.id, score: covered ? score : 0 };
   });
   return scored.filter(s => s.score > 0).sort((a, b) => b.score - a.score).slice(0, limit).map(s => s.id);

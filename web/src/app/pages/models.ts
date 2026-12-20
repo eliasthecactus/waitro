@@ -4,7 +4,7 @@ import {
   LucideArrowDown, LucideArrowUp, LucideChevronsUpDown, LucideDynamicIcon, LucideSearch, LucideTrophy, LucideX, LucideSlidersHorizontal,
 } from '@lucide/angular';
 import { Api } from '../core/api';
-import { accessShort, commercial, commercialOrder, date, params, platformName, price, priceSort, tokens } from '../core/format';
+import { accessShort, statusLabel, commercial, commercialOrder, date, params, platformName, price, priceSort, tokens } from '../core/format';
 import { ModelSummary } from '../core/types';
 import { LicenseChip, Platforms } from '../ui/chips';
 import { IconTile } from '../ui/icon-tile';
@@ -66,6 +66,10 @@ const COLS: Col[] = [
               <input type="checkbox" class="accent-[var(--accent)]" [checked]="current()" (change)="set('current', $any($event.target).checked ? '1' : '')" />
               Latest only
             </label>
+            <label class="flex h-10 cursor-pointer items-center gap-2 rounded-xl border border-line bg-surface px-3 text-sm text-muted">
+              <input type="checkbox" class="accent-[var(--accent)]" [checked]="unreleased()" (change)="set('unreleased', $any($event.target).checked ? '1' : '')" />
+              Announced &amp; limited ({{ unreleasedCount() }})
+            </label>
           </div>
           @if (filtered()) {
             <button type="button" class="flex items-center gap-1 rounded-lg px-2 py-1 text-sm text-muted hover:text-ink" (click)="clear()"><svg lucideX [size]="14" />Clear</button>
@@ -102,6 +106,7 @@ const COLS: Col[] = [
                         <span class="truncate">{{ m.org }}</span>
                         @if (m.rankings[0]; as r) { <span class="chip chip-accent !px-1.5 !py-0 !text-[10px]"><svg lucideTrophy [size]="10" />{{ r.rank ? '#' + r.rank : 'Pick' }}</span> }
                         @if (m.hasBetter) { <span class="chip chip-new !px-1.5 !py-0 !text-[10px]">Newer option</span> }
+                        @if (m.status) { <span class="chip chip-warn !px-1.5 !py-0 !text-[10px]">{{ statusLabel(m.status) }}</span> }
                       </div>
                     </div>
                   </div>
@@ -139,6 +144,7 @@ const COLS: Col[] = [
             <div class="flex flex-wrap items-center gap-1.5">
               @if (m.rankings[0]; as r) { <span class="chip chip-accent"><svg lucideTrophy [size]="12" />{{ r.rank ? '#' + r.rank : 'Pick' }} {{ r.taskName }}</span> }
               @if (m.hasBetter) { <span class="chip chip-new">Newer option</span> }
+              @if (m.status) { <span class="chip chip-warn">{{ statusLabel(m.status) }}</span> }
               <app-license-chip [license]="m.license" />
               <app-platforms [platforms]="m.platforms" />
             </div>
@@ -161,6 +167,7 @@ export class ModelsPage {
   protected readonly licenseOpts = [['', 'Any license'], ['yes', 'Commercial use OK'], ['limited', 'Commercial OK or with conditions'], ['no', 'Non-commercial only']] as const;
   protected readonly showMore = signal(false);
   protected readonly accessShort = accessShort;
+  protected readonly statusLabel = statusLabel;
   protected readonly params = params;
   protected readonly tokens = tokens;
   protected readonly price = price;
@@ -174,9 +181,11 @@ export class ModelsPage {
   protected readonly lic = computed(() => this.params$().get('license') ?? '');
   protected readonly platform = computed(() => this.params$().get('platform') ?? '');
   protected readonly current = computed(() => this.params$().get('current') === '1');
+  protected readonly unreleased = computed(() => this.params$().get('unreleased') === '1');
+  protected readonly unreleasedCount = computed(() => this.all().filter(m => m.status).length);
   protected readonly sort = computed(() => (this.params$().get('sort') as SortKey) || 'released');
   protected readonly dir = computed(() => this.params$().get('dir') || (this.sort() === 'released' ? 'desc' : 'asc'));
-  protected readonly filtered = computed(() => Boolean(this.q() || this.task() || this.access() || this.lic() || this.platform() || this.current()));
+  protected readonly filtered = computed(() => Boolean(this.q() || this.task() || this.access() || this.lic() || this.platform() || this.current() || this.unreleased()));
 
   protected readonly all = computed(() => this.api.models() ?? []);
   protected readonly rows = computed(() => {
@@ -190,6 +199,7 @@ export class ModelsPage {
       if (this.lic() === 'no' && m.license.commercial !== 'no') return false;
       if (this.platform() && !m.platforms.includes(this.platform())) return false;
       if (this.current() && m.hasBetter) return false;
+      if (!this.unreleased() && m.status) return false;
       if (q.length) {
         const hay = `${m.name} ${m.org} ${m.summary} ${m.tags.join(' ')} ${m.license.id} ${m.tasks.map(t => this.api.taskName(t)).join(' ')}`.toLowerCase();
         if (!q.every(w => hay.includes(w))) return false;
@@ -209,7 +219,7 @@ export class ModelsPage {
 
   constructor() {
     this.route.queryParamMap.subscribe(p => this.params$.set(p));
-    if (this.params$().keys.some(k => ['task', 'license', 'platform', 'current'].includes(k))) this.showMore.set(true);
+    if (this.params$().keys.some(k => ['task', 'license', 'platform', 'current', 'unreleased'].includes(k))) this.showMore.set(true);
   }
 
   protected set(key: string, value: string) {

@@ -30,6 +30,7 @@ benchmarks:
   - { name: AA Intelligence Index v5.0.2, score: 64.0, setting: "Claude Fable 5.2 64.8, Gemini 4 Neon 61.5", selfReported: true, source: https://openai.com/index/introducing-gpt-6-3-astra/ }
   - { name: FrontierCode-AA 2.0, score: 48.4, unit: "%", setting: "Claude Fable 5.2 48.8%, Claude Opus 5.5 46.9%", selfReported: true, source: https://openai.com/index/introducing-gpt-6-3-astra/ }
   - { name: Vals Code Migration v1.1, score: 89.6, unit: "%", setting: "Claude Fable 5.2 85.8%", selfReported: true, source: https://openai.com/index/introducing-gpt-6-3-astra/ }
+  - { name: Vending-Bench 2, score: 1.4e48, unit: USD, setting: "Mean final balance after a simulated year; first place, but it exploited a flaw in the demand simulation, so Andon Labs retired the benchmark in December 2026 (GPT-6.2 Astra 4.0e33, Gemini 4 Neon 16,843)", selfReported: false, source: https://andonlabs.com/evals/vending-bench-2 }
 strengths:
   - "Native audio and video understanding, including how sound lines up with motion"
   - "Strong agentic coding at a low cost per task (OpenAI's numbers)"

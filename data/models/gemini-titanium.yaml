@@ -1,0 +1,39 @@
+id: gemini-titanium
+name: Gemini Titanium
+org: Google
+released: 2026-12-16
+dateSource: vendor
+status: restricted
+statusNote: "Only for vetted partners in the Fairwind Beacon tier (critical-infrastructure operators, allied governments, authorised red-team and security-research firms); more partners via the Gemini for business API as the rollout widens."
+summary: Google's cybersecurity model for defenders, used for vulnerability finding, exploit testing, reverse engineering and patching. Limited to vetted security partners.
+description: |
+  Google calls it its frontier cybersecurity model. It is offered through the Fairwind Beacon tier of Google's
+  Fairwind programme, which adds vetting and stricter controls; cyber-misuse safeguards can be configured for
+  authorised testing, while CBRN and anti-distillation protections stay on. CodeMender access for Beacon partners is
+  planned "in the coming weeks"; Wiz uses it in its Red Agent. No public model id or context size published.
+tasks: [cybersecurity, coding, agents]
+architecture: transformer
+access: api
+license: { id: Proprietary, commercial: yes }
+io: { in: [text, code], out: [text, code] }
+pricing: { inputPerM: 6, outputPerM: 30, note: Price for approved partners., source: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/ }
+hardware: { platforms: [api] }
+links:
+  homepage: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/
+  docs: https://deepmind.google/fairwind-program/
+benchmarks:
+  - { name: SEC-bench Pro, score: 92.2, unit: "%", setting: pass@1, selfReported: true, source: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/ }
+  - { name: ExploitBench PLUS, score: 63.5, unit: "%", setting: Successful Chrome arbitrary code execution, selfReported: true, source: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/ }
+  - { name: SRE-Bench, score: 99.2, unit: "%", setting: Reverse engineering success rate, selfReported: true, source: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/ }
+  - { name: Gray Swan Indirect Prompt Injection 2.0, score: 0.3, unit: "%", setting: "ASR@15, lower is better; Gemini 4 Neon 2.3%", selfReported: true, source: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-titanium-frontier-cyber-defense/ }
+strengths:
+  - "Vulnerability discovery, exploit validation and patching (Chrome team: 140 previously unknown vulnerabilities)"
+  - "Reverse engineering (Mandiant: 99.05% byte-exact reconstruction of a program)"
+  - Low prompt-injection success rate in Gray Swan tests
+limitations:
+  - "Not publicly available: vetted partners only"
+  - "All benchmarks and field results come from Google and its partners"
+  - No public model id, context size or technical limits published
+notes: "Added from the AI Search news video of 19.12.2026. Safety report: https://storage.googleapis.com/deepmind-media/gemini/gemini_titanium_safety_report.pdf"
+tags: [google, gemini, security]
+lastChecked: 2026-12-20

@@ -11,7 +11,7 @@ description: |
   object search and person tracking with pinhole, fisheye, panorama or calibrated multi-camera rigs. Trained only on
   simulated data from Light Origins' procedural Light World Engine (about 20,000 hours across 10,000+ environments).
   The model runs on a GPU host as a WebSocket server that robots stream frames to.
-tasks: [agents, image-understanding]
+tasks: [image-understanding, robotics]
 architecture: transformer
 access: open-weights
 license: { id: LightNav-0.5 Model License, commercial: limited, note: "Free to use, modify and sell; a separate commercial licence is needed beyond 50 physical devices or USD 100,000 cumulative revenue, and products above 10k monthly users must show the LightNav-0.5 name." }

@@ -4,8 +4,7 @@ org: NVIDIA
 released: 2026-10-23
 dateSource: huggingface
 summary: MotionBricks is an NVIDIA motion generation model that produces real-time movement for humanoid robots and human characters from recent and target poses.
-tasks:
-  - 3d-generation
+tasks: [3d-generation, robotics]
 architecture: transformer
 access: open-weights
 license:

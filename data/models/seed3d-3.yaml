@@ -1,0 +1,30 @@
+id: seed3d-3
+name: Seed3D 3.0
+org: ByteDance Seed
+released: 2026-12-14
+dateSource: vendor
+status: announced
+statusNote: "ByteDance's 14.12.2026 announcement says the API is scheduled to launch on BytePlus; on 20.12.2026 BytePlus listed no Seed3D price. Third-party resellers such as Segmind offer it, but ByteDance has not confirmed them."
+summary: ByteDance's image-to-3D model with up to 4K geometry, 4K or 8K PBR textures, one to six reference views, five detail levels and part-level refinement.
+description: |
+  Seed3D 3.0 generates textured 3D assets from one to six reference images (front plus optional side and back views).
+  Five geometry "thinking effort" levels (Low, Medium, High, XHigh, Ultra) trade speed for detail, from about ten
+  seconds to several minutes; Ultra reaches up to 4K geometry resolution. PBR textures come in 4K or 8K. The model
+  splits complex objects into semantic parts and can refine selected parts on their own. ByteDance reports that 120
+  professional evaluators preferred its geometry over five other 3D models in pairwise tests on an internal set.
+tasks: [3d-generation]
+access: none
+license: { id: Proprietary, commercial: unknown, note: "Closed model; terms not published yet." }
+io: { in: [image], out: [3d] }
+links:
+  homepage: https://seed.bytedance.com/en/blog/introducing-seed3d-3-0-finer-detail-more-control
+strengths:
+  - Up to six reference views for more complete geometry
+  - Selectable detail level, up to 4K geometry and 8K textures
+  - Part decomposition with per-part refinement
+limitations:
+  - No official API or price yet
+  - Evaluation is ByteDance's own internal human preference test
+notes: Added from the AI Search news video of 19.12.2026.
+tags: [image-to-3d, pbr, part-segmentation, bytedance]
+lastChecked: 2026-12-20

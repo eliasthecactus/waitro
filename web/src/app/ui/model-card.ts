@@ -2,7 +2,7 @@ import { Component, computed, inject, input } from '@angular/core';
 import { RouterLink } from '@angular/router';
 import { LucideArrowUpRight, LucideSparkles, LucideTriangleAlert, LucideTrophy } from '@lucide/angular';
 import { Api } from '../core/api';
-import { date, params, price, tokens } from '../core/format';
+import { date, params, price, statusLabel, tokens } from '../core/format';
 import { ModelSummary, Verdict } from '../core/types';
 import { LicenseChip, Platforms } from './chips';
 import { IconTile } from './icon-tile';
@@ -54,6 +54,7 @@ import { IconTile } from './icon-tile';
             <span class="chip chip-accent"><svg lucideTrophy [size]="12" />{{ r.rank ? '#' + r.rank : 'Pick' }} {{ r.taskName }}</span>
           }
           @if (m.hasBetter) { <span class="chip chip-new">Newer option</span> }
+          @if (m.status) { <span class="chip chip-warn">{{ statusLabel(m.status) }}</span> }
           <app-license-chip [license]="m.license" />
           <app-platforms [platforms]="m.platforms" />
         </div>
@@ -69,6 +70,7 @@ export class ModelCard {
   readonly why = input('');
   readonly caveats = input('');
   protected readonly date = date;
+  protected readonly statusLabel = statusLabel;
   protected readonly model = computed(() => this.api.modelById().get(this.id())!);
   protected readonly verdictLabel = computed(() => ({ best: 'Best fit', good: 'Good option', alternative: 'Alternative', match: 'Keyword match' } as Record<string, string>)[this.verdict() ?? ''] ?? '');
   protected readonly rank = computed(() => this.model().rankings[0] ?? null);

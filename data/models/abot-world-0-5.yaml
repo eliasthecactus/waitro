@@ -11,7 +11,7 @@ description: |
   cause-and-effect chains intact (PhysTracer) is meant to make collisions, falls and contact carry over between actions.
   FantasyDecoder is an optional streaming decoder. Iris-BiT, the bidirectional teacher, is released too.
   The larger Halo (30B) adds synchronized audio but runs only in the cloud on Reactor.
-tasks: [video-generation]
+tasks: [video-generation, world-models]
 architecture: diffusion
 access: open-weights
 license: { id: Apache-2.0, commercial: yes }

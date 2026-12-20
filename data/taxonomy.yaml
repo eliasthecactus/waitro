@@ -34,6 +34,7 @@ domains:
       - { id: object-detection, name: Object detection }
       - { id: depth-estimation, name: Depth estimation }
       - { id: 3d-generation, name: 3D generation }
+      - { id: visual-encoders, name: Visual encoders & representations }
   - id: video
     name: Video
     tasks:
@@ -41,6 +42,11 @@ domains:
       - { id: video-upscaling, name: Video upscaling }
       - { id: video-restoration, name: Video restoration }
       - { id: frame-interpolation, name: Frame interpolation }
+  - id: embodied
+    name: World models & robotics
+    tasks:
+      - { id: world-models, name: World models & simulation }
+      - { id: robotics, name: Robotics & embodied AI }
   - id: audio
     name: Audio & speech
     tasks:
@@ -56,5 +62,7 @@ io: [text, code, image, video, audio, embedding, mask, structured, 3d, depth, ti
 
 # Allowed values for a few enum fields.
 architectures: [transformer, moe-transformer, diffusion, gan, cnn, hybrid, other]
-access: [open-weights, api, both]
+access: [open-weights, api, both, none]
+# Optional model status: announced (no weights, API or product yet) or restricted (partners or waitlist only).
+statuses: [announced, restricted]
 platforms: [cuda, rocm, apple-silicon, cpu, onnx, browser, api]

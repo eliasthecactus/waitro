@@ -128,6 +128,7 @@ function buildDigest(list, rankingByTask, taskById) {
     `org=${m.org}`,
     `tasks=${m.tasks.join(',')}`,
     `access=${m.access}`,
+    m.status && `status=${m.status} (${m.statusNote})`,
     `license=${m.license.id} (commercial:${m.license.commercial}${m.license.note ? `; ${m.license.note}` : ''})`,
     `io=${m.io.in.join('+')}->${m.io.out.join('+')}`,
     fmtParams(m.params) && `params=${fmtParams(m.params)}`,

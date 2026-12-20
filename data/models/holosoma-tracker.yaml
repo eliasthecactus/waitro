@@ -8,7 +8,7 @@ description: |
   Holosoma-Local follows a teleoperated or recorded reference in the robot's heading frame. Holosoma-Global
   also follows world-frame position when given a root pose from motion capture or lidar-inertial odometry.
   The release includes training code, inference tooling, and a reproducible simulation evaluation kit.
-tasks: [agents]
+tasks: [robotics]
 access: open-weights
 license:
   id: Unspecified

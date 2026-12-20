@@ -1,0 +1,30 @@
+id: worldbind
+name: WorldBind
+org: Adobe Research and Johns Hopkins University
+released: 2026-12-07
+dateSource: paper
+status: announced
+statusNote: "Only the paper is out (arXiv, 07.12.2026); the project page shows a 'notify me' button instead of code, and no weights were released as of 20.12.2026."
+summary: One video model for 4D composition. Places subjects from image and video references into a scene and controls their motion and the camera, via explicit 3D correspondence.
+description: |
+  WorldBind feeds a pretrained video model paired RGB and XYZ inputs: RGB gives appearance, and shared world
+  coordinates encoded as colours link each region of a guidance video to the right reference. It is trained only on
+  monocular videos with cross-time reprojection, without paired editing data. At inference an LLM agent helps the
+  user build the 4D scene in Blender. One checkpoint covers six tasks; the authors report that it beats specialised
+  methods on camera retargeting and motion editing.
+tasks: [video-generation]
+access: none
+license: { id: unknown, commercial: unknown }
+io: { in: [image, video, text], out: [video] }
+links:
+  paper: https://arxiv.org/abs/2612.11686
+  homepage: https://worldbind.github.io/
+strengths:
+  - Camera, object placement and motion edited in one model
+  - Trained without paired editing data
+limitations:
+  - No code or weights
+  - Results are the authors' own
+notes: Added from the AI Search news video of 19.12.2026.
+tags: [4d, video-editing, camera-control, composition, adobe]
+lastChecked: 2026-12-20

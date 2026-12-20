@@ -5,8 +5,7 @@ released: 2026-07-09
 dateSource: huggingface
 summary: ABot-World is a 5.27B-parameter diffusion model for image-to-video generation that produces action-conditioned interactive world rollouts at 720p and 16 FPS on a single desktop GPU.
 description: ABot-World turns a single NVIDIA RTX 5090 desktop GPU into a real-time interactive world simulator for infinite action-conditioned rollout at 720p and 16 FPS with 1.2s latency and 19GB GPU memory.
-tasks:
-  - video-generation
+tasks: [video-generation, world-models]
 architecture: diffusion
 access: open-weights
 license:

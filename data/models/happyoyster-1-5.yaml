@@ -11,7 +11,7 @@ description: |
   second until the change shows. Sessions keep quality for three minutes or longer, 50% more than before, with a
   3D-based spatial and temporal memory for scene layout and character identity. Version 1.0 (07.2026) was opened in
   grey testing to companies and developers with client SDKs (Android, iOS, web) and server APIs.
-tasks: [video-generation]
+tasks: [video-generation, world-models]
 architecture: other
 access: api
 license: { id: Proprietary, commercial: unknown }

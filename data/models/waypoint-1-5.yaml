@@ -5,8 +5,7 @@ released: 2026-04-08
 dateSource: huggingface
 summary: Waypoint-1.5-1B is a 1.2B-parameter open-weights real-time interactive video world model from Overworld that generates frames from image or video conditioning plus keyboard/mouse inputs on consumer…
 description: Waypoint-1.5-1B is a 1.2B-parameter open-weights real-time interactive video world model from Overworld that generates frames from image or video conditioning plus keyboard/mouse inputs on consumer NVIDIA GPUs.
-tasks:
-  - video-generation
+tasks: [video-generation, world-models]
 access: open-weights
 license:
   id: Apache-2.0
