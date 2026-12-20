@@ -1,0 +1,35 @@
+id: hy-image-3-5
+name: Hy Image 3.5
+org: Tencent Hunyuan
+released: 2026-12-17
+dateSource: press
+summary: Tencent's hosted image generation and editing model. Text-to-image and image-to-image at 1K or 2K, up to 5 references, multi-turn edits, transparent PNGs and image series.
+description: |
+  Full release of Hy Image 3.5 (Hunyuan), following a preview. Offered on Tencent Cloud TokenHub as hy-image-v3.5 and
+  in Tencent products such as Yuanbao and WorkBuddy. Does text-to-image and image-to-image with up to five reference
+  images, keeps context over several editing rounds, edits single elements, and adds transparent-background output and
+  consistent image series over the preview. Tencent says it beat the preview by more than 30% in internal blind tests.
+  Billed by output tokens: 15,000 to 30,000 tokens per image at 1.6 USD per million.
+tasks: [image-generation, image-editing]
+access: api
+license: { id: Proprietary, commercial: yes }
+io: { in: [text, image], out: [image] }
+pricing: { perImage: 0.032, note: "Tencent Cloud, standard: 1K 0.024 USD, 2K 0.032 USD per image; transparent: 1K 0.036, 2K 0.048. Token rate 1.6 USD per million output tokens. Hy-Image-3.5-preview: 0.024 at 1K/2K, 0.032 at 4K.", source: https://www.tencentcloud.com/document/product/1300/78937 }
+hardware: { platforms: [api] }
+variants:
+  - { name: Hy Image 3.5 Preview, note: "Earlier preview (Hy-Image-3.5-preview), still priced on Tencent Cloud; has a 4K tier but no transparent output." }
+links:
+  homepage: https://www.tencentcloud.com/products/tokenhub
+  docs: https://www.tencentcloud.com/document/product/1300?lang=en&pg=
+  pricing: https://www.tencentcloud.com/document/product/1300/78937
+strengths:
+  - Cheap (0.032 USD per 2K image)
+  - Transparent PNG output and consistent image series
+  - Multi-turn editing with up to five reference images
+limitations:
+  - API only; unlike HunyuanImage 3.0 no weights released
+  - Standard GA output tops out at 2K
+  - "The 30% gain is from Tencent's internal blind tests; no public benchmark numbers"
+notes: Added from the AI Search news video of 19.12.2026. Release date and features from TechNode (17.12.2026); prices from Tencent Cloud's model pricing page. The aistudio.tencent.com page linked in the video did not render without JavaScript.
+tags: [tencent, hunyuan, text-to-image, image-editing, transparent]
+lastChecked: 2026-12-20

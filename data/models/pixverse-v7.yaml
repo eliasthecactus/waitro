@@ -1,0 +1,37 @@
+id: pixverse-v7
+name: PixVerse V7
+org: PixVerse
+released: 2026-12-15
+dateSource: vendor
+summary: PixVerse's flagship video model with native audio. Up to 2K, up to 40 shots and (in beta) 60 s per pass, timestamps at 0.1 s, up to 30 image, 5 video and 5 audio references.
+description: |
+  Built on PixVerse OmniCore, one model for several generation and editing tasks, using sparse attention and
+  mixture-of-experts. Takes text, images, audio and video together (up to 30 images, 5 video clips and 5 audio clips
+  per job) and outputs video up to 2K with native multilingual audio; output can be made without subtitles, captions,
+  music or voice-over. Prompts accept timestamps at 0.1 s granularity and up to 40 shots per generation; a beta mode
+  produces up to 60 seconds of continuous video in one pass. PixVerse reports a median of about 70 s to make 15 s of
+  480p image-to-video. Available in the PixVerse web and mobile apps and through the PixVerse API platform.
+tasks: [video-generation]
+architecture: moe-transformer
+access: api
+license: { id: Proprietary, commercial: yes }
+io: { in: [text, image, video, audio], out: [video, audio] }
+pricing: { note: "No V7 prices published at launch; PixVerse only says it costs about 75% less than some unnamed flagship models. The API docs did not list V7 when checked.", source: https://pixverse.ai/en/blog/pixverse-unveils-v7 }
+hardware: { platforms: [api] }
+links:
+  homepage: https://pixverse.ai/en/blog/pixverse-unveils-v7
+  docs: https://docs.platform.pixverse.ai/
+  demo: https://app.pixverse.ai
+strengths:
+  - "First in text-to-video and tied first in image-to-video on Artificial Analysis on 15.12.2026, as cited by PixVerse"
+  - Up to 40 shots and 0.1 s timestamp control in one prompt
+  - Mixed image, video and audio references
+  - "Fast: about one fifth of the time of most flagship models in PixVerse's internal tests"
+limitations:
+  - 60-second generation is beta only
+  - Maximum 2K
+  - No published API price
+  - Speed and cost claims are from PixVerse's internal tests
+notes: Added from the AI Search news video of 19.12.2026. The Artificial Analysis ranking is as cited by PixVerse on launch day.
+tags: [pixverse, text-to-video, image-to-video, audio-video, reference-to-video]
+lastChecked: 2026-12-20

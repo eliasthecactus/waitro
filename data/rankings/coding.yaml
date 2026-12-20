@@ -1,5 +1,5 @@
 task: coding
-updated: 2026-11-08
+updated: 2026-12-20
 # LLM picks are labelled by use case, not ranked: vendors report benchmarks with different harnesses.
 picks:
   - id: qwen3-coder-next
@@ -7,7 +7,7 @@ picks:
     why: "3B active parameters, Apache-2.0, built for coding agents."
   - id: deepseek-v4-1-flash
     label: "Strongest MIT-licensed open model"
-    why: "77.0 on DeepSWE v1.1 (self-reported)."
+    why: "61.1% on Terminal-Bench 4.1 with the 1214 checkpoint, up from 39.2% (self-reported)."
   - id: devstral-small-2
     label: "Single GPU"
     why: "Dense 24B that fits one card."

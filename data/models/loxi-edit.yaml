@@ -1,0 +1,40 @@
+id: loxi-edit
+name: Loxi-Edit
+org: Soul AI Lab
+released: 2026-12-08
+dateSource: paper
+summary: Open 1.3B streaming model that swaps the person in a live video for a character from a reference image in real time, keeping motion and scene. 41 FPS at 480x832 on four GPUs.
+description: |
+  Real-time reference-guided character replacement for talking and dancing video streams. A four-step autoregressive
+  diffusion model with 1.3B parameters built on Wan2.1-T2V-1.3B (high- and low-noise checkpoints plus the Wan2.1 VAE)
+  does the live replacement; a refined 14B model was used only to generate training targets. The authors report
+  41 FPS at 480x832 on four RTX PRO 6000 Blackwell GPUs and about 397 ms mean latency at 24 fps input. A web demo
+  processes 768x576 recordings up to 5 minutes. Released as "V1.0 Preview".
+tasks: [video-generation]
+architecture: diffusion
+access: open-weights
+license: { id: Apache-2.0, commercial: yes, note: "Apache-2.0 on GitHub and Hugging Face." }
+io: { in: [video, image], out: [video] }
+params: { total: 1.3 }
+hardware: { platforms: [cuda], note: "CUDA with SageAttention 2.2 and vLLM 0.11; optional MXFP8 kernel. Real-time figures are for four RTX PRO 6000 GPUs; VRAM not stated." }
+links:
+  repo: https://github.com/Soul-AILab/Loxi-Edit
+  weights: https://huggingface.co/Soul-AILab/Loxi-Edit
+  paper: https://arxiv.org/abs/2612.12697
+  homepage: https://soul-ailab.github.io/loxi-edit/
+benchmarks:
+  - { name: Sync-C (short video), score: 1.008, setting: "100 cases, best in the authors' table", selfReported: true, source: https://soul-ailab.github.io/loxi-edit/ }
+  - { name: MLLM score (short video), score: 4.397, setting: "100 cases; XMax-X2.0 4.300", selfReported: true, source: https://soul-ailab.github.io/loxi-edit/ }
+  - { name: MLLM score (long video), score: 4.372, setting: "Streaming methods only; XMax-X2.0 4.205", selfReported: true, source: https://soul-ailab.github.io/loxi-edit/ }
+strengths:
+  - Real-time, live-stream character replacement
+  - Small 1.3B model with Apache-2.0 licence
+  - Keeps lip sync and motion of the original performer
+limitations:
+  - "V1.0 preview: research code"
+  - Real-time speed needs four high-end GPUs
+  - Output 480x832; VRAM requirements not stated
+  - Character swaps of real people can be misused; check consent and local law
+notes: Added from the AI Search news video of 19.12.2026. The project page names Loxinity (China) as the authors' organisation; code and weights are published under Soul-AILab. The base model is named on the Hugging Face card.
+tags: [character-replacement, real-time, video-editing, wan]
+lastChecked: 2026-12-20

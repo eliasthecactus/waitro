@@ -1,9 +1,14 @@
 id: moss-live
-name: MOSS-Live
+name: MOSS-Live 1.1
 org: MOSS
-released: 2026-01-01
-dateSource: vendor
-summary: MOSS-Live is a full-duplex real-time interaction system from MOSS (模思智能).
+summary: Full-duplex real-time voice and video assistant API from MOSS. Version 1.1 adds Standby mode with semantic wake-up, visual search and better multi-speaker handling.
+description: |
+  A foreground model handles continuous listening, watching and speaking; a background model runs reasoning, tool
+  calls and long tasks, sharing memory and task state. Version 1.1 (API id moss-live-1.1, snapshot
+  moss-live-1.1-2026-12-03; moss-live-1.0 now maps to it) improves proactive visual interaction and multi-speaker
+  targeting, adds scene-specific turn-taking styles, a cheaper Standby mode for always-on devices, image-to-image
+  visual search and conversation-history endpoints. Delivered via WebSocket or WebRTC; a separate simultaneous
+  interpretation API covers 14 languages.
 tasks:
   - chat
   - agents
@@ -21,18 +26,27 @@ io:
   out:
     - text
     - audio
+pricing:
+  note: "Per minute: voice 0.25 CNY, video 0.40 CNY, standby 0.05 / 0.08 CNY; web search 0.02 CNY per search. Free until 21.12. 15.00 per the pricing page."
+  source: https://platform.moss.cn/en/pricing
 hardware:
   platforms:
     - api
 links:
   homepage: https://www.moss.cn/models/moss-live
+  docs: https://platform.moss.cn/en/docs/scenarios/moss-live/
+  pricing: https://platform.moss.cn/en/pricing
+  repo: https://github.com/OpenMOSS/MOSS-Live
+  demo: https://platform.moss.cn/app/playground/
 strengths:
   - Full-duplex listening and speaking with semantic interruption handling
   - Real-time audio-visual understanding and streaming simultaneous interpretation
   - Tool calling with asynchronous background tasks and shared context
 limitations:
-  - API only
-notes: Summary from the official announcement page.
+  - API only; the GitHub repo has benchmarks and docs, no weights
+  - "Behind GPT-Live-1 on τ-Voice multi-turn tasks (57.93% vs 67.68%) and slower to yield when interrupted (vendor table)"
+  - Screen encoding not enabled in the current deployment; WebRTC needs desktop Chrome or Safari
+notes: Summary from the official announcement page. Updated to version 1.1 from the AI Search news video of 19.12.2026 (MOSS-Live developer toolkit and API docs). Removed the earlier released date (2026-01-01), which no source confirmed; the 1.1 API snapshot is dated 2026-12-03 but no public release date is given.
 tags:
   - moss
-lastChecked: 2026-11-08
+lastChecked: 2026-12-20

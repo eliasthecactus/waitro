@@ -1,0 +1,34 @@
+id: happyoyster-1-5
+name: HappyOyster 1.5
+org: Alibaba
+released: 2026-12-15
+dateSource: press
+summary: Alibaba's real-time interactive world model. Streams 720p video with synced audio for 3+ minutes; steer characters and scenes by typed prompts mid-session, with about 1 s response.
+description: |
+  Second version of Alibaba's HappyOyster (Alibaba ATH), an open-world model that builds explorable scenes from a text
+  prompt or image and reacts in real time. Version 1.5 adds typed text commands during exploration, on top of movement
+  and camera control, to direct characters or reshape a scene without stopping generation; Alibaba gives about one
+  second until the change shows. Sessions keep quality for three minutes or longer, 50% more than before, with a
+  3D-based spatial and temporal memory for scene layout and character identity. Version 1.0 (07.2026) was opened in
+  grey testing to companies and developers with client SDKs (Android, iOS, web) and server APIs.
+tasks: [video-generation]
+architecture: other
+access: api
+license: { id: Proprietary, commercial: unknown }
+io: { in: [text, image], out: [video, audio] }
+pricing: { note: "No prices published.", source: https://www.happyoyster.com/ }
+hardware: { platforms: [api] }
+links:
+  homepage: https://www.happyoyster.com/
+  docs: https://www.alibabacloud.com/blog/alibaba-unveils-happyoyster-1-5-world-model-and-qwen-audio-3-1-live-voice-model_603892
+strengths:
+  - Real-time worlds you can change by typing
+  - Synced audio and video for 3+ minute sessions
+  - Memory keeps layout and characters when the camera returns
+limitations:
+  - 720p
+  - Access terms, API and pricing for 1.5 not stated; 1.0 required applying for test access
+  - No benchmarks published
+notes: Added from the AI Search news video of 19.12.2026. Release date and 720p from press reports (TechNode 16.12.2026); features from Alibaba's blog post of 16.12.2026. HappyOyster 1.0 is not in the catalog.
+tags: [alibaba, world-model, real-time, interactive]
+lastChecked: 2026-12-20

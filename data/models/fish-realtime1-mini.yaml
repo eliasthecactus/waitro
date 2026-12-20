@@ -1,0 +1,43 @@
+id: fish-realtime1-mini
+name: Fish Audio Realtime1-Mini
+org: Fish Audio
+released: 2026-12-14
+dateSource: vendor
+summary: Open-weights speech-to-speech model for voice agents (35B MoE, 3B active). Hears audio directly, calls tools and answers; hosted API costs 1.20 USD per conversation hour.
+description: |
+  The Realtime1-Mini-Thinker (from Qwen3.5-35B-A3B, hybrid Gated DeltaNet and attention, 262K context) takes raw
+  16 kHz audio through a causal streaming encoder and answers with text or tool calls; a separate ATD model (4B)
+  handles turn detection. The hosted API (model id realtime-1-mini, WebSocket, OpenAI Realtime format, phone audio
+  supported) adds speech output with Fish Audio Live 3 and is full duplex. Self-hosting needs your own streaming TTS.
+tasks: [agents, chat]
+architecture: moe-transformer
+access: both
+license: { id: Fish-Audio-Community-1.1, commercial: limited, note: "Free for research, non-commercial use and companies under 500,000 USD annual revenue, with a 'Built with Fish Audio' notice. Larger companies and hosted API services need a separate licence." }
+io: { in: [audio, text], out: [audio, text, structured] }
+params: { total: 35, active: 3 }
+contextTokens: 262000
+pricing: { note: "1.20 USD per conversation hour, billed per second from session start to close.", source: https://fish.audio/realtime1-mini/ }
+hardware: { platforms: [cuda, api], note: "BF16 weights; needs Fish Audio's SGLang-based streaming engine (plain Transformers cannot load it). Vendor latency tests used one B200." }
+links:
+  weights: https://huggingface.co/fishaudio/realtime1-mini-thinker
+  homepage: https://fish.audio/blog/fish-audio-realtime1-mini/
+  docs: https://docs.fish.audio/api-reference/endpoint/websocket/realtime
+  pricing: https://fish.audio/realtime1-mini/
+benchmarks:
+  - { name: Artificial Analysis Speech-to-Speech Index, score: 84.9, setting: "Only open-weight model of 21; Gemini 4 Live (High) 86.6", selfReported: true, source: https://fish.audio/realtime1-mini/ }
+  - { name: τ-Voice 2.0, score: 80.7, unit: "%", setting: Tied first with LingX-Live-1, selfReported: true, source: https://fish.audio/realtime1-mini/ }
+  - { name: Big Bench Audio, score: 99.7, unit: "%", selfReported: true, source: https://fish.audio/realtime1-mini/ }
+  - { name: Cekura real-call pass rate, score: 86.6, unit: "%", setting: "82 calls, 15 models; Grok Voice 3.0 81.7%", selfReported: true, source: https://fish.audio/realtime1-mini/ }
+strengths:
+  - Close to the best hosted voice models at a much lower hourly price
+  - Open weights for self-hosting
+  - Tool calls straight from speech, telephone audio supported
+limitations:
+  - "Evaluated on English calls only; the model card lists English and Chinese"
+  - "Self-hosted weights output text only; you need your own turn detection and streaming TTS"
+  - "Weakest at finishing tool tasks in open conversations (Arena task success 82.6)"
+  - "Licence: revenue cap of 500,000 USD and no hosted services without a separate licence"
+  - Benchmarks are reported by Fish Audio
+notes: Added from the AI Search news video of 19.12.2026. Median response time about 1.5 s in Cekura's test.
+tags: [fish-audio, voice-agents, speech-to-speech, tool-calling]
+lastChecked: 2026-12-20

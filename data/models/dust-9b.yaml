@@ -1,0 +1,45 @@
+id: dust-9b
+name: Dust 9B
+org: Sandflow
+released: 2026-12-15
+dateSource: vendor
+summary: Open-weights 9B model that turns one to four photos, a dimensioned plan or a sentence into a Python program that builds a 3D object part by part. Non-commercial licence.
+description: |
+  Post-trained from Qwen3.5-9B with a stock architecture that loads in vLLM and Transformers without remote code. The
+  output is a Sand3D Python program with one function per part, sizes in millimetres and materials; running it with
+  Blender's bpy and the sand3d library gives a GLB asset. Smaller 4B and 2B versions are published too. Also has
+  ComfyUI nodes. Sandflow calls it a lightweight research model for a quick first iteration in one pass.
+tasks: [3d-generation]
+architecture: transformer
+access: open-weights
+license: { id: CC-BY-NC-4.0, commercial: no, note: "Base model Qwen3.5-9B is Apache-2.0." }
+io: { in: [image, text], out: [code, 3d] }
+params: { total: 9 }
+weightsSizeGB: 18
+hardware: { platforms: [cuda], minVramGB: 40, note: "Model card asks for a 40 GB GPU for 9B and 24 GB for 2B and 4B; Sandflow says 2B runs on one L4. Images max 512 px." }
+links:
+  weights: https://huggingface.co/Sandflow/dust-research-v1-9b
+  homepage: https://sandflow.ai/dust/
+  paper: https://arxiv.org/abs/2612.20963
+  repo: https://github.com/Sandflow-ai/sand3d
+  demo: https://app.sandflow.ai
+variants:
+  - { name: Dust 4B, note: "About 8 GB of weights; 3DCodeBench 0.467, CADBench 0.694." }
+  - { name: Dust 2B, note: "About 4 GB of weights; 3DCodeBench 0.452, CADBench 0.686." }
+benchmarks:
+  - { name: 3DCodeBench, score: 0.475, setting: "Rigid F1, one shot from four images; GPT-6.2 Sol 0.537, Claude Opus 5.5 0.485", selfReported: true, source: https://sandflow.ai/dust/ }
+  - { name: Sand3D-Bench, score: 0.666, setting: "Rigid F1 with colour; GPT-6.2 Sol 0.717, Claude Opus 5.5 0.625", selfReported: true, source: https://sandflow.ai/dust/ }
+  - { name: CADBench, score: 0.712, setting: "Rigid F1, mechanical parts from one grey view; GPT-6.2 Sol 0.959, Claude Opus 5.5 0.777", selfReported: true, source: https://sandflow.ai/dust/ }
+strengths:
+  - Editable, part-based 3D output as code instead of a mesh
+  - "99.5% of programs run on 3DCodeBench (vendor figure)"
+  - Small enough for one GPU
+limitations:
+  - "Non-commercial licence (CC BY-NC 4.0)"
+  - "Does not make creatures, animals or humans"
+  - Generated code should run in a sandbox
+  - "Behind GPT-6.2 Sol on all three benchmarks; scores are single runs from the vendor"
+  - First pass only; no refinement loop measured
+notes: Added from the AI Search news video of 19.12.2026. Hugging Face repos were created 01.12. to 04.12.2026; the date is Sandflow's announcement.
+tags: [3d, cad, code, qwen]
+lastChecked: 2026-12-20

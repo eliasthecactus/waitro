@@ -1,0 +1,44 @@
+id: deformer
+name: DeFormer
+org: Meta
+released: 2026-12-15
+dateSource: github
+summary: Splits a stereo song into 12 instrument-family stems in one pass, beyond the usual four. Small models (46M to 156M parameters). Non-commercial licence.
+description: |
+  DeFormer separates music inside a shared latent space, where per-stem streams interact through joint
+  time-frequency attention, and decodes all stems with one shared decoder. Output stems: drums, bass, vocals, piano,
+  acoustic guitar, electric guitar, wind, pitched percussion, keys, sitar, sound effects and strings. Works on
+  44.1 kHz stereo audio in 4-second windows; the Separator class handles full songs. Four checkpoints: the paper
+  model, its adversarially fine-tuned version, DeFormer-S and DeFormer-M. On MoisesDB the authors report a mean cSDR
+  of 5.29 dB over 11 stems for DeFormer-M.
+tasks: [audio-separation]
+architecture: transformer
+access: open-weights
+license: { id: CC-BY-NC-4.0, commercial: no, note: "Code and weights are CC BY-NC 4.0. Weights download after accepting a Meta access form on Hugging Face." }
+io: { in: [audio], out: [audio] }
+params: { total: 0.1525 }
+weightsSizeGB: 0.6
+hardware: { platforms: [cuda], note: "Tested on one NVIDIA H100 with CUDA 13.2; other hardware and VRAM needs not stated." }
+variants:
+  - { name: DeFormer-S, params: 0.046, weights: https://huggingface.co/facebook/DeFormer }
+  - { name: DeFormer-M, params: 0.1525, weights: https://huggingface.co/facebook/DeFormer }
+  - { name: DeFormer (paper), params: 0.1558, weights: https://huggingface.co/facebook/DeFormer }
+links:
+  weights: https://huggingface.co/facebook/DeFormer
+  repo: https://github.com/facebookresearch/DeFormer
+  paper: https://arxiv.org/abs/2612.27220
+  homepage: https://facebookresearch.github.io/DeFormer/
+benchmarks:
+  - { name: MoisesDB cSDR, score: 5.29, unit: dB, setting: "DeFormer-M, mean over 11 stems", selfReported: true, source: https://huggingface.co/facebook/DeFormer }
+strengths:
+  - Twelve stems including piano, guitars, strings and wind
+  - One forward pass for all stems
+  - Small enough for modest GPUs
+limitations:
+  - Non-commercial licence
+  - "Weak on rare stems: pitched percussion and sound effects score near 0-1 dB cSDR"
+  - Gated download behind a Meta form
+  - Very new (Dec 2026); scores are the authors' own
+notes: Added from the AI Search news video of 19.12.2026. params.total is DeFormer-M; release date is the first commit of the public GitHub repository (the Hugging Face repo was created on 01.12.2026).
+tags: [music, stems, source-separation, multi-instrument]
+lastChecked: 2026-12-20

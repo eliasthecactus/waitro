@@ -1,0 +1,34 @@
+id: kling-4-5-preview
+name: Kling 4.5 Preview
+org: Kuaishou
+released: 2026-12-14
+dateSource: vendor
+summary: Preview of Kuaishou's next Kling video model. Up to 45 s per generation with dialogue, music and effects, 480p draft mode and 1080p final output. Subscribers and selected API users.
+description: |
+  Early version of Kling 4.5, opened to Kling AI subscribers on 14.12.2026; the full release is still to come. One pass
+  produces up to 45 seconds of video from prompts of up to 16,000 tokens that describe shot order, characters, actions
+  and pacing. Audio covers lip-synced dialogue, music in two-channel stereo, sound effects and ambience, with 18 new
+  languages added (among them French, Arabic, Italian and Thai). A cheaper 480p Draft Mode previews ideas before the
+  final 1080p render. Precision Mode, for script- or storyboard-driven control, is offered through the API to selected
+  enterprise customers and developers; Kling also mentions MCP and CLI support.
+tasks: [video-generation]
+access: api
+license: { id: Proprietary, commercial: yes }
+io: { in: [text], out: [video, audio] }
+pricing: { note: "No prices or credit costs published for the preview; Draft Mode is only described as lower-cost.", source: https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access }
+hardware: { platforms: [api] }
+links:
+  homepage: https://kling.ai/blog/kling45preview-is-now-live-subscribers-get-early-access
+strengths:
+  - Up to 45 s in one pass
+  - Long prompts (16,000 tokens) with shot-by-shot control
+  - Lip-synced dialogue, stereo music and effects in many languages
+  - 480p draft mode to test ideas cheaply
+limitations:
+  - "Preview only: Kuaishou says tuning continues and the full release is pending"
+  - Subscribers only in the app; API limited to selected enterprise customers and developers
+  - Final output 1080p; no price published
+  - No benchmarks published; image or video inputs not mentioned in the announcement
+notes: Added from the AI Search news video of 19.12.2026. Kling 4.0 is not in the catalog because it was not verified here.
+tags: [kuaishou, kling, text-to-video, audio-video, preview]
+lastChecked: 2026-12-20

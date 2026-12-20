@@ -1,0 +1,36 @@
+id: muse-video-2
+name: Muse Video 2
+org: Meta
+released: 2026-12-16
+dateSource: vendor
+summary: Meta's video model with sound. 4-30 s clips at 720p and 24 fps from text, up to 20 images, 5 videos and 5 audio clips; edits and extends videos. 0.08 USD per second.
+description: |
+  API model muse-video-2.0 on the Meta Model API (POST /v1/videos, asynchronous jobs) and in the Muse app. Each request
+  returns one MP4 clip with an AAC audio track, 4 to 30 seconds long (default 10 s), 720p only, 24 fps, in six aspect
+  ratios from 9:16 to 21:9. Inputs: up to 20 reference images, 5 reference videos and 5 audio clips, or a previous
+  video whose last frame the new clip continues from. Meta shows editing (backgrounds, clothing, adding people),
+  storyboard-to-video and rough 3D previs turned into finished shots. Renders usually take 1 to 4 minutes; finished
+  videos are deleted after 30 days.
+tasks: [video-generation]
+access: api
+license: { id: Proprietary, commercial: yes }
+io: { in: [text, image, video, audio], out: [video, audio] }
+pricing: { perSecond: 0.08, note: "0.08 USD per second of generated video; input video seconds are billed at the same rate. Audio and reference images included.", source: https://dev.meta.ai/docs/pricing-rate-limits }
+hardware: { platforms: [api] }
+links:
+  homepage: https://research.meta.ai/blog/muse-video2-and-image2
+  docs: https://dev.meta.ai/docs/muse-video
+  pricing: https://dev.meta.ai/docs/pricing-rate-limits
+strengths:
+  - Cheap flat price per second with audio included
+  - Many references per request (20 images, 5 videos, 5 audio)
+  - Seamless continuation from a clip's last frame
+  - OpenAI-style video API
+limitations:
+  - 720p only
+  - "Meta's docs: character identity is not always exactly kept, audio quality and voices can vary between clips, music may not carry over cleanly in continuations"
+  - Not covered by zero data retention; inputs and outputs are stored
+  - No benchmarks published; API only
+notes: Added from the AI Search news video of 19.12.2026.
+tags: [meta, muse, text-to-video, video-editing, audio-video]
+lastChecked: 2026-12-20

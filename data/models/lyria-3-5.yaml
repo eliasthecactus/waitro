@@ -28,6 +28,8 @@ strengths:
 limitations:
   - API only
 notes: Few details verified yet.
+betterOptions:
+  - { id: lyria-4, why: "Newer Google model with songs up to 5 minutes, audio references and stem and section editing, for 0.10 instead of 0.08 USD per request.", aspects: [quality, modalities] }
 tags:
   - google
 lastChecked: 2026-11-19

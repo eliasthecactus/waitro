@@ -1,0 +1,35 @@
+id: muse-image-2
+name: Muse Image 2
+org: Meta
+released: 2026-12-16
+dateSource: vendor
+summary: Meta's image generation and editing model with clean text rendering and up to 10 reference images. Up to about 4.6 MP, 1 to 10 images per request, 0.01 USD per image.
+description: |
+  API model muse-image-2.0 on the Meta Model API, OpenAI SDK compatible (POST /v1/images/generations and
+  /v1/images/edits; not on the Responses or Chat Completions APIs). Edits change only what the prompt describes. Up to
+  10 input images can be named in the prompt as @Image1, @Image2 and so on to keep people and products consistent.
+  Sizes from 262,144 to 4,608,000 pixels at aspect ratios between 1:4 and 4:1 (auto picks up to about 2.6 MP); output
+  webp, png or jpeg. Each request is stateless. Successor to muse-image-1.0, which has built-in web search but no
+  @Image tags.
+tasks: [image-generation, image-editing]
+access: api
+license: { id: Proprietary, commercial: yes }
+io: { in: [text, image], out: [image] }
+pricing: { perImage: 0.01, note: "0.01 USD per returned image, same as Muse Image 1.", source: https://dev.meta.ai/docs/pricing-rate-limits }
+hardware: { platforms: [api] }
+links:
+  homepage: https://research.meta.ai/blog/muse-video2-and-image2
+  docs: https://dev.meta.ai/docs/muse-image
+  pricing: https://dev.meta.ai/docs/pricing-rate-limits
+strengths:
+  - Very cheap at 0.01 USD per image
+  - Up to 10 named reference images
+  - Covered by zero data retention
+  - Drop-in for OpenAI image API clients
+limitations:
+  - API only; no benchmarks published
+  - Known people and characters from major film studios are blocked
+  - No conversation memory; resend the edited image for further changes
+notes: Added from the AI Search news video of 19.12.2026. Muse Image 1 is not in the catalog.
+tags: [meta, muse, text-to-image, image-editing]
+lastChecked: 2026-12-20

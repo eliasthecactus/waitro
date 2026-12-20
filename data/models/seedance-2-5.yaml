@@ -30,6 +30,10 @@ strengths:
 limitations:
   - API only
   - No verified pricing is available
+betterOptions:
+  - id: seedance-2-6
+    why: "Successor from 16.12.2026: same 4-30 s and 50 references, closer prompt following and scene consistency per ByteDance, 10-bit 1080p/4K, and a cheaper Flash version (launch price 29 vs 37 Dreamina credits per second at 720p)."
+    aspects: [quality, cost]
 notes: Summary from the official announcement page.
 tags:
   - bytedance

@@ -1,0 +1,41 @@
+id: wearact
+name: WearAct-480p
+org: Alibaba (Taobao & Tmall)
+released: 2026-12-09
+dateSource: github
+summary: Real-time streaming video virtual try-on built on Wan2.2-5B. Dresses a person in a live or recorded video in a given garment, chunk by chunk. Non-commercial, no-derivatives licence.
+description: |
+  WearAct is a causal, chunk-wise video try-on generator distilled from Wan2.2-TI2V-5B. It edits an incoming video
+  stream without looking at future frames, using 2 denoising steps per chunk and a rolling KV cache, so memory stays
+  constant over long streams. It reacts to garment interactions without a text prompt (for example lifting a hood or
+  opening a coat) and ignores gestures the garment does not support. The released checkpoint runs at 480p in five
+  aspect-ratio buckets; the hosted online demo runs at 720p. The authors report 35.2 fps at 480p with 537 ms latency
+  on a 5-GPU setup and a score of 90.02 on their own WearAct-Bench.
+tasks: [video-generation]
+architecture: diffusion
+access: open-weights
+license: { id: CC-BY-NC-ND-4.0, commercial: no, note: "Code and weights are CC BY-NC-ND 4.0. The Wan2.2-TI2V-5B VAE and umt5-xxl text encoder are needed too and keep their own licence." }
+io: { in: [video, image], out: [video] }
+params: { total: 5.0 }
+weightsSizeGB: 10
+hardware: { platforms: [cuda], note: "Full speed uses five GPUs (four for the DiT, one for the VAE); a single-GPU 480p mode exists. VRAM needs not stated in the repo." }
+links:
+  weights: https://huggingface.co/TaobaoTmall-AlgorithmProducts/WearAct-480p
+  repo: https://github.com/TaobaoTmall-AlgorithmProducts/wearact
+  paper: https://arxiv.org/abs/2612.13700
+  homepage: https://taobaotmall-algorithmproducts.github.io/wearact/
+  demo: https://wearact-streaming-demo.alibaba-inc.com/
+benchmarks:
+  - { name: WearAct-Bench, score: 90.02, setting: "Authors' benchmark; Decart Lucy VTON3.6 84.84", selfReported: true, source: https://github.com/TaobaoTmall-AlgorithmProducts/wearact }
+strengths:
+  - Live webcam try-on with low latency
+  - Garment interactions such as hoods and open jackets without prompts
+  - Stable over multi-minute streams, per the authors
+limitations:
+  - "Non-commercial, no-derivatives licence"
+  - Open checkpoint is 480p only; 720p is demo-only
+  - Real-time speed needs five GPUs
+  - Benchmark is the authors' own; very new (Dec 2026)
+notes: Added from the AI Search news video of 19.12.2026. An inference bug fixed on 11.12.2026 affected earlier clones, per the README.
+tags: [virtual-try-on, streaming, video-editing, wan2-2, fashion]
+lastChecked: 2026-12-20

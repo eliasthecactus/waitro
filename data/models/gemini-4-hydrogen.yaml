@@ -25,5 +25,7 @@ benchmarks:
   - { name: Multimodal Knowledge Agent (MKA), score: 53.4, unit: "%", selfReported: true, source: https://blog.google/innovation-and-ai/models-and-research/gemini-models/introducing-gemini-4-hydrogen/ }
 strengths: ["Beats Gemini 4 Argon on the AA Intelligence Index at a lower price", Four thinking levels, Parallel file reads and searches in agent loops, Up to 1M output tokens]
 limitations: [API only, Not meant for the deepest long-horizon reasoning (use Carbon or Argon)]
+betterOptions:
+  - { id: gemini-helium, why: "Direct successor at the same price, with higher scores on Google's tables (AA Intelligence Index 55 vs 50) and a minimal thinking level.", aspects: [quality, speed] }
 tags: [google, gemini, fast]
 lastChecked: 2026-11-15

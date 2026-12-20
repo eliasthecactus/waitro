@@ -1,0 +1,38 @@
+id: jit-world
+name: JiT-World
+org: Tencent ARC Lab
+released: 2026-12-14
+dateSource: huggingface
+summary: Agentic world model. An LLM agent lays out a scene as 3D boxes and a streaming video model (LoRA on MiniMax-H3) renders it as you explore with mouse and WASD.
+description: |
+  JiT-World (Just-in-Time Worlds) connects a coding agent and a streaming video model through boxes. The agent
+  (DeepSeek through its API in this release) places objects, sizes and trajectories in 3D; the world engine projects
+  them into 2D boxes, and the video model renders each block from the boxes, the first frame, text and earlier clips
+  retrieved by camera pose. The world keeps growing in the direction the user explores and keeps the effects of
+  interactions. The released checkpoint is a Generated-History DMD LoRA for the Ref2VA weights of MiniMax-H3. The
+  first frame can come from GPT Image through OpenRouter or from your own image. A closed-loop mode on four GPUs
+  generated a 17-frame block in about 1.3 s in the authors' benchmark.
+tasks: [video-generation]
+architecture: diffusion
+access: open-weights
+license: { id: Apache-2.0, commercial: limited, note: "Code is Apache-2.0; the model card says the weights are distributed under their own terms without naming them. The required MiniMax-H3 base weights use the MiniMax-H3 Community licence, which excludes the EU, UK, South Korea and USA." }
+io: { in: [text, image], out: [video] }
+weightsSizeGB: 1.4
+hardware: { platforms: [cuda], note: "Linux with PyTorch 2.10 and CUDA 12.8; one GPU for rendering recordings, four for the live closed-loop mode. VRAM needs not stated. World planning needs a DeepSeek API key." }
+links:
+  weights: https://huggingface.co/TencentARC/JiT-World
+  repo: https://github.com/TencentARC/JiT-World
+  paper: https://arxiv.org/abs/2612.22951
+  homepage: https://volcverse.github.io/JiT-World/
+strengths:
+  - Worlds that extend on demand while exploring
+  - Agent controls layout and object motion through 3D boxes
+  - Live steering with mouse and keyboard
+limitations:
+  - Depends on MiniMax-H3 base weights and their regional licence limits
+  - Needs paid APIs (DeepSeek, optionally OpenRouter) for the full pipeline
+  - Trained mostly on Sekai exploration clips; the authors say limited compute constrained the video model
+  - Weights licence not stated on the model card
+notes: Added from the AI Search news video of 19.12.2026. weightsSizeGB is the LoRA only; the MiniMax-H3 Ref2VA weights come on top. See minimax-h3 for the base model.
+tags: [world-model, agentic, interactive-video, minimax-h3, lora]
+lastChecked: 2026-12-20

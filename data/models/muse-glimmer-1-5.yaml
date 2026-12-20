@@ -1,0 +1,47 @@
+id: muse-glimmer-1-5
+name: Muse Glimmer 1.5
+org: Meta
+released: 2026-12-18
+dateSource: vendor
+summary: Meta's open 30B dense model with image and video input and a 1M context. Apache-2.0, built for agents and coding on one consumer GPU or a 32 GB Mac.
+description: |
+  Same architecture as Muse Glimmer 1.0 (about 29.6B parameters including a 1.8B vision encoder), with reasoning
+  effort from low to xhigh. Meta reports it needs fewer tool calls and reasoning tokens than similar open models.
+  Published in BF16 plus INT4 (Apple silicon, older NVIDIA, AMD, Intel, CPU) and NVFP4 (NVIDIA Blackwell) builds and
+  DFlash-2 drafters for speculative decoding. Runs in llama.cpp, ExecuTorch, vLLM and SGLang; Meta's muse-inference
+  package covers local use.
+tasks: [coding, agents, reasoning, chat, image-understanding, on-device-llm]
+architecture: transformer
+access: open-weights
+license: { id: Apache-2.0, commercial: yes }
+io: { in: [text, image, video], out: [text, code] }
+params: { total: 29.6 }
+contextTokens: 1000000
+hardware:
+  platforms: [cuda, rocm, apple-silicon, cpu]
+  minVramGB: 24
+  note: "4-bit weights plus a 1M KV cache need about 22 GiB; 24 GB GPUs reach 512K context (1M with the vision encoder on CPU), 32 GB RAM reaches 1M with a 4-bit KV cache. About 259 tok/s decode on an RTX 5090 (NVFP4), 56 tok/s on an M5 Max (vendor figures)."
+links:
+  weights: https://huggingface.co/meta-models/Muse-Glimmer-1.5-30B
+  homepage: https://research.meta.ai/blog/muse-glimmer-1-5
+  docs: https://dev.meta.ai/docs/muse-glimmer
+  repo: https://github.com/meta-models/muse-inference
+benchmarks:
+  - { name: AA Intelligence Index v5.0.2, score: 34, setting: "xhigh, 88.7M output tokens", selfReported: true, source: https://research.meta.ai/blog/muse-glimmer-1-5 }
+  - { name: DeepSWE v1.1, score: 74.1, unit: "%", setting: "xhigh; Inkling 2 Mini 48.2%, Qwen4-35B-A3B 63.0%", selfReported: true, source: https://research.meta.ai/blog/muse-glimmer-1-5 }
+  - { name: Terminal-Bench 4.1-AA, score: 34.9, unit: "%", setting: "xhigh; Qwen4-35B-A3B 21.2%", selfReported: true, source: https://research.meta.ai/blog/muse-glimmer-1-5 }
+  - { name: OSWorld v2.1, score: 32.1, unit: "%", setting: "xhigh; Qwen 3.8-27B 22.4%", selfReported: true, source: https://research.meta.ai/blog/muse-glimmer-1-5 }
+  - { name: AutomationBench-AA, score: 65.0, unit: "%", setting: "xhigh; Qwen4-35B-A3B 57.9%", selfReported: true, source: https://research.meta.ai/blog/muse-glimmer-1-5 }
+  - { name: VideoMME v2, score: 66.0, unit: "%", setting: xhigh, selfReported: true, source: https://research.meta.ai/blog/muse-glimmer-1-5 }
+strengths:
+  - Strong agentic coding for a model that runs on one consumer GPU (vendor numbers)
+  - Apache-2.0 with image and video input and a 1M context
+  - Official 4-bit builds for NVIDIA, AMD, Apple, Intel and CPU
+limitations:
+  - "No audio input or output"
+  - "Best scores are at xhigh reasoning effort; 4-bit builds lose 1.3 to 2.0% quality on Meta's average"
+  - "Inkling 2 Mini is ahead on ScreenSpot Pro (76.5 vs 72.6); Qwen4-35B-A3B on AA-Omniscience"
+  - "Model card notes multi-step reasoning errors and weaker results outside well-supported languages; not for users under 18"
+notes: Added from the AI Search news video of 19.12.2026. Muse Glimmer 1.0 is not in the catalog.
+tags: [meta, local, multimodal, dense]
+lastChecked: 2026-12-20

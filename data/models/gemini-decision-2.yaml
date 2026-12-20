@@ -1,0 +1,37 @@
+id: gemini-decision-2
+name: Gemini Decision 2
+org: Google
+released: 2026-12-15
+dateSource: vendor
+summary: Second Gemini Decisions API model. Scores yes/no, multiple-choice and rubric questions over text, images, audio, video or PDF in one pass, at the same price as Decision 1.
+description: |
+  Like Decision 1 it does not generate text: it scores the answer options of up to hundreds of fixed questions about
+  one shared input (up to 256K tokens) in a single pass and returns probabilities and a confidence score. Google
+  reports the largest gains over Decision 1 in multi-step reasoning, long-context evaluation, rubric scoring,
+  multilingual understanding and native multimodal tasks. Model id gemini-decision-2 on the Decisions API (v1beta) in
+  AI Studio, public preview in Gemini for business; also offered via OpenRouter.
+tasks: [agents, image-understanding]
+architecture: transformer
+access: api
+license: { id: Proprietary, commercial: yes }
+io: { in: [text, image, video, audio], out: [structured] }
+contextTokens: 256000
+pricing: { inputPerM: 0.1, outputPerM: 0, note: "No output or thinking tokens billed. Shared input billed once per request. Free tier for prototyping in AI Studio.", source: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/ }
+hardware: { platforms: [api] }
+links:
+  homepage: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/
+  docs: https://aistudio.google.com/docs/decisions-api
+benchmarks:
+  - { name: Artificial Analysis Decision Index, score: 79, setting: "Tied for first; 13 points above Decision 1", selfReported: true, source: https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-decision-2/ }
+strengths:
+  - 120 to 170 ms end-to-end latency
+  - "Many independent questions over one input, billed once"
+  - Calibrated probabilities for routing, moderation and grading
+  - Same price as Decision 1
+limitations:
+  - Closed-set answers only, no free-text output
+  - "Decision 1 users must switch the model id and re-check calibration thresholds (migration guide)"
+  - "Comparison numbers against other models are only in an image in Google's post; benchmarks are Google's own"
+notes: Added from the AI Search news video of 19.12.2026.
+tags: [google, gemini, classification, routing]
+lastChecked: 2026-12-20

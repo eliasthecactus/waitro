@@ -1,0 +1,36 @@
+id: comfy-tatami
+name: Comfy Tatami
+org: Comfy Org
+released: 2026-12-16
+dateSource: github
+summary: Turns a flat texture image into PBR material maps (base color, normal, height, roughness, ambient occlusion) with five LoRAs on Qwen-Image-Edit-2509. Apache-2.0.
+description: |
+  Comfy Tatami is a set of five LoRAs, one per material map, each fine-tuned from the matching Marigold v2 LoRA
+  (albedo, depth or normals) for Qwen-Image-Edit-2509. Each LoRA is used with the Marigold v2 VAE and conditioning of
+  its base task. Training used 1024 px crops of 2048 px top-down Blender renders of 3,543 Quixel Megascans and 2,869
+  MatSynth materials. Height is a 16-bit grayscale map. It runs locally in ComfyUI with ready-made workflows for image
+  to material and text to material (the latter generates the texture first with MiniMax H3 Image). Seamless-tiling
+  nodes keep the maps tileable.
+tasks: [image-editing, 3d-generation]
+architecture: diffusion
+access: open-weights
+license: { id: Apache-2.0, commercial: yes, note: "Tatami LoRAs are Apache-2.0; the Qwen-Image-Edit-2509 base and Marigold v2 parts keep their own licences." }
+io: { in: [image], out: [image, depth] }
+weightsSizeGB: 30
+hardware: { platforms: [cuda], note: "Runs in ComfyUI with an int8 Qwen-Image-Edit-2509 base (19 GB) plus five 1.6 GB LoRAs. VRAM needs not stated." }
+links:
+  weights: https://huggingface.co/Comfy-Org/Comfy-Tatami
+  homepage: https://comfy.org/comfy-tatami
+  repo: https://github.com/Comfy-Org/workflow_templates
+strengths:
+  - Full PBR set from one texture image
+  - Commercial use allowed
+  - Ready-made ComfyUI workflows, tileable output
+limitations:
+  - "Made for flat, top-down, evenly lit textures, not photos of objects"
+  - Five separate passes, one per map,
+  - No published accuracy numbers
+  - Very new (Dec 2026)
+notes: Added from the AI Search news video of 19.12.2026. Release date is when the Tatami workflows were added to Comfy-Org/workflow_templates (the Hugging Face repo was created on 07.12.2026). Listed under 3D generation because it makes materials for 3D assets; it outputs texture maps, not meshes.
+tags: [pbr, materials, textures, comfyui, qwen-image-edit, marigold]
+lastChecked: 2026-12-20

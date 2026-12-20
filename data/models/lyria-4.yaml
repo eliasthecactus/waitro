@@ -1,0 +1,33 @@
+id: lyria-4
+name: Lyria 4
+org: Google
+released: 2026-12-15
+dateSource: vendor
+summary: Google's newest music model. Full songs with vocals from about 45 seconds to 5 minutes in 48 kHz stereo, with stem and section editing. 0.10 USD per request in the Gemini API.
+description: |
+  Makes complete tracks from a text prompt with your own lyrics, can follow a vocal reference, build around a single
+  stem or turn a hummed melody into instruments. Editing covers extending tracks, regenerating sections, changing
+  lyrics while keeping the melody, isolating or replacing instruments, changing genre and translating vocals. Output
+  is MP3 by default, WAV optional, with SynthID and C2PA provenance. In the Gemini API (model id lyria-4, paid tier
+  only), Google AI Studio and Flow Music.
+tasks: [music-generation]
+access: api
+license: { id: Proprietary, commercial: yes }
+io: { in: [text, audio], out: [audio] }
+pricing: { note: "0.10 USD per request, each editing round included as its own request. Paid tier only.", source: https://aistudio.google.com/docs/changelog }
+hardware: { platforms: [api] }
+links:
+  homepage: https://deepmind.google/models/lyria/
+  demo: https://aistudio.google.com/new_music?model=lyria-4
+strengths:
+  - Songs up to 5 minutes with vocals and lyrics
+  - Stem and section editing instead of regenerating whole songs
+  - Audio references (vocals, hummed melodies, stems)
+limitations:
+  - API only, no free tier
+  - "Google says complex time-signature changes, long transitions and pronunciation in some languages still need work"
+  - No published benchmarks
+  - All output is watermarked
+notes: Added from the AI Search news video of 19.12.2026.
+tags: [google, songs, vocals]
+lastChecked: 2026-12-20

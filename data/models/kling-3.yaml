@@ -28,6 +28,10 @@ strengths:
   - Integrated with agent and node-based editing workflows
 limitations:
   - API only
+betterOptions:
+  - id: kling-4-5-preview
+    why: "Newer generation (preview from 14.12.2026): up to 45 s per pass with lip-synced dialogue and stereo music. Subscribers and selected API users only, no price published, final output 1080p."
+    aspects: [modalities]
 notes: Summary from the official announcement page.
 tags:
   - kuaishou

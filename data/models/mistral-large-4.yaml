@@ -16,5 +16,7 @@ links:
   weights: https://huggingface.co/mistralai/Mistral-Large-4-1T-A52B
 strengths: [Every official EU language, "Good on cybersecurity, finance and law per Mistral", Low/medium/high reasoning modes]
 limitations: [Enormous, MaaS restriction]
+betterOptions:
+  - { id: mistral-5-flash, why: "Scores clearly higher on Mistral's agent, coding and office benchmarks with less than half the parameters (24B active), and a cheap API.", aspects: [quality, size, cost] }
 tags: [mistral, europe, moe]
 lastChecked: 2026-11-08

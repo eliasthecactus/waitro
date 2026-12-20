@@ -19,5 +19,6 @@ strengths: [150 to 250 ms end-to-end latency, Up to 1000 questions per request, 
 limitations: [Closed-set answers only, No free-text output, Benchmarks are Google's own]
 betterOptions:
   - { id: liquid-d1-2, why: "Higher on the Artificial Analysis Decision Index (75 for d1.2-ultra) and cheaper per input token.", aspects: [quality, cost] }
+  - { id: gemini-decision-2, why: "Same API and price, 13 points higher on the Artificial Analysis Decision Index (79) and lower latency (120 to 170 ms), per Google.", aspects: [quality, speed] }
 tags: [google, gemini, classification, routing]
 lastChecked: 2026-11-15

@@ -1,0 +1,42 @@
+id: mistral-5-flash
+name: Mistral 5 Flash (Preview)
+org: Mistral AI
+released: 2026-12-17
+dateSource: vendor
+summary: Preview open-weights MoE (422B total, 24B active) from Mistral and NVIDIA for agents, coding and reasoning. Text and image in, 1M context, low API price.
+description: |
+  Larger of the two Mistral 5 preview models (internal name NemoChonk), pre-trained together with NVIDIA and trained in
+  MXFP8. Weights on Hugging Face as NemoChonk-Flash-422B-A24B-Preview; API id mistral-5-flash; also in Mistral Vibe
+  and on OpenRouter. On Mistral's tables it clearly beats Mistral Large 4 and leads open-weight models on the AA
+  Cyber index and CritPt v2 (hard subset).
+tasks: [chat, coding, reasoning, agents]
+architecture: moe-transformer
+access: both
+license: { id: Mistral-5-Ecosystem-Open-Weight, commercial: limited, note: "Modified MIT. Model-as-a-service businesses and organisations with over 1 billion USD annual revenue need a separate agreement with Mistral." }
+io: { in: [text, image], out: [text, code] }
+params: { total: 422.1, active: 24.1 }
+contextTokens: 1000000
+pricing: { inputPerM: 0.21, outputPerM: 0.6, cachedInputPerM: 0.025, note: Preview pricing., source: https://mistral.ai/news/mistral-5/ }
+hardware: { platforms: [cuda, api], note: "Model card: 8x H100, 4x H200, 2x B200 or 2x B300." }
+links:
+  weights: https://huggingface.co/mistralai/NemoChonk-Flash-422B-A24B-Preview
+  homepage: https://mistral.ai/news/mistral-5/
+benchmarks:
+  - { name: AA Intelligence Index v5.0.2, score: 40.4, selfReported: true, source: https://mistral.ai/news/mistral-5/ }
+  - { name: AA-Briefcase v1.1, score: 58.8, unit: "%", setting: "Mistral Large 4 42.3%", selfReported: true, source: https://mistral.ai/news/mistral-5/ }
+  - { name: GDP.pdf, score: 27.0, unit: "%", setting: "Mistral Large 4 17.6%", selfReported: true, source: https://mistral.ai/news/mistral-5/ }
+  - { name: AutomationBench-AA, score: 71.4, unit: "%", setting: "Mistral Large 4 57.8%", selfReported: true, source: https://mistral.ai/news/mistral-5/ }
+  - { name: FrontierCode 2.0, score: 26.7, unit: "%", setting: "Mistral Large 4 15.0%", selfReported: true, source: https://mistral.ai/news/mistral-5/ }
+strengths:
+  - "Much stronger than Mistral Large 4 on Mistral's agent, coding and office benchmarks, with half the total parameters"
+  - Low price for its size
+  - 1M context with image input
+limitations:
+  - Preview release; prices and quality may change
+  - Needs a multi-GPU server
+  - "Licence limits model-as-a-service use and very large companies"
+  - "Some benchmark values were read from charts; all are vendor numbers. Nano scores slightly higher on FrontierCode 2.0"
+  - "Model card warns of hallucinations and prompt-format sensitivity"
+notes: Added from the AI Search news video of 19.12.2026.
+tags: [mistral, europe, moe, nvidia]
+lastChecked: 2026-12-20

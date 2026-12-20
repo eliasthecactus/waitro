@@ -1,0 +1,42 @@
+id: surround
+name: Surround
+org: Meta
+released: 2026-12-10
+dateSource: huggingface
+summary: Generates camera-controlled 360° panoramic video of a scene from a few photos and a camera path, guided by a point cloud. Research licence only, very large checkpoints.
+description: |
+  Surround (Meta Reality Labs and Carnegie Mellon) fine-tunes a video diffusion model (built on the Cosmos framework)
+  to produce equirectangular 360° video. The input photos are reconstructed into a point cloud with MapAnything and
+  rendered into panoramas along the camera path; these renders give camera control and rough geometry, while each
+  input photo is encoded as context to supply appearance and fix reconstruction errors. A text prompt describes the
+  scene. Four checkpoints: 40-step bidirectional models at 1920x960 and 2880x1440, and 4-step distilled
+  autoregressive models that generate block by block at the same resolutions.
+tasks: [video-generation]
+architecture: diffusion
+access: open-weights
+license: { id: FAIR-Noncommercial-Research, commercial: no, note: "Weights and most code under the FAIR Noncommercial Research License; the bundled Cosmos framework is OpenMDW-1.1. Download after accepting a Meta access form." }
+io: { in: [image, text], out: [video] }
+weightsSizeGB: 62
+hardware: { platforms: [cuda], note: "The 1440p checkpoints need about 96 GB of GPU memory for an 81-frame clip, per the repo; use the 960p ones on smaller GPUs (their need is not stated). CUDA 12.8 or 13.0." }
+variants:
+  - { name: surround-bidir-960, weights: https://huggingface.co/facebook/surround/tree/main/surround-bidir-960 }
+  - { name: surround-bidir-1440, weights: https://huggingface.co/facebook/surround/tree/main/surround-bidir-1440 }
+  - { name: surround-ar-960, weights: https://huggingface.co/facebook/surround/tree/main/surround-ar-960 }
+  - { name: surround-ar-1440, weights: https://huggingface.co/facebook/surround/tree/main/surround-ar-1440 }
+links:
+  weights: https://huggingface.co/facebook/surround
+  repo: https://github.com/facebookresearch/surround
+  paper: https://arxiv.org/abs/2612.22924
+  homepage: https://facebookresearch.github.io/surround/
+strengths:
+  - Full 360° video from as few as one input photo
+  - Explicit camera paths in metres
+  - Fast 4-step autoregressive variants
+limitations:
+  - Non-commercial research licence and gated download
+  - Each checkpoint is about 62 GB; 1440p needs about 96 GB of VRAM
+  - Quality depends on the MapAnything point cloud of the input photos
+  - Very new (Dec 2026); results not independently reproduced
+notes: Added from the AI Search news video of 19.12.2026. weightsSizeGB is one checkpoint; the repository holds four of the same size.
+tags: [360-video, panorama, camera-control, novel-view-synthesis, cosmos]
+lastChecked: 2026-12-20
