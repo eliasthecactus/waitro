@@ -1,41 +1,39 @@
 id: worldcrafter
 name: WorldCrafter
-org: Tencent
+org: Tencent ARC Lab
 released: 2026-09-21
-dateSource: huggingface
-summary: Rodar is a 5B image-to-video and text-to-video model from Alibaba with a hybrid transformer-diffusion architecture.
-description: A 5B multimodal model for image-to-video generation from Alibaba that turns text and images into short video clips.
-tasks:
-  - video-generation
-architecture: transformer
+dateSource: paper
+summary: Video world model with a camera-queryable 3D-aware memory, so scenes stay consistent over minute-long exploration. Image or text in, streaming camera-controlled video out.
+description: |
+  Streaming video world model from Tencent ARC Lab. A memory encoder and a pose-conditioned readout compress earlier
+  observations into tokens for the requested viewpoint, without explicit depth correspondences, so revisited places
+  look the same. With few-step distillation (the Fast package) it streams scene exploration from a single image or
+  text prompt, with camera control and an interactive image-to-video demo.
+tasks: [video-generation, world-models]
+architecture: diffusion
 access: open-weights
 license:
-  id: Unspecified
-  commercial: unknown
-  note: Apache 2.0 for code; model usage subject to Alibaba's commercial terms
-io:
-  in:
-    - text
-    - image
-  out:
-    - video
-hardware:
-  platforms:
-    - cuda
-  note: Not stated
+  id: WorldCrafter License
+  commercial: no
+  note: "Academic use only; no commercial or production use. Third-party parts keep their own licences (including CC BY-NC 4.0)."
+io: { in: [text, image], out: [video] }
+hardware: { platforms: [cuda], note: "Linux with an NVIDIA GPU; one GPU by default, multi-GPU inference supported." }
+variants:
+  - { name: Fast, weights: https://huggingface.co/TencentARC/WorldCrafter-Fast, note: "Few-step distilled (DMD LoRA) package for image-to-video, text-to-video and the interactive demo; self-contained." }
+  - { name: Base, weights: https://huggingface.co/TencentARC/WorldCrafter-Base, note: "Undistilled base model; needs the shared components from the Fast package." }
 links:
+  repo: https://github.com/TencentARC/WorldCrafter
+  paper: https://arxiv.org/abs/2609.24984
   weights: https://huggingface.co/TencentARC/WorldCrafter-Fast
   homepage: https://drexubery.github.io/WorldCrafter/
 strengths:
-  - Alibaba 5B model for image-to-video and text-to-video
-  - Uses hybrid transformer and diffusion architecture
+  - Long-horizon consistency when revisiting viewpoints
+  - Precise camera control
+  - Streaming, few-step Fast variant
 limitations:
-  - No stated hardware requirements
-  - Not a standalone Diffusers DiffusionPipeline; requires the aligned Rodar inference stack
-notes: Drafted from the model card; date, licence and size taken from Hugging Face/GitHub metadata.
-tags:
-  - image-to-video
-  - text-to-video
-  - video-generation
-  - transformer
-lastChecked: 2026-11-08
+  - Academic use only
+  - Needs the WorldCrafter inference code; not a standalone Diffusers pipeline
+  - No stated VRAM requirement
+notes: "Rewritten on 20.12.2026: the earlier entry described an unrelated model (Rodar from Alibaba). Release date is the arXiv submission."
+tags: [tencent, world-model, camera-control, image-to-video, text-to-video]
+lastChecked: 2026-12-20

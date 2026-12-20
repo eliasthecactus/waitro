@@ -1,42 +1,44 @@
 id: hy-world-2-0
 name: HY World 2.0
 org: Tencent
-released: 2026-04-10
-dateSource: huggingface
-summary: ZAYA1-8B is an 8B-parameter Mixture-of-Experts language model from Zyphra designed for reasoning coding and agentic use with a 262K-token context window.
-tasks:
-  - reasoning
-  - coding
-  - agents
-architecture: moe-transformer
+released: 2026-04-16
+dateSource: github
+summary: Open 3D world model from Tencent. Builds navigable 3D worlds (meshes, Gaussian splats) from text or one image, and reconstructs 3D scenes from photos or video.
+description: |
+  Multi-modal world model framework with two parts. World generation turns text or a single image into an explorable
+  3D scene in four stages: a 360° panorama (HY-Pano 2.0), trajectory planning, world expansion (WorldStereo 2.0) and
+  composition. World reconstruction (WorldMirror 2.0) predicts depth, normals, camera parameters, point clouds and
+  3DGS from multi-view images or video in one forward pass. Unlike video world models, the output is persistent 3D
+  assets that can be imported into Blender, Unity, Unreal or Isaac.
+tasks: [3d-generation, world-models, depth-estimation]
+architecture: hybrid
 access: open-weights
 license:
   id: tencent-hy-world-2.0-community
-  commercial: yes
-  note: "Apache-2.0 allows commercial use. "
-io:
-  in:
-    - text
-  out:
-    - text
-contextTokens: 262144
+  commercial: limited
+  note: "Not licensed in the EU, UK or South Korea; services with over 1 million monthly active users need a separate licence from Tencent."
+io: { in: [text, image, video], out: [3d, depth] }
 hardware:
-  platforms:
-    - rocm
-  note: "Primarily runs on AMD Instinct MI300X GPUs using AMD Quark and ROCm. "
+  platforms: [cuda]
+  note: "CUDA 12.8 recommended; multi-GPU supported. HY-Pano 2.0 is about 80B parameters, WorldStereo 2 about 17B, so full world generation needs data-centre GPUs; WorldMirror 2.0 (about 1.2B) is far lighter."
+variants:
+  - { name: WorldMirror 2.0, params: 1.2, note: "Multi-view images or video to 3D reconstruction (weights 16.04.2026)." }
+  - { name: HY-Pano 2.0, params: 80, note: "Text or image to 360° panorama (weights 11.05.2026); a 425M Qwen-Image LoRA variant also exists." }
+  - { name: WorldStereo 2.0, params: 17, note: "Panorama to 3DGS world expansion (weights 18.05.2026)." }
 links:
   repo: https://github.com/Tencent-Hunyuan/HY-World-2.0
   weights: https://huggingface.co/tencent/HY-World-2.0
+  paper: https://arxiv.org/abs/2604.14268
+  homepage: https://3d-models.hunyuan.tencent.com/world/
+  demo: https://3d.hunyuan.tencent.com/sceneTo3D
 strengths:
-  - MoE architecture activates only ~760M parameters per token
-  - Long 262K-token context window
-  - Apache-2.0 licensed for commercial use
+  - Produces editable, persistent 3D assets instead of video
+  - One framework for both generation and reconstruction
+  - All weights and code released
 limitations:
-  - No details on non-AMD GPU support
-notes: Drafted from the model card; date, licence and size taken from Hugging Face/GitHub metadata.
-tags:
-  - moe
-  - reasoning
-  - coding
-  - agents
-lastChecked: 2026-11-08
+  - Licence excludes the EU, UK and South Korea
+  - Full generation pipeline is very large (80B panorama model)
+  - Hugging Face repo is gated and closed to EU users
+notes: "Rewritten on 20.12.2026: the earlier entry had text from an unrelated model mixed in. Release date is the technical report and first weights (WorldMirror 2.0) per the GitHub README; the Hugging Face repo was created on 10.04.2026."
+tags: [tencent, hunyuan, world-model, 3d, gaussian-splatting]
+lastChecked: 2026-12-20
